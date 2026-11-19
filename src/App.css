@@ -1,0 +1,19 @@
+/* --- CUSTOM 3D UTILITIES FOR APP.JSX --- */
+
+/* Enables 3D space for child elements to float inside */
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Pushes elements forward in 3D space to create depth */
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+
+.translate-z-50 {
+  transform: translateZ(50px);
+}
