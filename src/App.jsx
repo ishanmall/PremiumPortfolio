@@ -2,7 +2,7 @@ import React, { useRef, useMemo, Suspense, useEffect, useState } from 'react';
 import { motion, useScroll, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
-import { ArrowUpRight, Code2, Play, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, ShieldCheck, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Cpu, Orbit, Wrench, Clock, Settings, Volume2, VolumeX, Languages, SmilePlus, Puzzle } from 'lucide-react';
+import { ArrowUpRight, Code2, Play, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, ShieldCheck, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Cpu, Orbit, Wrench, Clock, Settings, Volume2, VolumeX, Languages, SmilePlus, Puzzle, Gamepad2 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, Sparkles, Grid, useProgress } from '@react-three/drei';
@@ -18,7 +18,7 @@ const STRUCTURED_DATA = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'Ishan Mall — Android Developer, Software Engineer & 3D Web Portfolio',
-      description: 'Official portfolio of Ishan Mall featuring published Android apps on Google Play, 3D WebGL/React websites, Chrome extensions, and NASA, ISRO/IIRS, and Google certifications.',
+      description: 'Official portfolio of Ishan Mall featuring published Android apps on Google Play, 3D WebGL/React websites, 3D website games, Chrome extensions, and NASA, ISRO/IIRS, and Google certifications.',
       inLanguage: ['en', 'hi'],
       publisher: { '@id': `${SITE_URL}/#person` },
     },
@@ -26,7 +26,7 @@ const STRUCTURED_DATA = {
       '@type': 'ProfilePage',
       '@id': `${SITE_URL}/#profilepage`,
       url: SITE_URL,
-      name: 'Ishan Mall — Portfolio, Apps, Websites & Certifications',
+      name: 'Ishan Mall — Portfolio, Apps, Websites, Website Games & Certifications',
       mainEntity: { '@id': `${SITE_URL}/#person` },
       isPartOf: { '@id': `${SITE_URL}/#website` },
     },
@@ -97,22 +97,27 @@ const STRUCTURED_DATA = {
     {
       '@type': 'ItemList',
       '@id': `${SITE_URL}/#projects`,
-      name: 'Ishan Mall Projects — Android Apps, Websites & Chrome Extensions',
+      name: 'Ishan Mall Projects — Android Apps, Websites, Website Games & Chrome Extensions',
       itemListElement: [
         { '@type': 'ListItem', position: 1, item: { '@type': 'MobileApplication', name: 'GalleryBox', operatingSystem: 'Android', applicationCategory: 'MultimediaApplication', url: 'https://play.google.com/store/apps/details?id=com.gallerybox', description: 'Large-scale multi-domain multimedia platform combining Gallery, Stories, Trash lifecycles, Duo Music Player, Radio, and Video processing tools.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 2, item: { '@type': 'MobileApplication', name: 'Ananta Brahmanda', operatingSystem: 'Android', applicationCategory: 'LifestyleApplication', url: 'https://play.google.com/store/apps/details?id=com.brahmanda', description: 'Spiritual and cosmic knowledge platform combining Vedic ephemeris with exact alarms, notifications, and persistent location background services.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 3, item: { '@type': 'MobileApplication', name: 'ResumeMakers', operatingSystem: 'Android', applicationCategory: 'BusinessApplication', url: 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker', description: 'Comprehensive offline Android resume creator utilizing Apache POI for Excel and document processing, local DB, and FileProvider export infrastructure.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 4, item: { '@type': 'MobileApplication', name: 'Ananta Gita', operatingSystem: 'Android', applicationCategory: 'BooksApplication', url: 'https://play.google.com/store/apps/details?id=com.anantagita', description: 'Deeply immersive multilingual Bhagavad Gita scripture reader covering all 18 Adhyayas with Sanskrit, Hindi, and English translations.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 5, item: { '@type': 'MobileApplication', name: 'Water Ejector', operatingSystem: 'Android', applicationCategory: 'UtilitiesApplication', url: 'https://play.google.com/store/apps/details?id=com.waterejector', description: 'Offline Android speaker water-ejection utility built with Jetpack Compose, interactive Lottie animations, and window adjustments.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 6, item: { '@type': 'WebApplication', name: 'Cosmic Codex', applicationCategory: 'EducationalApplication', url: 'https://cosmic-codex-14559.web.app/', description: 'Extensible 3D astrophysical simulation suite featuring Black Holes, Neutron Stars, and cosmic environments built on React Three Fiber and WebGL.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 6, item: { '@type': 'WebApplication', name: 'Cosmic Codex', applicationCategory: 'EducationalApplication', url: 'https://cosmic-codex-14559.web.app/', description: 'Interactive 3D astrophysical simulator featuring Black Holes, Neutron Stars, and cosmic environments built on React Three Fiber and WebGL.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 7, item: { '@type': 'WebApplication', name: 'Premium Portfolio 3D', applicationCategory: 'WebApplication', url: 'https://portfolio-b1973.web.app/', description: 'Interactive 3D developer portfolio with a scroll-driven racing-car rig, dynamic particles, physics velocity, and bilingual voice synthesis.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 8, item: { '@type': 'WebApplication', name: 'Gaystiny', applicationCategory: 'EntertainmentApplication', url: 'https://gaystiny-a5016.web.app/', description: 'Humorous interactive prank questionnaire web app with animated transitions and playful fictional results.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 9, item: { '@type': 'WebApplication', name: 'Mandir Dharshan', applicationCategory: 'ReferenceApplication', url: 'https://mandir-dharshan.web.app/', description: 'Large-scale visual temple knowledge catalogue driven by structured local data with custom location search and dark mode.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 10, item: { '@type': 'WebApplication', name: 'Who Is God?', applicationCategory: 'EducationalApplication', url: 'https://who-is-god.web.app/', description: 'Interactive spiritual knowledge platform exploring the concept of God, divine philosophies, and Vedic Hindu philosophy.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 11, item: { '@type': 'SoftwareApplication', name: 'FacebookSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/FacebookSwift', description: 'Manifest V3 Chrome Extension for Facebook maintained on GitHub.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 12, item: { '@type': 'SoftwareApplication', name: 'WhatsAppSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/WhatsAppSwift', description: 'Manifest V3 Chrome Extension for WhatsApp maintained on GitHub.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 13, item: { '@type': 'SoftwareSourceCode', name: 'Ananta Sanatan', programmingLanguage: 'Kotlin', codeRepository: 'https://github.com/ishanmall/AnantaSanatan', description: 'Work-in-progress digital Sanatan knowledge Android app built with Kotlin, Jetpack Compose, Firestore, and Room.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 14, item: { '@type': 'SoftwareSourceCode', name: 'Portfolio Website Source', programmingLanguage: 'JavaScript, TypeScript, React, Three.js', codeRepository: 'https://github.com/ishanmall/Portfolio-Website', description: 'Full-stack 3D WebGL portfolio architecture using React, GSAP, Three.js, and Firebase.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 11, item: { '@type': 'WebApplication', name: '3D Ludo Game', applicationCategory: 'GameApplication', url: 'https://ludo-bf2b4.web.app/', description: 'Interactive 3D Ludo browser game with vs-computer AI, multiplayer board modes, and 3D dice.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 12, item: { '@type': 'WebApplication', name: '3D Carrom Game', applicationCategory: 'GameApplication', url: 'https://carrom-9315f.web.app/', description: 'Interactive 3D Carrom board browser game featuring realistic striker physics and responsive controls.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 13, item: { '@type': 'WebApplication', name: '3D Chess Game', applicationCategory: 'GameApplication', url: 'https://chess-27194.web.app/', description: 'Interactive 3D Chess browser game featuring challenging computer AI and local two-player mode.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 14, item: { '@type': 'WebApplication', name: 'Tic-Tac-Toe', applicationCategory: 'GameApplication', url: 'https://tic-tac-toe-2fa6d.web.app/', description: 'Neon-noir HTML5 Canvas Tic-Tac-Toe web game featuring an unbeatable Minimax AI, local 2-player mode, 60 FPS particle effects, synthwave visuals, and Web Audio SFX.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 15, item: { '@type': 'SoftwareApplication', name: 'InstaSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/InstaSwift', description: 'Manifest V3 Chrome Extension to download Instagram posts, reels, and stories.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 16, item: { '@type': 'SoftwareApplication', name: 'FacebookSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/FacebookSwift', description: 'Manifest V3 Chrome Extension to download Facebook posts, reels, and stories.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 17, item: { '@type': 'SoftwareApplication', name: 'WhatsAppSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/WhatsAppSwift', description: 'Manifest V3 Chrome Extension to download WhatsApp statuses.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 18, item: { '@type': 'SoftwareSourceCode', name: 'Ananta Sanatan', programmingLanguage: 'Kotlin', codeRepository: 'https://github.com/ishanmall/AnantaSanatan', description: 'Work-in-progress digital Sanatan knowledge Android app built with Kotlin, Jetpack Compose, Firestore, and Room.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 19, item: { '@type': 'SoftwareSourceCode', name: 'Portfolio Website Source', programmingLanguage: 'JavaScript, TypeScript, React, Three.js', codeRepository: 'https://github.com/ishanmall/Portfolio-Website', description: 'Full-stack 3D WebGL portfolio architecture using React, GSAP, Three.js, and Firebase.', author: { '@id': `${SITE_URL}/#person` } } },
       ],
     },
   ],
@@ -128,7 +133,7 @@ const SEOHead = ({ lang = 'en' }) => {
         : 'Ishan Mall — Android Developer, Software Engineer | Apps, 3D Websites, NASA & ISRO Certifications';
 
     const description =
-      'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Explore published Android apps (GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector), 3D/Web platforms (Cosmic Codex, Mandir Dharshan, Who Is God?, Gaystiny), Chrome Extensions (FacebookSwift, WhatsAppSwift), and 30+ NASA, ISRO/IIRS, Google Developer, and Cisco certifications.';
+      'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Explore published Android apps (GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector), 3D/Web platforms (Cosmic Codex Simulator, Mandir Dharshan, Who Is God?, Gaystiny), Website Games (3D Ludo Game, 3D Carrom Game, 3D Chess Game, Tic-Tac-Toe), Chrome Extensions (InstaSwift, FacebookSwift, WhatsAppSwift), and 30+ NASA, ISRO/IIRS, Google Developer, and Cisco certifications.';
 
     document.title = title;
 
@@ -143,7 +148,7 @@ const SEOHead = ({ lang = 'en' }) => {
     };
 
     setMeta('name', 'description', description);
-    setMeta('name', 'keywords', 'Ishan Mall, Ishan Mall portfolio, Android Developer India, Kotlin Jetpack Compose Developer, GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector, Cosmic Codex, Mandir Dharshan, Who Is God, Gaystiny, FacebookSwift, WhatsAppSwift, Ananta Sanatan, NASA ARSET certified, ISRO IIRS certified, AKTU B.Tech CSE, Three.js WebGL Developer, Gorakhpur Software Engineer');
+    setMeta('name', 'keywords', 'Ishan Mall, Ishan Mall portfolio, Android Developer India, Kotlin Jetpack Compose Developer, GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector, Cosmic Codex Simulator, Mandir Dharshan, Who Is God, Gaystiny, 3D Ludo Game, 3D Carrom Game, 3D Chess Game, Tic-Tac-Toe, InstaSwift, FacebookSwift, WhatsAppSwift, Ananta Sanatan, NASA ARSET certified, ISRO IIRS certified, AKTU B.Tech CSE, Three.js WebGL Developer, Gorakhpur Software Engineer');
     setMeta('name', 'author', 'Ishan Mall');
     setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
@@ -537,7 +542,7 @@ const Hero = ({ rotateX, rotateY, isMobile }) => {
 
 const Statistics = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
-  const stats = [ { label: t('Projects', 'प्रोजेक्ट्स'), value: '10+' }, { label: t('Web Platforms', 'वेब प्लेटफॉर्म'), value: '4+' }, { label: t('Technologies', 'तकनीकें'), value: '20+' }, { label: t('Credentials', 'प्रमाणपत्र'), value: '30+' }, { label: t('Features', 'विशेषताएं'), value: '100+' } ];
+  const stats = [ { label: t('Projects', 'प्रोजेक्ट्स'), value: '15+' }, { label: t('Web Platforms', 'वेब प्लेटफॉर्म'), value: '9+' }, { label: t('Technologies', 'तकनीकें'), value: '20+' }, { label: t('Credentials', 'प्रमाणपत्र'), value: '30+' }, { label: t('Features', 'विशेषताएं'), value: '100+' } ];
   return (
     <section aria-label="Portfolio Statistics" className="py-12 md:py-20 relative z-10 pointer-events-none perspective-[1200px]">
       <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto will-change-transform">
@@ -594,7 +599,7 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState('ALL');
-  const filters = ['ALL', 'Websites', 'Android', 'Extensions'];
+  const filters = ['ALL', 'Websites', 'Website Games', 'Android', 'Extensions'];
   const allItems = [
     { 
       title: 'GalleryBox', type: 'App', category: 'Android', 
@@ -626,9 +631,9 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       url: 'https://play.google.com/store/apps/details?id=com.waterejector'
     },
     { 
-      title: 'Cosmic Codex', type: 'Web3D', category: 'Websites', 
-      desc: t('Extensible astrophysical simulation suite featuring multiple cosmic environments (Black Holes, Neutron Stars) built on React Three Fiber.', 'रिएक्ट थ्री फाइबर पर निर्मित कई ब्रह्मांडीय वातावरण (ब्लैक होल, न्यूट्रॉन स्टार) की विशेषता वाला खगोल भौतिकी सिमुलेशन सुइट।'), 
-      tags: ['Websites'], icon: <Orbit size={24} className="text-indigo-500" />, url: 'https://cosmic-codex-14559.web.app/' 
+      title: 'Cosmic Codex', type: 'Simulator', category: 'Websites', 
+      desc: t('An interactive 3D astrophysical simulator featuring Black Holes, Neutron Stars, and cosmic environments built on React Three Fiber.', 'रिएक्ट थ्री फाइबर पर निर्मित ब्लैक होल, न्यूट्रॉन स्टार और ब्रह्मांडीय वातावरण की विशेषता वाला एक इंटरैक्टिव 3D खगोल भौतिकी सिम्युलेटर।'), 
+      tags: ['Websites', 'Simulator', 'Web3D'], icon: <Orbit size={24} className="text-indigo-500" />, url: 'https://cosmic-codex-14559.web.app/' 
     },
     { 
       title: 'Premium Portfolio 3D', type: 'Web3D', category: 'Websites', 
@@ -658,14 +663,85 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       url: 'https://who-is-god.web.app/'
     },
     {
+      title: '3D Ludo Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Interactive 3D Ludo browser game featuring smart AI opponents, local multiplayer modes, and 3D dice gameplay.',
+        'स्मार्ट AI विरोधियों, लोकल मल्टीप्लेयर मोड और 3D पासे की विशेषता वाला इंटरैक्टिव 3D लूडो ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'AI', 'Board Game'],
+      icon: <Gamepad2 size={24} className="text-emerald-500" />,
+      url: 'https://ludo-bf2b4.web.app/'
+    },
+    {
+      title: '3D Carrom Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Interactive 3D Carrom board browser game built with realistic striker physics and responsive PC and mobile controls.',
+        'यथार्थवादी स्ट्राइकर भौतिकी और रिस्पॉन्सिव पीसी व मोबाइल नियंत्रण के साथ बनाया गया इंटरैक्टिव 3D कैरम बोर्ड ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Physics', 'Board Game'],
+      icon: <Gamepad2 size={24} className="text-amber-500" />,
+      url: 'https://carrom-9315f.web.app/'
+    },
+    {
+      title: '3D Chess Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Interactive 3D Chess browser game featuring challenging computer AI difficulty levels and local two-player mode.',
+        'चुनौतीपूर्ण कंप्यूटर AI कठिनाई स्तरों और लोकल टू-प्लेयर मोड की विशेषता वाला इंटरैक्टिव 3D शतरंज ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'AI', 'Strategy'],
+      icon: <Gamepad2 size={24} className="text-purple-500" />,
+      url: 'https://chess-27194.web.app/'
+    },
+    {
+      title: '3D Tic-Tac-Toe Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Interactive 3D Tic-Tac-Toe browser game featuring an unbeatable Minimax AI, local 2-player mode, neon-noir visuals, particle effects, and Web Audio SFX.',
+        'अनबीटेबल मिनिमैक्स AI, लोकल 2-प्लेयर मोड, नियॉन-नॉयर विजुअल्स, पार्टिकल इफेक्ट्स और वेब ऑडियो SFX के साथ इंटरैक्टिव 3D टिक-टैक-टो ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Minimax AI', 'Game'],
+      icon: <Gamepad2 size={24} className="text-cyan-500" />,
+      url: 'https://tic-tac-toe-2fa6d.web.app/'
+    },{
+      title: '3D Business Board Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Interactive 3D Business Tycoon board browser game featuring property trading, strategic gameplay, and immersive 3D visuals.',
+        'प्रॉपर्टी ट्रेडिंग, रणनीतिक गेमप्ले और इमर्सिव 3D विजुअल्स की विशेषता वाला इंटरैक्टिव 3D बिज़नेस टाइकून बोर्ड ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Board Game', 'Strategy'],
+      icon: <Gamepad2 size={24} className="text-yellow-500" />,
+      url: 'https://bussiness-tycoon-6ec83.web.app/'
+    },
+    {
+      title: 'InstaSwift',
+      type: 'Chrome Extension',
+      category: 'Extensions',
+      desc: t(
+        'Chrome extension to download Instagram posts, reels, and stories quickly and directly from the browser.',
+        'ब्राउज़र से सीधे इंस्टाग्राम पोस्ट, रील्स और स्टोरीज़ डाउनलोड करने के लिए क्रोम एक्सटेंशन।'
+      ),
+      tags: ['Extensions', 'Chrome Extension', 'Instagram', 'Manifest V3'],
+      icon: <Puzzle size={24} className="text-pink-600" />,
+      url: 'https://github.com/ishanmall/InstaSwift'
+    },
+    {
       title: 'FacebookSwift',
       type: 'Chrome Extension',
       category: 'Extensions',
       desc: t(
-        'A browser extension project for Facebook, built to extend functionality through a dedicated GitHub-hosted codebase.',
-        'Facebook के लिए एक ब्राउज़र एक्सटेंशन प्रोजेक्ट, जिसका कोड GitHub पर उपलब्ध है और जो ब्राउज़र की सुविधाओं को विस्तारित करने के लिए बनाया गया है।'
+        'Chrome extension to download Facebook posts, reels, and stories directly from the browser.',
+        'ब्राउज़र से सीधे फेसबुक पोस्ट, रील्स और स्टोरीज़ डाउनलोड करने के लिए क्रोम एक्सटेंशन।'
       ),
-      tags: ['Extensions', 'Chrome Extension', 'JavaScript', 'Manifest V3'],
+      tags: ['Extensions', 'Chrome Extension', 'Facebook', 'Manifest V3'],
       icon: <Puzzle size={24} className="text-blue-600" />,
       url: 'https://github.com/ishanmall/FacebookSwift'
     },
@@ -674,10 +750,10 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       type: 'Chrome Extension',
       category: 'Extensions',
       desc: t(
-        'A browser extension project for WhatsApp, with its source code and development maintained in a dedicated GitHub repository.',
-        'WhatsApp के लिए एक ब्राउज़र एक्सटेंशन प्रोजेक्ट, जिसका सोर्स कोड और डेवलपमेंट एक समर्पित GitHub रिपॉज़िटरी में उपलब्ध है।'
+        'Chrome extension to download WhatsApp statuses quickly and directly from WhatsApp Web.',
+        'व्हाट्सएप वेब से सीधे व्हाट्सएप स्टेटस डाउनलोड करने के लिए क्रोम एक्सटेंशन।'
       ),
-      tags: ['Extensions', 'Chrome Extension', 'JavaScript', 'Manifest V3'],
+      tags: ['Extensions', 'Chrome Extension', 'WhatsApp', 'Manifest V3'],
       icon: <Puzzle size={24} className="text-green-600" />,
       url: 'https://github.com/ishanmall/WhatsAppSwift'
     }
@@ -688,12 +764,20 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
     return filterMatch && searchMatch;
   });
 
+  const getFilterLabel = (filter) => {
+    if (filter === 'Websites') return t('Websites', 'वेबसाइटें');
+    if (filter === 'Website Games') return t('Website Games', 'वेबसाइट गेम्स');
+    if (filter === 'Android') return t('Android', 'एंड्रॉइड');
+    if (filter === 'Extensions') return t('Extensions', 'एक्सटेंशन');
+    return filter;
+  };
+
   return (
     <section id="database" aria-labelledby="heading-database" className="py-20 md:py-32 relative z-10 pointer-events-none perspective-[1200px]">
       <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto will-change-transform">
         <div className="mb-12 text-center md:text-left">
           <Text3D as="h2" id="heading-database" depth={6} className="tts-card text-4xl md:text-5xl font-black tracking-tight cursor-pointer" color="text-slate-900" shadowColor="#cbd5e1">{t('Global Database', 'ग्लोबल डेटाबेस')}</Text3D>
-          <Text3D as="p" depth={1} className="tts-card mt-3 text-sm md:text-base font-bold text-slate-500 max-w-2xl">{t('Explore the complete repository of projects, web applications, and technical architectures.', 'प्रोजेक्ट्स, वेब एप्लिकेशन और तकनीकी आर्किटेक्चर की पूरी रिपॉजिटरी का अन्वेषण करें।')}</Text3D>
+          <Text3D as="p" depth={1} className="tts-card mt-3 text-sm md:text-base font-bold text-slate-500 max-w-2xl">{t('Explore the complete repository of projects, web applications, browser games, and technical architectures.', 'प्रोजेक्ट्स, वेब एप्लिकेशन, ब्राउज़र गेम्स और तकनीकी आर्किटेक्चर की पूरी रिपॉजिटरी का अन्वेषण करें।')}</Text3D>
         </div>
         <div className="relative max-w-3xl mb-8 group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><Search className="text-slate-400 group-focus-within:text-pink-500 transition-colors" size={20} /></div>
@@ -702,7 +786,7 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
         <div className="flex flex-wrap gap-2 mb-12">
           {filters.map((filter) => (
             <motion.button key={filter} onClick={() => { playUISound(); setActiveFilter(filter); }} whileHover={{ y: -3, boxShadow: '0 8px 15px -3px rgba(0,0,0,0.1)' }} whileTap={{ y: 0, boxShadow: 'none' }} className={`tts-card px-4 py-2 rounded-full text-xs font-bold transition-all border flex items-center gap-2 ${ activeFilter === filter ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-md' : 'bg-white/90 text-slate-700 hover:bg-white border-slate-200 shadow-sm' }`}>
-              {filter === 'ALL' && <Filter size={14} />} <Text3D depth={1} color="currentColor">{t(filter, filter === 'Websites' ? 'वेबसाइटें' : filter === 'Android' ? 'एंड्रॉइड' : filter === 'Extensions' ? 'एक्सटेंशन' : filter)}</Text3D>
+              {filter === 'ALL' && <Filter size={14} />} <Text3D depth={1} color="currentColor">{getFilterLabel(filter)}</Text3D>
             </motion.button>
           ))}
         </div>
@@ -992,7 +1076,7 @@ const Footer = ({ rotateX, rotateY, isMobile }) => {
   const handleSubmit = (e) => { e.preventDefault(); playUISound(); setSubmitted(true); setTimeout(() => setSubmitted(false), 4000); };
 
   return (
-    <footer id="contact" aria-labelledby="heading-contact" className="relative pt-20 md:pt-32 pb-12 px-6 md:px-10 overflow-hidden z-10 pointer-events-none perspective-[1200px]">
+    <footer id="contact" aria-labelledby="heading-contact" className="relative pt-20 md:pt-32 pb-8 px-6 md:px-10 overflow-hidden z-10 pointer-events-none perspective-[1200px]">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#f1f5f9] z-[-1]" />
       <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto border-t border-slate-200 pt-16 pointer-events-auto will-change-transform">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
@@ -1150,6 +1234,7 @@ export default function App() {
           <CertificationsSection rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
           <TrainingCertificationsSection rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
           <Footer rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
+
           <AnimatePresence>
             {pendingLink && voiceEnabled && (
               <motion.div initial={{ opacity: 0, y: 50, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} exit={{ opacity: 0, y: 50, x: '-50%' }} className="fixed bottom-10 left-1/2 z-[100] bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-3.5 rounded-full font-bold shadow-2xl flex items-center gap-3 border border-white/20 pointer-events-none">
