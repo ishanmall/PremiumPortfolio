@@ -722,6 +722,42 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       url: 'https://bussiness-tycoon-6ec83.web.app/'
     },
     {
+      title: '3D Indian Chess',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Classic Indian chess reimagined in 3D, celebrating ancient traditions with strategic gameplay and authentic heritage-inspired visuals.',
+        'प्राचीन परंपराओं को जीवंत करता 3D भारतीय शतरंज, जिसमें रणनीतिक गेमप्ले और पारंपरिक विरासत से प्रेरित विजुअल्स हैं।'
+      ),
+      tags: ['Website Games', '3D Game', 'Indian Tradition', 'Strategy'],
+      icon: <Gamepad2 size={24} className="text-amber-500" />,
+      url: 'https://indian-chess-bc1e1.web.app/'
+    },
+    {
+      title: '3D Pachisi',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Traditional ancient Indian Pachisi board game brought to life in 3D, blending royal heritage with classic dice-and-move gameplay.',
+        'प्राचीन भारतीय पारंपरिक पचीसी बोर्ड गेम का 3D रूप, जो शाही विरासत और क्लासिक पासे के गेमप्ले को एक साथ लाता है।'
+      ),
+      tags: ['Website Games', '3D Game', 'Indian Tradition', 'Board Game'],
+      icon: <Gamepad2 size={24} className="text-orange-500" />,
+      url: 'https://pachisi-c241a.web.app/'
+    },
+    {
+      title: '3D Sudoku',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Engaging 3D Sudoku puzzle browser game designed to test logic and number-placement skills in an interactive 3D environment.',
+        'इंटरैक्टिव 3D वातावरण में तर्क और संख्या-पहेली कौशल को परखने के लिए डिज़ाइन किया गया आकर्षक 3D सुडोकू ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Puzzle', 'Logic'],
+      icon: <Gamepad2 size={24} className="text-blue-500" />,
+      url: 'https://sudoku-ebba7.web.app/'
+    },
+    {
       title: 'InstaSwift',
       type: 'Chrome Extension',
       category: 'Extensions',
