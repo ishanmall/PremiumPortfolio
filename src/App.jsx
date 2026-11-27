@@ -112,12 +112,16 @@ const STRUCTURED_DATA = {
         { '@type': 'ListItem', position: 11, item: { '@type': 'WebApplication', name: '3D Ludo Game', applicationCategory: 'GameApplication', url: 'https://ludo-bf2b4.web.app/', description: 'Interactive 3D Ludo browser game with vs-computer AI, multiplayer board modes, and 3D dice.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 12, item: { '@type': 'WebApplication', name: '3D Carrom Game', applicationCategory: 'GameApplication', url: 'https://carrom-9315f.web.app/', description: 'Interactive 3D Carrom board browser game featuring realistic striker physics and responsive controls.', author: { '@id': `${SITE_URL}/#person` } } },
         { '@type': 'ListItem', position: 13, item: { '@type': 'WebApplication', name: '3D Chess Game', applicationCategory: 'GameApplication', url: 'https://chess-27194.web.app/', description: 'Interactive 3D Chess browser game featuring challenging computer AI and local two-player mode.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 14, item: { '@type': 'WebApplication', name: 'Tic-Tac-Toe', applicationCategory: 'GameApplication', url: 'https://tic-tac-toe-2fa6d.web.app/', description: 'Neon-noir HTML5 Canvas Tic-Tac-Toe web game featuring an unbeatable Minimax AI, local 2-player mode, 60 FPS particle effects, synthwave visuals, and Web Audio SFX.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 15, item: { '@type': 'SoftwareApplication', name: 'InstaSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/InstaSwift', description: 'Manifest V3 Chrome Extension to download Instagram posts, reels, and stories.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 16, item: { '@type': 'SoftwareApplication', name: 'FacebookSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/FacebookSwift', description: 'Manifest V3 Chrome Extension to download Facebook posts, reels, and stories.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 17, item: { '@type': 'SoftwareApplication', name: 'WhatsAppSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/WhatsAppSwift', description: 'Manifest V3 Chrome Extension to download WhatsApp statuses.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 18, item: { '@type': 'SoftwareSourceCode', name: 'Ananta Sanatan', programmingLanguage: 'Kotlin', codeRepository: 'https://github.com/ishanmall/AnantaSanatan', description: 'Work-in-progress digital Sanatan knowledge Android app built with Kotlin, Jetpack Compose, Firestore, and Room.', author: { '@id': `${SITE_URL}/#person` } } },
-        { '@type': 'ListItem', position: 19, item: { '@type': 'SoftwareSourceCode', name: 'Portfolio Website Source', programmingLanguage: 'JavaScript, TypeScript, React, Three.js', codeRepository: 'https://github.com/ishanmall/Portfolio-Website', description: 'Full-stack 3D WebGL portfolio architecture using React, GSAP, Three.js, and Firebase.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 14, item: { '@type': 'WebApplication', name: '3D Tic-Tac-Toe Game', applicationCategory: 'GameApplication', url: 'https://tic-tac-toe-2fa6d.web.app/', description: 'Interactive 3D Tic-Tac-Toe browser game featuring an unbeatable Minimax AI, local 2-player mode, neon-noir visuals, particle effects, and Web Audio SFX.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 15, item: { '@type': 'WebApplication', name: '3D Business Board Game', applicationCategory: 'GameApplication', url: 'https://bussiness-tycoon-6ec83.web.app/', description: 'Interactive 3D Business Tycoon board browser game featuring property trading, strategic gameplay, and immersive 3D visuals.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 16, item: { '@type': 'WebApplication', name: '3D Indian Chess', applicationCategory: 'GameApplication', url: 'https://indian-chess-bc1e1.web.app/', description: 'Classic Indian chess reimagined in 3D, celebrating ancient traditions with strategic gameplay and authentic heritage-inspired visuals.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 17, item: { '@type': 'WebApplication', name: '3D Pachisi', applicationCategory: 'GameApplication', url: 'https://pachisi-c241a.web.app/', description: 'Traditional ancient Indian Pachisi board game brought to life in 3D, blending royal heritage with classic dice-and-move gameplay.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 18, item: { '@type': 'WebApplication', name: '3D Sudoku', applicationCategory: 'GameApplication', url: 'https://sudoku-ebba7.web.app/', description: 'Engaging 3D Sudoku puzzle browser game designed to test logic and number-placement skills in an interactive 3D environment.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 19, item: { '@type': 'SoftwareApplication', name: 'InstaSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/InstaSwift', description: 'Manifest V3 Chrome Extension to download Instagram posts, reels, and stories.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 20, item: { '@type': 'SoftwareApplication', name: 'FacebookSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/FacebookSwift', description: 'Manifest V3 Chrome Extension to download Facebook posts, reels, and stories.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 21, item: { '@type': 'SoftwareApplication', name: 'WhatsAppSwift', operatingSystem: 'Chrome', applicationCategory: 'BrowserApplication', url: 'https://github.com/ishanmall/WhatsAppSwift', description: 'Manifest V3 Chrome Extension to download WhatsApp statuses.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 22, item: { '@type': 'SoftwareSourceCode', name: 'Ananta Sanatan', programmingLanguage: 'Kotlin', codeRepository: 'https://github.com/ishanmall/AnantaSanatan', description: 'Work-in-progress digital Sanatan knowledge Android app built with Kotlin, Jetpack Compose, Firestore, and Room.', author: { '@id': `${SITE_URL}/#person` } } },
+        { '@type': 'ListItem', position: 23, item: { '@type': 'SoftwareSourceCode', name: 'Portfolio Website Source', programmingLanguage: 'JavaScript, TypeScript, React, Three.js', codeRepository: 'https://github.com/ishanmall/Portfolio-Website', description: 'Full-stack 3D WebGL portfolio architecture using React, GSAP, Three.js, and Firebase.', author: { '@id': `${SITE_URL}/#person` } } },
       ],
     },
   ],
@@ -133,7 +137,7 @@ const SEOHead = ({ lang = 'en' }) => {
         : 'Ishan Mall — Android Developer, Software Engineer | Apps, 3D Websites, NASA & ISRO Certifications';
 
     const description =
-      'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Explore published Android apps (GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector), 3D/Web platforms (Cosmic Codex Simulator, Mandir Dharshan, Who Is God?, Gaystiny), Website Games (3D Ludo Game, 3D Carrom Game, 3D Chess Game, Tic-Tac-Toe), Chrome Extensions (InstaSwift, FacebookSwift, WhatsAppSwift), and 30+ NASA, ISRO/IIRS, Google Developer, and Cisco certifications.';
+      'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Explore published Android apps (GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector), 3D/Web platforms (Cosmic Codex Simulator, Mandir Dharshan, Who Is God?, Gaystiny), Website Games (3D Ludo, 3D Carrom, 3D Chess, 3D Tic-Tac-Toe, 3D Business Board Game, 3D Indian Chess, 3D Pachisi, 3D Sudoku), Chrome Extensions (InstaSwift, FacebookSwift, WhatsAppSwift), and 30+ NASA, ISRO/IIRS, Google Developer, and Cisco certifications.';
 
     document.title = title;
 
@@ -148,7 +152,7 @@ const SEOHead = ({ lang = 'en' }) => {
     };
 
     setMeta('name', 'description', description);
-    setMeta('name', 'keywords', 'Ishan Mall, Ishan Mall portfolio, Android Developer India, Kotlin Jetpack Compose Developer, GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector, Cosmic Codex Simulator, Mandir Dharshan, Who Is God, Gaystiny, 3D Ludo Game, 3D Carrom Game, 3D Chess Game, Tic-Tac-Toe, InstaSwift, FacebookSwift, WhatsAppSwift, Ananta Sanatan, NASA ARSET certified, ISRO IIRS certified, AKTU B.Tech CSE, Three.js WebGL Developer, Gorakhpur Software Engineer');
+    setMeta('name', 'keywords', 'Ishan Mall, Ishan Mall portfolio, Android Developer India, Kotlin Jetpack Compose Developer, GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector, Cosmic Codex Simulator, Mandir Dharshan, Who Is God, Gaystiny, 3D Ludo Game, 3D Carrom Game, 3D Chess Game, 3D Tic-Tac-Toe Game, 3D Business Board Game, 3D Indian Chess, 3D Pachisi, 3D Sudoku, InstaSwift, FacebookSwift, WhatsAppSwift, Ananta Sanatan, NASA ARSET certified, ISRO IIRS certified, AKTU B.Tech CSE, Three.js WebGL Developer, Gorakhpur Software Engineer');
     setMeta('name', 'author', 'Ishan Mall');
     setMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
 
@@ -207,7 +211,7 @@ const playUISound = () => {
     oscillator.start();
     oscillator.stop(audioCtx.currentTime + 0.05);
   } catch (e) {
-    console.warn("Web Audio API not supported", e);
+    console.warn('Web Audio API not supported', e);
   }
 };
 
@@ -216,7 +220,7 @@ const TranslationContext = React.createContext({ lang: 'en', t: (en, hi) => en }
 const Text3D = ({ as: Component = 'span', id, children, className = '', depth = 6, gradient = null, color = 'text-slate-900', shadowColor = '#cbd5e1', isMobile = false }) => {
   const activeDepth = isMobile ? Math.max(1, Math.floor(depth / 1.5)) : depth;
   const shadow = Array.from({ length: activeDepth }).map((_, i) => `${i + 1}px ${i + 1}px 0px ${shadowColor}`).join(', ');
-  
+
   return (
     <Component id={id} className={`relative ${Component === 'span' ? 'inline-block' : 'block'} ${className} group cursor-default`}>
       <span aria-hidden="true" className="absolute inset-0 pointer-events-none transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1" style={{ color: 'transparent', textShadow: shadow, zIndex: -1 }}>{children}</span>
@@ -225,37 +229,292 @@ const Text3D = ({ as: Component = 'span', id, children, className = '', depth = 
   );
 };
 
-const trackCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(2, 0, 10), new THREE.Vector3(2, 0, -10),
-  new THREE.Vector3(12, 0, -35), new THREE.Vector3(-10, 0, -65),
-  new THREE.Vector3(0, 0, -110),
-]);
+const WORLD_UP = new THREE.Vector3(0, 1, 0);
+const TRACK_HALF_WIDTH = 2.75;
+const DECK_OFFSET = -0.48;
+
+const trackCurve = new THREE.CatmullRomCurve3(
+  [
+    new THREE.Vector3(2, 0, 14),
+    new THREE.Vector3(2, 0, -10),
+    new THREE.Vector3(14, 0.9, -36),
+    new THREE.Vector3(7, 2.2, -62),
+    new THREE.Vector3(-13, 1.5, -88),
+    new THREE.Vector3(-15, 0.4, -116),
+    new THREE.Vector3(7, 1.7, -144),
+    new THREE.Vector3(0, 0.1, -172),
+  ],
+  false,
+  'centripetal',
+  0.5
+);
+
+const getTrackFrame = (rawT, target = null) => {
+  const t = Math.max(0, Math.min(1, rawT));
+  const point = trackCurve.getPointAt(t);
+  const tangent = trackCurve.getTangentAt(t).normalize();
+  const tanPrev = trackCurve.getTangentAt(Math.max(0, t - 0.015)).normalize();
+  const tanNext = trackCurve.getTangentAt(Math.min(1, t + 0.015)).normalize();
+
+  const turn = tanPrev.x * tanNext.z - tanPrev.z * tanNext.x;
+  const bankAngle = THREE.MathUtils.clamp(-turn * 16, -0.26, 0.26);
+
+  const flatRight = new THREE.Vector3().crossVectors(tangent, WORLD_UP).normalize();
+  const flatUp = new THREE.Vector3().crossVectors(flatRight, tangent).normalize();
+
+  const right = flatRight.applyAxisAngle(tangent, bankAngle).normalize();
+  const up = flatUp.applyAxisAngle(tangent, bankAngle).normalize();
+
+  if (target) {
+    target.point.copy(point);
+    target.tangent.copy(tangent);
+    target.right.copy(right);
+    target.up.copy(up);
+    target.bankAngle = bankAngle;
+    return target;
+  }
+
+  return { point, tangent, right, up, bankAngle };
+};
+
+const EnhancedRaceTrack = ({ isMobile, reducedMotion }) => {
+  const chevronRef = useRef(null);
+  const gateGlowRefs = useRef([]);
+
+  const trackAssets = useMemo(() => {
+    const segments = isMobile ? 130 : 240;
+    const roadPositions = [];
+    const roadIndices = [];
+    const underPositions = [];
+    const underIndices = [];
+    const leftRailPoints = [];
+    const rightRailPoints = [];
+    const centerStripPoints = [];
+
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+      const { point, right, up } = getTrackFrame(t);
+
+      const deckCenter = point.clone().addScaledVector(up, DECK_OFFSET);
+      const leftEdge = deckCenter.clone().addScaledVector(right, -TRACK_HALF_WIDTH);
+      const rightEdge = deckCenter.clone().addScaledVector(right, TRACK_HALF_WIDTH);
+
+      roadPositions.push(leftEdge.x, leftEdge.y, leftEdge.z, rightEdge.x, rightEdge.y, rightEdge.z);
+
+      const underCenter = point.clone().addScaledVector(up, DECK_OFFSET - 0.14);
+      const underLeft = underCenter.clone().addScaledVector(right, -(TRACK_HALF_WIDTH + 0.22));
+      const underRight = underCenter.clone().addScaledVector(right, TRACK_HALF_WIDTH + 0.22);
+      underPositions.push(underLeft.x, underLeft.y, underLeft.z, underRight.x, underRight.y, underRight.z);
+
+      leftRailPoints.push(
+        point.clone().addScaledVector(up, DECK_OFFSET + 0.11).addScaledVector(right, -(TRACK_HALF_WIDTH + 0.06))
+      );
+      rightRailPoints.push(
+        point.clone().addScaledVector(up, DECK_OFFSET + 0.11).addScaledVector(right, TRACK_HALF_WIDTH + 0.06)
+      );
+      centerStripPoints.push(point.clone().addScaledVector(up, DECK_OFFSET + 0.025));
+
+      if (i < segments) {
+        const a = i * 2;
+        const b = a + 1;
+        const c = a + 2;
+        const d = a + 3;
+        roadIndices.push(a, b, d, a, d, c);
+        underIndices.push(a, b, d, a, d, c);
+      }
+    }
+
+    const roadGeo = new THREE.BufferGeometry();
+    roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(roadPositions, 3));
+    roadGeo.setIndex(roadIndices);
+    roadGeo.computeVertexNormals();
+
+    const underGeo = new THREE.BufferGeometry();
+    underGeo.setAttribute('position', new THREE.Float32BufferAttribute(underPositions, 3));
+    underGeo.setIndex(underIndices);
+    underGeo.computeVertexNormals();
+
+    const leftRailCurve = new THREE.CatmullRomCurve3(leftRailPoints);
+    const rightRailCurve = new THREE.CatmullRomCurve3(rightRailPoints);
+    const centerCurve = new THREE.CatmullRomCurve3(centerStripPoints);
+
+    const railSegments = isMobile ? 120 : 220;
+    const leftRailGeo = new THREE.TubeGeometry(leftRailCurve, railSegments, 0.075, 8, false);
+    const rightRailGeo = new THREE.TubeGeometry(rightRailCurve, railSegments, 0.075, 8, false);
+    const centerRailGeo = new THREE.TubeGeometry(centerCurve, railSegments, 0.032, 6, false);
+
+    const chevronCount = isMobile ? 28 : 52;
+    const chevronMatrices = [];
+    const basisMat = new THREE.Matrix4();
+    const negTan = new THREE.Vector3();
+    for (let i = 1; i <= chevronCount; i++) {
+      const t = i / (chevronCount + 1);
+      const { point, tangent, right, up } = getTrackFrame(t);
+      const pos = point.clone().addScaledVector(up, DECK_OFFSET + 0.035);
+      negTan.copy(tangent).negate();
+      basisMat.makeBasis(right, up, negTan);
+      basisMat.setPosition(pos);
+      chevronMatrices.push(basisMat.clone());
+    }
+
+    const gateStops = isMobile ? [0.14, 0.34, 0.56, 0.78, 0.94] : [0.1, 0.22, 0.35, 0.48, 0.61, 0.74, 0.86, 0.96];
+    const gates = gateStops.map((t, idx) => {
+      const { point, tangent, right, up } = getTrackFrame(t);
+      const pos = point.clone().addScaledVector(up, DECK_OFFSET);
+      const m = new THREE.Matrix4().makeBasis(right, up, tangent.clone().negate());
+      const quat = new THREE.Quaternion().setFromRotationMatrix(m);
+      return {
+        position: [pos.x, pos.y, pos.z],
+        quaternion: [quat.x, quat.y, quat.z, quat.w],
+        color: idx % 2 === 0 ? '#06b6d4' : '#ec4899',
+      };
+    });
+
+    const pylonCount = isMobile ? 10 : 18;
+    const pylons = [];
+    for (let i = 1; i < pylonCount; i++) {
+      const t = i / pylonCount;
+      const { point, up } = getTrackFrame(t);
+      const deckY = point.y + up.y * (DECK_OFFSET - 0.14);
+      const floorY = -0.51;
+      const height = deckY - floorY;
+      if (height > 0.28) {
+        pylons.push({
+          position: [point.x, floorY + height / 2, point.z],
+          height,
+        });
+      }
+    }
+
+    return {
+      roadGeo,
+      underGeo,
+      leftRailGeo,
+      rightRailGeo,
+      centerRailGeo,
+      chevronMatrices,
+      gates,
+      pylons,
+    };
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (!chevronRef.current) return;
+    trackAssets.chevronMatrices.forEach((mat, idx) => {
+      chevronRef.current.setMatrixAt(idx, mat);
+    });
+    chevronRef.current.instanceMatrix.needsUpdate = true;
+  }, [trackAssets]);
+
+  useEffect(() => {
+    return () => {
+      trackAssets.roadGeo.dispose();
+      trackAssets.underGeo.dispose();
+      trackAssets.leftRailGeo.dispose();
+      trackAssets.rightRailGeo.dispose();
+      trackAssets.centerRailGeo.dispose();
+    };
+  }, [trackAssets]);
+
+  useFrame((state) => {
+    if (reducedMotion) return;
+    const t = state.clock.elapsedTime;
+    gateGlowRefs.current.forEach((mat, idx) => {
+      if (mat) {
+        mat.emissiveIntensity = (isMobile ? 1.4 : 2.2) + Math.sin(t * 2.2 - idx * 0.9) * 0.6;
+      }
+    });
+  });
+
+  return (
+    <group>
+      <mesh geometry={trackAssets.roadGeo} receiveShadow>
+        <meshStandardMaterial color="#0f172a" roughness={0.48} metalness={0.35} side={THREE.DoubleSide} />
+      </mesh>
+
+      <mesh geometry={trackAssets.underGeo}>
+        <meshStandardMaterial color="#334155" roughness={0.6} metalness={0.5} side={THREE.DoubleSide} />
+      </mesh>
+
+      <mesh geometry={trackAssets.leftRailGeo}>
+        <meshStandardMaterial color="#06b6d4" emissive="#06b6d4" emissiveIntensity={isMobile ? 1.4 : 2.4} toneMapped={false} />
+      </mesh>
+
+      <mesh geometry={trackAssets.rightRailGeo}>
+        <meshStandardMaterial color="#ec4899" emissive="#ec4899" emissiveIntensity={isMobile ? 1.4 : 2.4} toneMapped={false} />
+      </mesh>
+
+      <mesh geometry={trackAssets.centerRailGeo}>
+        <meshStandardMaterial color="#38bdf8" emissive="#38bdf8" emissiveIntensity={0.85} transparent opacity={0.5} toneMapped={false} />
+      </mesh>
+
+      <instancedMesh ref={chevronRef} args={[null, null, trackAssets.chevronMatrices.length]}>
+        <boxGeometry args={[1.35, 0.02, 0.24]} />
+        <meshStandardMaterial color="#e0f2fe" emissive="#38bdf8" emissiveIntensity={1.6} transparent opacity={0.72} toneMapped={false} />
+      </instancedMesh>
+
+      {trackAssets.gates.map((gate, idx) => (
+        <group key={idx} position={gate.position} quaternion={gate.quaternion}>
+          <mesh>
+            <torusGeometry args={[TRACK_HALF_WIDTH + 0.22, 0.07, 10, isMobile ? 20 : 32, Math.PI]} />
+            <meshStandardMaterial
+              ref={(el) => { gateGlowRefs.current[idx] = el; }}
+              color={gate.color}
+              emissive={gate.color}
+              emissiveIntensity={isMobile ? 1.5 : 2.2}
+              toneMapped={false}
+            />
+          </mesh>
+          <mesh position={[-(TRACK_HALF_WIDTH + 0.22), 0.25, 0]}>
+            <boxGeometry args={[0.24, 0.55, 0.24]} />
+            <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.3} />
+          </mesh>
+          <mesh position={[TRACK_HALF_WIDTH + 0.22, 0.25, 0]}>
+            <boxGeometry args={[0.24, 0.55, 0.24]} />
+            <meshStandardMaterial color="#1e293b" metalness={0.6} roughness={0.3} />
+          </mesh>
+        </group>
+      ))}
+
+      {trackAssets.pylons.map((pylon, idx) => (
+        <mesh key={idx} position={pylon.position}>
+          <cylinderGeometry args={[0.14, 0.24, pylon.height, 8]} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.35} roughness={0.45} transparent opacity={0.85} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
 
 const CameraRig = ({ scrollYProgress, isMobile }) => {
   const { camera } = useThree();
-  const currentOffset = useRef(new THREE.Vector3(-4, 1, 8));
+  const currentOffset = useRef(new THREE.Vector3(-4, 1.5, 8));
   const currentLookAt = useRef(new THREE.Vector3());
   const trackPosition = useRef(new THREE.Vector3());
   const targetOffset = useRef(new THREE.Vector3());
   const targetCameraPos = useRef(new THREE.Vector3());
   const futureTrackPos = useRef(new THREE.Vector3());
+
   useFrame(() => {
     const scroll = Math.max(0, Math.min(1, scrollYProgress.get()));
     trackCurve.getPointAt(scroll, trackPosition.current);
-    if (scroll < 0.22) targetOffset.current.set(isMobile ? -6 : -5, isMobile ? 2.5 : 1.5, isMobile ? 9 : 7);
-    else if (scroll < 0.48) targetOffset.current.set(isMobile ? -6 : -8, 3, 0);
-    else if (scroll < 0.75) targetOffset.current.set(isMobile ? 5 : 4, 2.5, 6);
-    else targetOffset.current.set(0, isMobile ? 5 : 4, isMobile ? 14 : 12);
-    currentOffset.current.lerp(targetOffset.current, 0.025);
+    if (scroll < 0.22) targetOffset.current.set(isMobile ? -5.8 : -5.2, isMobile ? 2.6 : 1.8, isMobile ? 9.5 : 7.5);
+    else if (scroll < 0.48) targetOffset.current.set(isMobile ? -6.2 : -8.2, 3.2, 2.5);
+    else if (scroll < 0.75) targetOffset.current.set(isMobile ? 5.5 : 4.8, 2.8, 6.8);
+    else targetOffset.current.set(0, isMobile ? 4.8 : 3.8, isMobile ? 13 : 11);
+
+    currentOffset.current.lerp(targetOffset.current, 0.03);
     targetCameraPos.current.copy(trackPosition.current).add(currentOffset.current);
-    camera.position.lerp(targetCameraPos.current, 0.05);
-    const futureScroll = Math.min(1, scroll + 0.1);
+    camera.position.lerp(targetCameraPos.current, 0.055);
+
+    const futureScroll = Math.min(1, scroll + 0.085);
     trackCurve.getPointAt(futureScroll, futureTrackPos.current);
-    futureTrackPos.current.y += 1;
+    futureTrackPos.current.y += 0.65;
     if (currentLookAt.current.length() === 0) currentLookAt.current.copy(futureTrackPos.current);
-    currentLookAt.current.lerp(futureTrackPos.current, 0.05);
+    currentLookAt.current.lerp(futureTrackPos.current, 0.06);
     camera.lookAt(currentLookAt.current);
   });
+
   return null;
 };
 
@@ -265,49 +524,31 @@ const RacingCar = ({ scrollYProgress, isMobile, reducedMotion }) => {
   const wheelRefs = useRef([]);
   const trailGeo = useRef();
   const trailIndex = useRef(0);
+  const originVec = useRef(new THREE.Vector3(0, 0, 0));
   const quatHelper = useRef(new THREE.Quaternion());
   const matrixHelper = useRef(new THREE.Matrix4());
-  const upVector = useRef(new THREE.Vector3(0, 1, 0));
-  const curvePos = useRef(new THREE.Vector3());
   const targetPos = useRef(new THREE.Vector3());
-  const tangent = useRef(new THREE.Vector3());
-  const tAhead = useRef(new THREE.Vector3());
-  const bankQuat = useRef(new THREE.Quaternion());
   const behindVec = useRef(new THREE.Vector3());
-  const { scene: carScene } = useGLTF('/supercar.glb');
-  const trailCount = isMobile ? 20 : 100;
-  const physics = useRef({ lastScroll: 0, velocity: 0, smoothedVelocity: 0 });
-  const isDragging = useRef(false);
-  const lastPointer = useRef({ x: 0, y: 0 });
-  const userQuatAccum = useRef(new THREE.Quaternion());
+  const frameScratch = useRef({
+    point: new THREE.Vector3(),
+    tangent: new THREE.Vector3(),
+    right: new THREE.Vector3(),
+    up: new THREE.Vector3(),
+    bankAngle: 0,
+  });
 
-  useEffect(() => {
-    if (isMobile) return;
-    const handleMove = (e) => {
-      if (!isDragging.current) return;
-      const dx = e.clientX - lastPointer.current.x;
-      const dy = e.clientY - lastPointer.current.y;
-      lastPointer.current = { x: e.clientX, y: e.clientY };
-      const yawDelta = new THREE.Quaternion().setFromAxisAngle(upVector.current, dx * 0.006);
-      const pitchDelta = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy * 0.006);
-      userQuatAccum.current.premultiply(yawDelta).premultiply(pitchDelta);
-    };
-    const handleUp = () => { isDragging.current = false; };
-    window.addEventListener('pointermove', handleMove);
-    window.addEventListener('pointerup', handleUp);
-    return () => {
-      window.removeEventListener('pointermove', handleMove);
-      window.removeEventListener('pointerup', handleUp);
-    };
-  }, [isMobile]);
+  const { scene: carScene } = useGLTF('/supercar.glb');
+  const trailCount = isMobile ? 28 : 120;
+  const physics = useRef({ lastScroll: 0, velocity: 0, smoothedVelocity: 0 });
 
   useEffect(() => { physics.current.lastScroll = scrollYProgress.get(); }, [scrollYProgress]);
 
   const trailData = useMemo(() => {
     const positions = new Float32Array(trailCount * 3);
     const opacities = new Float32Array(trailCount);
+    const sides = new Float32Array(trailCount);
     const physicsData = Array(trailCount).fill(0).map(() => ({ life: 0 }));
-    return { positions, opacities, physicsData };
+    return { positions, opacities, sides, physicsData };
   }, [trailCount]);
 
   useEffect(() => {
@@ -332,50 +573,60 @@ const RacingCar = ({ scrollYProgress, isMobile, reducedMotion }) => {
     const safeDelta = Math.max(delta, 1e-4);
     const rawVelocity = ((scroll - p.lastScroll) / safeDelta) * 0.01;
     p.velocity = THREE.MathUtils.lerp(p.velocity, rawVelocity, 0.1);
-    p.smoothedVelocity = THREE.MathUtils.lerp(p.smoothedVelocity, Math.abs(p.velocity), 0.05);
+    p.smoothedVelocity = THREE.MathUtils.lerp(p.smoothedVelocity, Math.abs(p.velocity), 0.06);
     p.lastScroll = scroll;
-    trackCurve.getPointAt(scroll, curvePos.current);
-    const hover = reducedMotion ? 0 : Math.sin(state.clock.elapsedTime * 1.2) * 0.06 + 0.05;
-    targetPos.current.copy(curvePos.current);
-    targetPos.current.y += hover;
-    carGroup.current.position.lerp(targetPos.current, 0.12);
-    trackCurve.getTangentAt(scroll, tangent.current).normalize();
-    trackCurve.getTangentAt(Math.min(1, scroll + 0.01), tAhead.current).normalize();
-    const turnAmount = tangent.current.x * tAhead.current.z - tangent.current.z * tAhead.current.x;
-    const bankAngle = THREE.MathUtils.clamp(-turnAmount * 40, -0.35, 0.35);
-    matrixHelper.current.lookAt(new THREE.Vector3(0, 0, 0), tangent.current, upVector.current);
+
+    const frame = getTrackFrame(scroll, frameScratch.current);
+    const hover = reducedMotion ? 0.02 : Math.sin(state.clock.elapsedTime * 1.6) * 0.015 + 0.025;
+    targetPos.current.copy(frame.point).addScaledVector(frame.up, hover);
+    carGroup.current.position.lerp(targetPos.current, 0.14);
+
+    matrixHelper.current.lookAt(originVec.current, frame.tangent, frame.up);
     quatHelper.current.setFromRotationMatrix(matrixHelper.current);
-    bankQuat.current.setFromAxisAngle(tangent.current, bankAngle);
-    quatHelper.current.premultiply(bankQuat.current);
-    quatHelper.current.multiply(userQuatAccum.current);
-    carGroup.current.quaternion.slerp(quatHelper.current, 0.08);
-    wheelRefs.current.forEach((wheel) => { if (wheel) wheel.rotation.x -= p.smoothedVelocity * 6; });
+    carGroup.current.quaternion.slerp(quatHelper.current, 0.1);
+
+    wheelRefs.current.forEach((wheel) => { if (wheel) wheel.rotation.x -= p.smoothedVelocity * 8; });
+
     if (chassisGroupRef.current && !reducedMotion) {
-      const breathe = Math.sin(state.clock.elapsedTime * 0.8) * 0.015;
-      chassisGroupRef.current.rotation.z = THREE.MathUtils.lerp(chassisGroupRef.current.rotation.z, breathe, 0.05);
-      chassisGroupRef.current.position.y = THREE.MathUtils.lerp(chassisGroupRef.current.position.y, Math.sin(state.clock.elapsedTime * 1.5) * 0.02, 0.05);
+      const breathe = Math.sin(state.clock.elapsedTime * 0.9) * 0.012;
+      chassisGroupRef.current.rotation.z = THREE.MathUtils.lerp(chassisGroupRef.current.rotation.z, breathe, 0.06);
+      chassisGroupRef.current.position.y = THREE.MathUtils.lerp(chassisGroupRef.current.position.y, Math.sin(state.clock.elapsedTime * 1.8) * 0.014, 0.06);
     }
+
     if (!reducedMotion && trailGeo.current) {
       const dData = trailData.physicsData;
       const positions = trailGeo.current.attributes.position.array;
       const opacities = trailGeo.current.attributes.opacity.array;
-      if (p.smoothedVelocity > 0.015) {
-        const idx = trailIndex.current;
-        dData[idx].life = 1.0;
-        behindVec.current.copy(tangent.current).multiplyScalar(-1.2);
-        positions[idx * 3] = carGroup.current.position.x + behindVec.current.x + (Math.random() - 0.5) * 0.15;
-        positions[idx * 3 + 1] = carGroup.current.position.y - 0.25;
-        positions[idx * 3 + 2] = carGroup.current.position.z + behindVec.current.z + (Math.random() - 0.5) * 0.15;
-        trailIndex.current = (idx + 1) % trailCount;
-      }
-      for (let i = 0; i < trailCount; i++) {
-        if (dData[i].life > 0) {
-          dData[i].life -= safeDelta * 0.8;
-          opacities[i] = Math.max(0, dData[i].life) * 0.6;
+      const sides = trailGeo.current.attributes.side.array;
+
+      if (p.smoothedVelocity > 0.008) {
+        for (let wheelSide = -1; wheelSide <= 1; wheelSide += 2) {
+          const idx = trailIndex.current;
+          dData[idx].life = 1.0;
+          sides[idx] = wheelSide > 0 ? 1.0 : 0.0;
+          behindVec.current
+            .copy(frame.tangent)
+            .multiplyScalar(-1.35)
+            .addScaledVector(frame.right, wheelSide * 0.62)
+            .addScaledVector(frame.up, -0.34);
+
+          positions[idx * 3] = carGroup.current.position.x + behindVec.current.x + (Math.random() - 0.5) * 0.08;
+          positions[idx * 3 + 1] = carGroup.current.position.y + behindVec.current.y;
+          positions[idx * 3 + 2] = carGroup.current.position.z + behindVec.current.z + (Math.random() - 0.5) * 0.08;
+          trailIndex.current = (idx + 1) % trailCount;
         }
       }
+
+      for (let i = 0; i < trailCount; i++) {
+        if (dData[i].life > 0) {
+          dData[i].life -= safeDelta * 0.9;
+          opacities[i] = Math.max(0, dData[i].life) * 0.72;
+        }
+      }
+
       trailGeo.current.attributes.position.needsUpdate = true;
       trailGeo.current.attributes.opacity.needsUpdate = true;
+      trailGeo.current.attributes.side.needsUpdate = true;
     }
   });
 
@@ -385,10 +636,11 @@ const RacingCar = ({ scrollYProgress, isMobile, reducedMotion }) => {
         <group ref={chassisGroupRef}>
           <primitive object={carScene} scale={isMobile ? 0.85 : 1} position={[0, -0.5, 0]} />
         </group>
-        <pointLight position={[0, 1, 0]} color="#ec4899" intensity={isMobile ? 1 : 2.5} distance={6} />
+        <pointLight position={[0, 1, 0]} color="#ec4899" intensity={isMobile ? 1.2 : 2.8} distance={7} />
+        <pointLight position={[0, 0.3, -2.2]} color="#06b6d4" intensity={isMobile ? 0.8 : 2} distance={8} />
         <mesh position={[0, -0.45, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <planeGeometry args={[2.5, 5]} />
-          <meshBasicMaterial color="#000000" transparent opacity={0.3} depthWrite={false} />
+          <meshBasicMaterial color="#000000" transparent opacity={0.38} depthWrite={false} />
         </mesh>
       </group>
       {!reducedMotion && (
@@ -396,13 +648,45 @@ const RacingCar = ({ scrollYProgress, isMobile, reducedMotion }) => {
           <bufferGeometry ref={trailGeo}>
             <bufferAttribute attach="attributes-position" count={trailCount} array={trailData.positions} itemSize={3} />
             <bufferAttribute attach="attributes-opacity" count={trailCount} array={trailData.opacities} itemSize={1} />
+            <bufferAttribute attach="attributes-side" count={trailCount} array={trailData.sides} itemSize={1} />
           </bufferGeometry>
-          <shaderMaterial transparent depthWrite={false} vertexShader={`attribute float opacity; varying float vOpacity; void main() { vOpacity = opacity; vec4 mvPosition = modelViewMatrix * vec4(position, 1.0); gl_PointSize = (60.0 / -mvPosition.z); gl_Position = projectionMatrix * mvPosition; }`} fragmentShader={`varying float vOpacity; void main() { vec2 xy = gl_PointCoord.xy - vec2(0.5); float ll = length(xy); if(ll > 0.5) discard; gl_FragColor = vec4(0.2, 0.8, 0.9, vOpacity * (1.0 - (ll * 2.0))); }`} />
+          <shaderMaterial
+            transparent
+            depthWrite={false}
+            vertexShader={`
+              attribute float opacity;
+              attribute float side;
+              varying float vOpacity;
+              varying float vSide;
+              void main() {
+                vOpacity = opacity;
+                vSide = side;
+                vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                gl_PointSize = (64.0 / -mvPosition.z);
+                gl_Position = projectionMatrix * mvPosition;
+              }
+            `}
+            fragmentShader={`
+              varying float vOpacity;
+              varying float vSide;
+              void main() {
+                vec2 xy = gl_PointCoord.xy - vec2(0.5);
+                float ll = length(xy);
+                if (ll > 0.5) discard;
+                vec3 cyanCol = vec3(0.02, 0.71, 0.83);
+                vec3 pinkCol = vec3(0.93, 0.28, 0.60);
+                vec3 col = mix(cyanCol, pinkCol, vSide);
+                gl_FragColor = vec4(col, vOpacity * (1.0 - (ll * 2.0)));
+              }
+            `}
+          />
         </points>
       )}
     </group>
   );
 };
+
+useGLTF.preload('/supercar.glb');
 
 const LoaderOverlay = () => {
   const { progress, active } = useProgress();
@@ -447,15 +731,16 @@ const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion }) => (
   <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-[#f8fafc]">
     <Canvas dpr={isMobile ? [1, 1] : [1, 1.5]} camera={{ fov: isMobile ? 55 : 45 }} gl={{ alpha: false, antialias: !isMobile }} onCreated={({ gl }) => gl.setClearColor('#f8fafc')}>
       <Suspense fallback={null}>
-        <CameraRig scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} />
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[10, 20, 10]} intensity={1} color="#ffffff" castShadow />
-        <spotLight position={[-10, 10, 5]} intensity={2} color="#ec4899" angle={0.3} penumbra={1} />
-        <spotLight position={[10, 5, -5]} intensity={2} color="#06b6d4" angle={0.3} penumbra={1} />
-        <Grid position={[0, -0.51, 0]} args={[200, 200]} cellSize={1} cellThickness={1} cellColor="#e2e8f0" sectionSize={5} sectionThickness={1.5} sectionColor="#cbd5e1" fadeDistance={65} fadeStrength={1} />
+        <CameraRig scrollYProgress={scrollYProgress} isMobile={isMobile} />
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[10, 20, 10]} intensity={1.1} color="#ffffff" castShadow />
+        <spotLight position={[-10, 12, 5]} intensity={2.2} color="#ec4899" angle={0.35} penumbra={1} />
+        <spotLight position={[10, 8, -5]} intensity={2.2} color="#06b6d4" angle={0.35} penumbra={1} />
+        <Grid position={[0, -0.51, -80]} args={[260, 260]} cellSize={1} cellThickness={1} cellColor="#e2e8f0" sectionSize={5} sectionThickness={1.5} sectionColor="#cbd5e1" fadeDistance={75} fadeStrength={1} />
+        <EnhancedRaceTrack isMobile={isMobile} reducedMotion={reducedMotion} />
         <SceneErrorBoundary><RacingCar scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} /></SceneErrorBoundary>
-        {!reducedMotion && <Sparkles count={isMobile ? 30 : 120} scale={60} size={isMobile ? 1.5 : 3} speed={0.4} opacity={0.3} color="#ec4899" />}
-        <fog attach="fog" args={['#f8fafc', 10, isMobile ? 40 : 50]} />
+        {!reducedMotion && <Sparkles count={isMobile ? 35 : 130} scale={[70, 30, 180]} position={[0, 6, -80]} size={isMobile ? 1.5 : 3} speed={0.4} opacity={0.32} color="#ec4899" />}
+        <fog attach="fog" args={['#f8fafc', 18, isMobile ? 55 : 75]} />
       </Suspense>
     </Canvas>
   </div>
@@ -542,7 +827,13 @@ const Hero = ({ rotateX, rotateY, isMobile }) => {
 
 const Statistics = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
-  const stats = [ { label: t('Projects', 'प्रोजेक्ट्स'), value: '15+' }, { label: t('Web Platforms', 'वेब प्लेटफॉर्म'), value: '9+' }, { label: t('Technologies', 'तकनीकें'), value: '20+' }, { label: t('Credentials', 'प्रमाणपत्र'), value: '30+' }, { label: t('Features', 'विशेषताएं'), value: '100+' } ];
+  const stats = [
+    { label: t('Projects', 'प्रोजेक्ट्स'), value: '20+' },
+    { label: t('Web Platforms', 'वेब प्लेटफॉर्म'), value: '13+' },
+    { label: t('Technologies', 'तकनीकें'), value: '20+' },
+    { label: t('Credentials', 'प्रमाणपत्र'), value: '30+' },
+    { label: t('Features', 'विशेषताएं'), value: '100+' },
+  ];
   return (
     <section aria-label="Portfolio Statistics" className="py-12 md:py-20 relative z-10 pointer-events-none perspective-[1200px]">
       <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto will-change-transform">
@@ -561,7 +852,7 @@ const Statistics = ({ rotateX, rotateY, isMobile }) => {
 
 const ProfileAndExperience = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
-  
+
   return (
     <section id="experience" aria-labelledby="heading-experience" className="py-10 md:py-20 px-6 md:px-10 relative z-10 pointer-events-none perspective-[1200px]">
       <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pointer-events-auto items-start will-change-transform">
@@ -581,7 +872,7 @@ const ProfileAndExperience = ({ rotateX, rotateY, isMobile }) => {
             </div>
           </motion.div>
         </div>
-        
+
         <div className="lg:col-span-8 order-2 space-y-10 lg:pl-4">
           <motion.article onClick={playUISound} whileHover={!isMobile ? { y: -4, boxShadow: '0px 20px 40px -10px rgba(0,0,0,0.15)' } : {}} className="tts-card p-6 md:p-8 rounded-3xl border shadow-xl backdrop-blur-xl bg-gradient-to-br from-blue-50/90 to-purple-50/90 border-black/5 text-slate-800 transition-all duration-300 cursor-pointer">
             <div className="mb-4"><Text3D as="h2" id="heading-experience" depth={3} className="text-2xl font-black tracking-tight" gradient="from-slate-900 via-blue-900 to-slate-800" shadowColor="#93c5fd">{t('Professional Summary', 'व्यावसायिक सारांश')}</Text3D></div>
@@ -601,25 +892,25 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
   const [activeFilter, setActiveFilter] = useState('ALL');
   const filters = ['ALL', 'Websites', 'Website Games', 'Android', 'Extensions'];
   const allItems = [
-    { 
-      title: 'GalleryBox', type: 'App', category: 'Android', 
-      desc: t('Large-scale multi-domain multimedia platform combining Gallery, Stories, Trash lifecycles, Duo Music Player, Radio, and Video processing tools.', 'गैलरी, स्टोरीज़, ट्रैश लाइफ़साइकिल, डुओ म्यूज़िक प्लेयर, रेडियो और वीडियो प्रोसेसिंग टूल के संयोजन वाला बड़े पैमाने का मल्टी-डोमेन मल्टीमीडिया प्लेटफॉर्म।'), 
-      tags: ['Android'], icon: <Camera size={24} className="text-pink-500" />, url: 'https://play.google.com/store/apps/details?id=com.gallerybox' 
+    {
+      title: 'GalleryBox', type: 'App', category: 'Android',
+      desc: t('Large-scale multi-domain multimedia platform combining Gallery, Stories, Trash lifecycles, Duo Music Player, Radio, and Video processing tools.', 'गैलरी, स्टोरीज़, ट्रैश लाइफ़साइकिल, डुओ म्यूज़िक प्लेयर, रेडियो और वीडियो प्रोसेसिंग टूल के संयोजन वाला बड़े पैमाने का मल्टी-डोमेन मल्टीमीडिया प्लेटफॉर्म।'),
+      tags: ['Android'], icon: <Camera size={24} className="text-pink-500" />, url: 'https://play.google.com/store/apps/details?id=com.gallerybox'
     },
-    { 
-      title: 'Ananta Brahmanda', type: 'App', category: 'Android', 
-      desc: t('Spiritual and cosmic knowledge platform combining Vedic ephemeris with exact alarms, notifications, and persistent location background services.', 'सटीक अलार्म, सूचनाओं और स्थान पृष्ठभूमि सेवाओं के साथ वैदिक पंचांग के संयोजन वाला आध्यात्मिक और ब्रह्मांडीय ज्ञान मंच।'), 
-      tags: ['Android'], icon: <Globe size={24} className="text-purple-500" />, url: 'https://play.google.com/store/apps/details?id=com.brahmanda' 
+    {
+      title: 'Ananta Brahmanda', type: 'App', category: 'Android',
+      desc: t('Spiritual and cosmic knowledge platform combining Vedic ephemeris with exact alarms, notifications, and persistent location background services.', 'सटीक अलार्म, सूचनाओं और स्थान पृष्ठभूमि सेवाओं के साथ वैदिक पंचांग के संयोजन वाला आध्यात्मिक और ब्रह्मांडीय ज्ञान मंच।'),
+      tags: ['Android'], icon: <Globe size={24} className="text-purple-500" />, url: 'https://play.google.com/store/apps/details?id=com.brahmanda'
     },
-    { 
-      title: 'ResumeMakers', type: 'App', category: 'Android', 
-      desc: t('Comprehensive offline Android resume creator utilizing Apache POI for Excel and document processing, local DB, and FileProvider export infrastructure.', 'एक्सेल और दस्तावेज़ प्रसंस्करण के लिए अपाचे POI का उपयोग करने वाला व्यापक ऑफ़लाइन एंड्रॉइड बायोडाटा निर्माता।'), 
-      tags: ['Android'], icon: <Layers size={24} className="text-blue-500" />, url: 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker' 
+    {
+      title: 'ResumeMakers', type: 'App', category: 'Android',
+      desc: t('Comprehensive offline Android resume creator utilizing Apache POI for Excel and document processing, local DB, and FileProvider export infrastructure.', 'एक्सेल और दस्तावेज़ प्रसंस्करण के लिए अपाचे POI का उपयोग करने वाला व्यापक ऑफ़लाइन एंड्रॉइड बायोडाटा निर्माता।'),
+      tags: ['Android'], icon: <Layers size={24} className="text-blue-500" />, url: 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker'
     },
-    { 
-      title: 'Ananta Gita', type: 'App', category: 'Android', 
-      desc: t('Deeply immersive multilingual scripture reader covering the complete 18 Adhyayas. Translates Sanskrit source text into Hindi and English.', 'संपूर्ण 18 अध्यायों को कवर करने वाला गहराई से इमर्सिव बहुभाषी शास्त्र पाठक। संस्कृत को हिंदी और अंग्रेजी में अनुवाद करता है।'), 
-      tags: ['Android'], icon: <BookOpen size={24} className="text-orange-500" />, url: 'https://play.google.com/store/apps/details?id=com.anantagita' 
+    {
+      title: 'Ananta Gita', type: 'App', category: 'Android',
+      desc: t('Deeply immersive multilingual scripture reader covering the complete 18 Adhyayas. Translates Sanskrit source text into Hindi and English.', 'संपूर्ण 18 अध्यायों को कवर करने वाला गहराई से इमर्सिव बहुभाषी शास्त्र पाठक। संस्कृत को हिंदी और अंग्रेजी में अनुवाद करता है।'),
+      tags: ['Android'], icon: <BookOpen size={24} className="text-orange-500" />, url: 'https://play.google.com/store/apps/details?id=com.anantagita'
     },
     {
       title: 'Water Ejector',
@@ -630,25 +921,25 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       icon: <Smartphone size={24} className="text-cyan-500" />,
       url: 'https://play.google.com/store/apps/details?id=com.waterejector'
     },
-    { 
-      title: 'Cosmic Codex', type: 'Simulator', category: 'Websites', 
-      desc: t('An interactive 3D astrophysical simulator featuring Black Holes, Neutron Stars, and cosmic environments built on React Three Fiber.', 'रिएक्ट थ्री फाइबर पर निर्मित ब्लैक होल, न्यूट्रॉन स्टार और ब्रह्मांडीय वातावरण की विशेषता वाला एक इंटरैक्टिव 3D खगोल भौतिकी सिम्युलेटर।'), 
-      tags: ['Websites', 'Simulator', 'Web3D'], icon: <Orbit size={24} className="text-indigo-500" />, url: 'https://cosmic-codex-14559.web.app/' 
+    {
+      title: 'Cosmic Codex', type: 'Simulator', category: 'Websites',
+      desc: t('An interactive 3D astrophysical simulator featuring Black Holes, Neutron Stars, and cosmic environments built on React Three Fiber.', 'रिएक्ट थ्री फाइबर पर निर्मित ब्लैक होल, न्यूट्रॉन स्टार और ब्रह्मांडीय वातावरण की विशेषता वाला एक इंटरैक्टिव 3D खगोल भौतिकी सिम्युलेटर।'),
+      tags: ['Websites', 'Simulator', 'Web3D'], icon: <Orbit size={24} className="text-indigo-500" />, url: 'https://cosmic-codex-14559.web.app/'
     },
-    { 
-      title: 'Premium Portfolio 3D', type: 'Web3D', category: 'Websites', 
-      desc: t('Immersive interactive portfolio experience featuring a scroll-driven racing-car rig, dynamic particles, physics velocity, and bloom.', 'स्क्रॉल-संचालित रेसिंग-कार, गतिशील कणों और भौतिकी वेग की विशेषता वाला इमर्सिव इंटरैक्टिव पोर्टफोलियो अनुभव।'), 
-      tags: ['Websites'], icon: <MonitorSmartphone size={24} className="text-pink-500" />, url: 'https://portfolio-b1973.web.app/' 
+    {
+      title: 'Premium Portfolio 3D', type: 'Web3D', category: 'Websites',
+      desc: t('Immersive interactive portfolio experience featuring a scroll-driven racing-car rig, dynamic particles, physics velocity, and bloom.', 'स्क्रॉल-संचालित रेसिंग-कार, गतिशील कणों और भौतिकी वेग की विशेषता वाला इमर्सिव इंटरैक्टिव पोर्टफोलियो अनुभव।'),
+      tags: ['Websites'], icon: <MonitorSmartphone size={24} className="text-pink-500" />, url: 'https://portfolio-b1973.web.app/'
     },
-    { 
-      title: 'Gaystiny', type: 'Prank', category: 'Websites', 
-      desc: t('A humorous interactive prank questionnaire with animated transitions, dynamic form states, and playful fictional results.', 'हास्यपूर्ण काल्पनिक परिणामों और एनिमेटेड ट्रांज़िशन के साथ एक इंटरैक्टिव प्रैंक प्रश्नावली वेबसाइट।'), 
-      tags: ['Websites', 'Prank', 'Entertainment'], icon: <SmilePlus size={24} className="text-yellow-500" />, url: 'https://gaystiny-a5016.web.app/' 
+    {
+      title: 'Gaystiny', type: 'Prank', category: 'Websites',
+      desc: t('A humorous interactive prank questionnaire with animated transitions, dynamic form states, and playful fictional results.', 'हास्यपूर्ण काल्पनिक परिणामों और एनिमेटेड ट्रांज़िशन के साथ एक इंटरैक्टिव प्रैंक प्रश्नावली वेबसाइट।'),
+      tags: ['Websites', 'Prank', 'Entertainment'], icon: <SmilePlus size={24} className="text-yellow-500" />, url: 'https://gaystiny-a5016.web.app/'
     },
-    { 
-      title: 'Mandir Dharshan', type: 'Web', category: 'Websites', 
-      desc: t('Large-scale visual temple knowledge catalogue heavily driven by structured local data, featuring custom location searches and dark mode.', 'कस्टम स्थान खोजों और डार्क मोड की विशेषता वाला संरचित स्थानीय डेटा द्वारा संचालित बड़े पैमाने का दृश्य मंदिर ज्ञान कैटलॉग।'), 
-      tags: ['Websites'], icon: <Globe size={24} className="text-orange-500" />, url: 'https://mandir-dharshan.web.app/' 
+    {
+      title: 'Mandir Dharshan', type: 'Web', category: 'Websites',
+      desc: t('Large-scale visual temple knowledge catalogue heavily driven by structured local data, featuring custom location searches and dark mode.', 'कस्टम स्थान खोजों और डार्क मोड की विशेषता वाला संरचित स्थानीय डेटा द्वारा संचालित बड़े पैमाने का दृश्य मंदिर ज्ञान कैटलॉग।'),
+      tags: ['Websites'], icon: <Globe size={24} className="text-orange-500" />, url: 'https://mandir-dharshan.web.app/'
     },
     {
       title: 'Who Is God?',
@@ -709,7 +1000,8 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       tags: ['Website Games', '3D Game', 'Minimax AI', 'Game'],
       icon: <Gamepad2 size={24} className="text-cyan-500" />,
       url: 'https://tic-tac-toe-2fa6d.web.app/'
-    },{
+    },
+    {
       title: '3D Business Board Game',
       type: 'Web Game',
       category: 'Website Games',
@@ -794,6 +1086,7 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       url: 'https://github.com/ishanmall/WhatsAppSwift'
     }
   ];
+
   const filteredItems = allItems.filter(item => {
     const filterMatch = activeFilter === 'ALL' || item.category === activeFilter || item.tags.includes(activeFilter);
     const searchMatch = item.title.toLowerCase().includes(searchTerm.toLowerCase()) || item.desc.toLowerCase().includes(searchTerm.toLowerCase()) || item.tags.some(tg => tg.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -817,11 +1110,11 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
         </div>
         <div className="relative max-w-3xl mb-8 group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><Search className="text-slate-400 group-focus-within:text-pink-500 transition-colors" size={20} /></div>
-          <input type="text" aria-label="Search projects" placeholder={t("Search projects, technologies, architectures...", "प्रोजेक्ट्स, तकनीक, आर्किटेक्चर खोजें...")} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm md:text-base font-medium text-slate-900 placeholder-slate-400 shadow-sm transition-all" />
+          <input type="text" aria-label="Search projects" placeholder={t('Search projects, technologies, architectures...', 'प्रोजेक्ट्स, तकनीक, आर्किटेक्चर खोजें...')} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm md:text-base font-medium text-slate-900 placeholder-slate-400 shadow-sm transition-all" />
         </div>
         <div className="flex flex-wrap gap-2 mb-12">
           {filters.map((filter) => (
-            <motion.button key={filter} onClick={() => { playUISound(); setActiveFilter(filter); }} whileHover={{ y: -3, boxShadow: '0 8px 15px -3px rgba(0,0,0,0.1)' }} whileTap={{ y: 0, boxShadow: 'none' }} className={`tts-card px-4 py-2 rounded-full text-xs font-bold transition-all border flex items-center gap-2 ${ activeFilter === filter ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-md' : 'bg-white/90 text-slate-700 hover:bg-white border-slate-200 shadow-sm' }`}>
+            <motion.button key={filter} onClick={() => { playUISound(); setActiveFilter(filter); }} whileHover={{ y: -3, boxShadow: '0 8px 15px -3px rgba(0,0,0,0.1)' }} whileTap={{ y: 0, boxShadow: 'none' }} className={`tts-card px-4 py-2 rounded-full text-xs font-bold transition-all border flex items-center gap-2 ${activeFilter === filter ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-md' : 'bg-white/90 text-slate-700 hover:bg-white border-slate-200 shadow-sm'}`}>
               {filter === 'ALL' && <Filter size={14} />} <Text3D depth={1} color="currentColor">{getFilterLabel(filter)}</Text3D>
             </motion.button>
           ))}
@@ -831,7 +1124,7 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
             {filteredItems.length > 0 ? (
               filteredItems.map((item) => {
                 const CardComponent = item.url ? motion.a : motion.article;
-                const linkProps = item.url ? { href: item.url, target: "_blank", rel: "noopener noreferrer", title: `${item.title} — ${item.type} by Ishan Mall` } : {};
+                const linkProps = item.url ? { href: item.url, target: '_blank', rel: 'noopener noreferrer', title: `${item.title} — ${item.type} by Ishan Mall` } : {};
                 return (
                   <CardComponent {...linkProps} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.3 }} key={item.title} onClick={playUISound} whileHover={!isMobile ? { y: -8, boxShadow: '0px 25px 40px -10px rgba(0,0,0,0.15)' } : {}} className={`tts-card flex flex-col p-6 md:p-8 rounded-3xl border shadow-lg backdrop-blur-xl bg-white/80 border-black/5 h-full transition-all group ${item.url ? 'cursor-pointer' : ''}`}>
                     <div className="flex justify-between items-start mb-4">
@@ -1017,58 +1310,58 @@ const CertificationsSection = ({ rotateX, rotateY, isMobile }) => {
 const TrainingCertificationsSection = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
   const trainingData = [
-    { 
-      org: t('NASA', 'नासा'), 
-      courses: [ 
-        t('Fundamentals of Remote Sensing — Module 1: Why Earth Observations?; Module 2: What is Remote Sensing?; Module 3: How Does Remote Sensing Work?; Module 4: How Can I Use Remote Sensing Data?', 'रिमोट सेंसिंग के मूल सिद्धांत — मॉड्यूल 1: पृथ्वी अवलोकन क्यों?; मॉड्यूल 2: रिमोट सेंसिंग क्या है?; मॉड्यूल 3: रिमोट सेंसिंग कैसे काम करता है?; मॉड्यूल 4: मैं रिमोट सेंसिंग डेटा का उपयोग कैसे कर सकता हूं?'), 
-        t('Fundamentals of Remote Sensing for Air Quality Application — Module 1: Why Use Remote Sensing for Air Quality?; Module 2: What Determines Air Quality?; Module 3: How Do We Measure Air Quality with Remote Sensors?; Module 4: How Can We Use Remote Sensing Data for Air Quality Applications?; Knowledge Check and Survey', 'वायु गुणवत्ता अनुप्रयोग के लिए रिमोट सेंसिंग के मूल सिद्धांत — मॉड्यूल 1: वायु गुणवत्ता के लिए रिमोट सेंसिंग का उपयोग क्यों करें?; मॉड्यूल 2: वायु गुणवत्ता क्या निर्धारित करती है?; मॉड्यूल 3: हम रिमोट सेंसर से वायु गुणवत्ता कैसे मापते हैं?; मॉड्यूल 4: हम वायु गुणवत्ता अनुप्रयोगों के लिए रिमोट सेंसिंग डेटा का उपयोग कैसे कर सकते हैं?; ज्ञान की जांच और सर्वेक्षण'), 
-        t('Hyperspectral Data for Land and Coastal Systems — Module 1: Overview of Hyperspectral Data; Module 2: Hyperspectral Data for Land Management; Module 3: Hyperspectral Data for Coastal and Ocean Systems', 'भूमि और तटीय प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा — मॉड्यूल 1: हाइपरस्पेक्ट्रल डेटा का अवलोकन; मॉड्यूल 2: भूमि प्रबंधन के लिए हाइपरस्पेक्ट्रल डेटा; मॉड्यूल 3: तटीय और महासागर प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा'), 
-        t('Sustainable Earth Science Applications — Modules 1–3: Earth Observations Applications Pathway from Concept to User Adoption; Partner and End-User Collaboration; Communication Strategies; EO Application Project Management; Community and Societal Benefits; User Impact Evaluation', 'सतत पृथ्वी विज्ञान अनुप्रयोग — मॉड्यूल 1-3: अवधारणा से उपयोगकर्ता अपनाने तक पृथ्वी अवलोकन अनुप्रयोग मार्ग; भागीदार और अंतिम-उपयोगकर्ता सहयोग; संचार रणनीतियां; ईओ अनुप्रयोग परियोजना प्रबंधन; सामुदायिक और सामाजिक लाभ; उपयोगकर्ता प्रभाव मूल्यांकन'), 
+    {
+      org: t('NASA', 'नासा'),
+      courses: [
+        t('Fundamentals of Remote Sensing — Module 1: Why Earth Observations?; Module 2: What is Remote Sensing?; Module 3: How Does Remote Sensing Work?; Module 4: How Can I Use Remote Sensing Data?', 'रिमोट सेंसिंग के मूल सिद्धांत — मॉड्यूल 1: पृथ्वी अवलोकन क्यों?; मॉड्यूल 2: रिमोट सेंसिंग क्या है?; मॉड्यूल 3: रिमोट सेंसिंग कैसे काम करता है?; मॉड्यूल 4: मैं रिमोट सेंसिंग डेटा का उपयोग कैसे कर सकता हूं?'),
+        t('Fundamentals of Remote Sensing for Air Quality Application — Module 1: Why Use Remote Sensing for Air Quality?; Module 2: What Determines Air Quality?; Module 3: How Do We Measure Air Quality with Remote Sensors?; Module 4: How Can We Use Remote Sensing Data for Air Quality Applications?; Knowledge Check and Survey', 'वायु गुणवत्ता अनुप्रयोग के लिए रिमोट सेंसिंग के मूल सिद्धांत — मॉड्यूल 1: वायु गुणवत्ता के लिए रिमोट सेंसिंग का उपयोग क्यों करें?; मॉड्यूल 2: वायु गुणवत्ता क्या निर्धारित करती है?; मॉड्यूल 3: हम रिमोट सेंसर से वायु गुणवत्ता कैसे मापते हैं?; मॉड्यूल 4: हम वायु गुणवत्ता अनुप्रयोगों के लिए रिमोट सेंसिंग डेटा का उपयोग कैसे कर सकते हैं?; ज्ञान की जांच और सर्वेक्षण'),
+        t('Hyperspectral Data for Land and Coastal Systems — Module 1: Overview of Hyperspectral Data; Module 2: Hyperspectral Data for Land Management; Module 3: Hyperspectral Data for Coastal and Ocean Systems', 'भूमि और तटीय प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा — मॉड्यूल 1: हाइपरस्पेक्ट्रल डेटा का अवलोकन; मॉड्यूल 2: भूमि प्रबंधन के लिए हाइपरस्पेक्ट्रल डेटा; मॉड्यूल 3: तटीय और महासागर प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा'),
+        t('Sustainable Earth Science Applications — Modules 1–3: Earth Observations Applications Pathway from Concept to User Adoption; Partner and End-User Collaboration; Communication Strategies; EO Application Project Management; Community and Societal Benefits; User Impact Evaluation', 'सतत पृथ्वी विज्ञान अनुप्रयोग — मॉड्यूल 1-3: अवधारणा से उपयोगकर्ता अपनाने तक पृथ्वी अवलोकन अनुप्रयोग मार्ग; भागीदार और अंतिम-उपयोगकर्ता सहयोग; संचार रणनीतियां; ईओ अनुप्रयोग परियोजना प्रबंधन; सामुदायिक और सामाजिक लाभ; उपयोगकर्ता प्रभाव मूल्यांकन'),
         t('NASA Open Science 101 — Open Science Principles, Practices, Collaboration, Transparency, Reproducibility, Data Sharing and Open Research Workflows', 'नासा ओपन साइंस 101 — ओपन साइंस सिद्धांत, प्रथाएं, सहयोग, पारदर्शिता, प्रतिलिपि प्रस्तुत करने योग्यता, डेटा साझाकरण और ओपन रिसर्च वर्कफ़्लो'),
         t('NASA Open Science Essentials — Open Science Principles, Practices, Collaboration, Transparency, Reproducibility, Data Sharing and Open Research Workflows', 'नासा ओपन साइंस एसेंशियल्स — ओपन साइंस सिद्धांत, प्रथाएं, सहयोग, पारदर्शिता, प्रतिलिपि प्रस्तुत करने योग्यता, डेटा साझाकरण और ओपन रिसर्च वर्कफ़्लो'),
         t('Introduction to Satellite Remote Sensing for Air Quality Applications — Session 1: Overview of ARSET and Introduction to Satellite Remote Sensing; Session 2: Fundamentals of Remote Sensing Imagery and Tools to Access; Session 3: NASA Aerosol Products for Particulate Matter Air Quality; Session 4: NASA Trace Gas Products; Session 5: Course Overview, Q&A, and Future Satellite Capabilities for Air Quality Monitoring', 'वायु गुणवत्ता अनुप्रयोगों के लिए उपग्रह रिमोट सेंसिंग का परिचय — सत्र 1: ARSET का परिचय और उपग्रह रिमोट सेंसिंग; सत्र 2: रिमोट सेंसिंग इमेजरी के मूल सिद्धांत और डेटा एक्सेस टूल; सत्र 3: पार्टिकुलेट मैटर वायु गुणवत्ता के लिए NASA एयरोसोल उत्पाद; सत्र 4: NASA ट्रेस गैस उत्पाद; सत्र 5: पाठ्यक्रम सारांश, प्रश्नोत्तर और वायु गुणवत्ता निगरानी के लिए भविष्य की उपग्रह क्षमताएँ')
-      ], 
-      icon: <Rocket size={20} className="text-blue-500" /> 
+      ],
+      icon: <Rocket size={20} className="text-blue-500" />
     },
-    { 
-      org: t('ISRO / IIRS', 'इसरो / आईआईआरएस'), 
-      courses: [ 
-        t('Aerosols: Measurement, Retrieval and Impacts — Physics & Optics, Aerosol Forcing, Boundary Layer Dynamics, Aerosol Chemistry, Health Impacts, Ground-Based Instrumentation, Remote Sensing Retrieval, Aerosol Modelling, WRF-Chem, CMAQ, GEOS-Chem, AI/ML-based Retrieval, Satellite/AERONET/Reanalysis Data and iAOD Visualization', 'एरोसोल: मापन, पुनर्प्राप्ति और प्रभाव — भौतिकी और प्रकाशिकी, एरोसोल फोर्सिंग, सीमा परत गतिशीलता, एरोसोल रसायन विज्ञान, स्वास्थ्य प्रभाव, ग्राउंड-आधारित उपकरण, रिमोट सेंसिंग पुनर्प्राप्ति, एरोसोल मॉडलिंग, WRF-Chem, CMAQ, GEOS-Chem, AI/ML-आधारित पुनर्प्राप्ति, सैटेलाइट/AERONET/पुनर्विश्लेषण डेटा और iAOD विज़ुअलाइज़ेशन'), 
-        t('AI/ML for Geodata Analysis — GIS Data Analytics, Data Collection, Data Cleaning, Exploratory Data Analysis, Data Visualization, Statistics, Digital Image Processing, Image Enhancement, Image Restoration, Image Transforms, Image Segmentation, Object Detection, Foundation Models for Geodata, Spatial Data Science, Python Image Processing, Geometric Transformations, Image Filtering, Machine Learning, ANN, Deep Learning, CNN, RNN, Image Classification, Instance & Semantic Segmentation, GeoAI, Agriculture Analytics, Smart Governance, Generative AI, LLMs and NLP for Geodata', 'जियोडेटा विश्लेषण के लिए एआई/एमएल — जीआईएस डेटा एनालिटिक्स, डेटा संग्रह, डेटा क्लीनिंग, एक्सप्लोरेटरी डेटा एनालिसिस, डेटा विज़ुअलाइज़ेशन, सांख्यिकी, डिजिटल इमेज प्रोसेसिंग, इमेज एन्हांसमेंट, इमेज रिस्टोरेशन, इमेज ट्रांसफॉर्म्स, इमेज सेगमेंटेशन, ऑब्जेक्ट डिटेक्शन, जियोडेटा के लिए फाउंडेशन मॉडल, स्थानिक डेटा साइंस, पायथन इमेज प्रोसेसिंग, ज्यामितीय ट्रांसफॉर्मेशन, इमेज फ़िल्टरिंग, मशीन लर्निंग, एएनएन, डीप लर्निंग, सीएनएन, आरएनएन, इमेज क्लासिफिकेशन, इंस्टेंस और सिमेंटिक सेगमेंटेशन, जियोएआई, कृषि एनालिटिक्स, स्मार्ट गवर्नेंस, जनरेटिव एआई, एलएलएम और जियोडेटा के लिए एनएलपी'), 
-        t('Climate Change Induced Disasters — Geospatial Technology Applications for Cryospheric Hazards, Forest Fires, Heatwaves, Droughts and Hydrological Hazards', 'जलवायु परिवर्तन से प्रेरित आपदाएं — क्रायोस्फेरिक खतरों, जंगल की आग, हीटवेव, सूखे और हाइड्रोलॉजिकल खतरों के लिए भू-स्थानिक प्रौद्योगिकी अनुप्रयोग'), 
+    {
+      org: t('ISRO / IIRS', 'इसरो / आईआईआरएस'),
+      courses: [
+        t('Aerosols: Measurement, Retrieval and Impacts — Physics & Optics, Aerosol Forcing, Boundary Layer Dynamics, Aerosol Chemistry, Health Impacts, Ground-Based Instrumentation, Remote Sensing Retrieval, Aerosol Modelling, WRF-Chem, CMAQ, GEOS-Chem, AI/ML-based Retrieval, Satellite/AERONET/Reanalysis Data and iAOD Visualization', 'एरोसोल: मापन, पुनर्प्राप्ति और प्रभाव — भौतिकी और प्रकाशिकी, एरोसोल फोर्सिंग, सीमा परत गतिशीलता, एरोसोल रसायन विज्ञान, स्वास्थ्य प्रभाव, ग्राउंड-आधारित उपकरण, रिमोट सेंसिंग पुनर्प्राप्ति, एरोसोल मॉडलिंग, WRF-Chem, CMAQ, GEOS-Chem, AI/ML-आधारित पुनर्प्राप्ति, सैटेलाइट/AERONET/पुनर्विश्लेषण डेटा और iAOD विज़ुअलाइज़ेशन'),
+        t('AI/ML for Geodata Analysis — GIS Data Analytics, Data Collection, Data Cleaning, Exploratory Data Analysis, Data Visualization, Statistics, Digital Image Processing, Image Enhancement, Image Restoration, Image Transforms, Image Segmentation, Object Detection, Foundation Models for Geodata, Spatial Data Science, Python Image Processing, Geometric Transformations, Image Filtering, Machine Learning, ANN, Deep Learning, CNN, RNN, Image Classification, Instance & Semantic Segmentation, GeoAI, Agriculture Analytics, Smart Governance, Generative AI, LLMs and NLP for Geodata', 'जियोडेटा विश्लेषण के लिए एआई/एमएल — जीआईएस डेटा एनालिटिक्स, डेटा संग्रह, डेटा क्लीनिंग, एक्सप्लोरेटरी डेटा एनालिसिस, डेटा विज़ुअलाइज़ेशन, सांख्यिकी, डिजिटल इमेज प्रोसेसिंग, इमेज एन्हांसमेंट, इमेज रिस्टोरेशन, इमेज ट्रांसफॉर्म्स, इमेज सेगमेंटेशन, ऑब्जेक्ट डिटेक्शन, जियोडेटा के लिए फाउंडेशन मॉडल, स्थानिक डेटा साइंस, पायथन इमेज प्रोसेसिंग, ज्यामितीय ट्रांसफॉर्मेशन, इमेज फ़िल्टरिंग, मशीन लर्निंग, एएनएन, डीप लर्निंग, सीएनएन, आरएनएन, इमेज क्लासिफिकेशन, इंस्टेंस और सिमेंटिक सेगमेंटेशन, जियोएआई, कृषि एनालिटिक्स, स्मार्ट गवर्नेंस, जनरेटिव एआई, एलएलएम और जियोडेटा के लिए एनएलपी'),
+        t('Climate Change Induced Disasters — Geospatial Technology Applications for Cryospheric Hazards, Forest Fires, Heatwaves, Droughts and Hydrological Hazards', 'जलवायु परिवर्तन से प्रेरित आपदाएं — क्रायोस्फेरिक खतरों, जंगल की आग, हीटवेव, सूखे और हाइड्रोलॉजिकल खतरों के लिए भू-स्थानिक प्रौद्योगिकी अनुप्रयोग'),
         t('Earth Observations & Tropical Cyclone Monitoring and Forecasting — Tropical Cyclone Genesis, Structure & Life Cycle, Numerical Weather Prediction Models, Multi-Sensor Earth Observation Satellites, Cyclone Monitoring, Data Assimilation, AI/ML Forecasting, Next-Generation AI for Extreme Weather Prediction, Cyclone-Induced Inundation, Hazard Mitigation and Operational Monitoring Products', 'पृथ्वी अवलोकन और उष्णकटिबंधीय चक्रवात निगरानी और पूर्वानुमान — उष्णकटिबंधीय चक्रवात उत्पत्ति, संरचना और जीवन चक्र, संख्यात्मक मौसम पूर्वानुमान मॉडल, मल्टी-सेंसर पृथ्वी अवलोकन उपग्रह, चक्रवात निगरानी, डेटा आत्मसात, एआई/एमएल पूर्वानुमान, चरम मौसम पूर्वानुमान के लिए अगली पीढ़ी का एआई, चक्रवात-प्रेरित जलप्लावन, खतरे को कम करना और परिचालन निगरानी उत्पाद'),
         t('AI/ML for Hydroinformatics — Basics of AI/ML; Introduction to Water Resources & AI/ML for Snow and Glacier Studies; Surface Water and Water Quality Mapping; Rainfall Runoff Modelling; Discharge/Flood Forecasting', 'हाइड्रोइंफॉर्मेटिक्स के लिए एआई/एमएल — एआई/एमएल के मूल सिद्धांत; जल संसाधनों का परिचय और बर्फ व ग्लेशियर अध्ययन के लिए एआई/एमएल; सतही जल और जल गुणवत्ता मानचित्रण; वर्षा-अपवाह मॉडलिंग; डिस्चार्ज/बाढ़ पूर्वानुमान'),
         t('NISAR Applications — SAR Fundamentals and NISAR Mission Overview; Overview of NISAR Products; Polarimetric Analysis using NISAR Data; Interferometric Analysis using NISAR Data; NISAR Data Applications', 'निसार (NISAR) अनुप्रयोग — SAR के मूल सिद्धांत और निसार मिशन का अवलोकन; निसार उत्पादों का अवलोकन; निसार डेटा का उपयोग करके पोलरिमेट्रिक विश्लेषण; निसार डेटा का उपयोग करके इंटरफेरोमेट्रिक विश्लेषण; निसार डेटा अनुप्रयोग'),
-        t('Science Discussion (Vigyan Charcha) — Disasters; Remote Sensing & Geospatial Technology Concepts; Space Technology Applications in Social Development; Agriculture & Soil; Environment & Ecology; Water Resources; Geology; Urban Regions; Atmosphere; Emerging Space Applications Discussion', 'विज्ञान चर्चा  — आपदा; सुदूर संवेदन एवं भू-स्थानिक प्रौद्योगिकी अवधारणाएँ; सामाजिक विकास में अंतरिक्ष प्रौद्योगिकी का अनुप्रयोग; कृषि और मृदा; पर्यावरण एवं पारिस्थितिकी; जल संसाधन; भूविज्ञान; शहरी क्षेत्र; वायुमंडल; उभरते अंतरिक्ष अनुप्रयोग परिचर्चा'),
+        t('Science Discussion (Vigyan Charcha) — Disasters; Remote Sensing & Geospatial Technology Concepts; Space Technology Applications in Social Development; Agriculture & Soil; Environment & Ecology; Water Resources; Geology; Urban Regions; Atmosphere; Emerging Space Applications Discussion', 'विज्ञान चर्चा — आपदा; सुदूर संवेदन एवं भू-स्थानिक प्रौद्योगिकी अवधारणाएँ; सामाजिक विकास में अंतरिक्ष प्रौद्योगिकी का अनुप्रयोग; कृषि और मृदा; पर्यावरण एवं पारिस्थितिकी; जल संसाधन; भूविज्ञान; शहरी क्षेत्र; वायुमंडल; उभरते अंतरिक्ष अनुप्रयोग परिचर्चा'),
         t('Basics of Remote Sensing, Geographical Information System (GIS) and Global Navigation Satellite System (GNSS): Module 1: Remote Sensing & Digital Image Analysis; Module 2: Global Navigation Satellite System (GNSS); Module 3: Geographical Information System (GIS); Module 4: Overview of Geocomputation and Geo-web Services; Module 5: RS & GIS Applications in Natural Resource Management', 'सुदूर संवेदन (RS), भौगोलिक सूचना प्रणाली (GIS) और वैश्विक नेविगेशन उपग्रह प्रणाली (GNSS) के मूल सिद्धांत : मॉड्यूल 1: सुदूर संवेदन और डिजिटल छवि विश्लेषण; मॉड्यूल 2: वैश्विक नेविगेशन उपग्रह प्रणाली; मॉड्यूल 3: भौगोलिक सूचना प्रणाली; मॉड्यूल 4: जियोकम्प्यूटेशन और जियो-वेब सेवाओं का अवलोकन; मॉड्यूल 5: प्राकृतिक संसाधन प्रबंधन में RS और GIS अनुप्रयोग')
-      ], 
-      icon: <Globe size={20} className="text-orange-500" /> 
+      ],
+      icon: <Globe size={20} className="text-orange-500" />
     },
-    { 
-      org: t('Android App Development', 'एंड्रॉइड ऐप डेवलपमेंट'), 
-      courses: [ 
-        t('Android App Development — Native Android application development, Kotlin, Jetpack development, Android UI, app interactivity, additional screens, internet connectivity, Firebase integration, Google Play Store publishing, AI-assisted Android development and final project development.', 'एंड्रॉइड ऐप डेवलपमेंट — नेटिव एंड्रॉइड एप्लिकेशन डेवलपमेंट, कोटलिन, जेटपैक डेवलपमेंट, एंड्रॉइड यूआई, ऐप इंटरैक्टिविटी, अतिरिक्त स्क्रीन, इंटरनेट कनेक्टिविटी, फायरबेस एकीकरण, गूगल प्ले स्टोर पब्लिशिंग, एआई-असिस्टेड एंड्रॉइड डेवलपमेंट और अंतिम प्रोजेक्ट डेवलपमेंट।'), 
-        t('Android App Development with AI — Jumpstart Your Android Adventure; Kotlin Bootcamp; Kickstarting Android App Development: Kotlin and Jetpack Compose; Levelling Up Kotlin Skills; Making an Android App Interactive; Adding Additional Screens to our Android App; Connecting Our App to the Internet; Introduction to BaaS and Firebase; Listing Apps in Google Play Store; Future of Android Development: Artificial Intelligence & Kotlin Multiplatform; The Final Project; Final Test.', 'एआई के साथ एंड्रॉइड ऐप डेवलपमेंट — अपने एंड्रॉइड एडवेंचर को जंपस्टार्ट करें; कोटलिन बूटकैंप; एंड्रॉइड ऐप डेवलपमेंट की शुरुआत: कोटलिन और जेटपैक कंपोज़; कोटलिन कौशल को बढ़ाना; एंड्रॉइड ऐप को इंटरैक्टिव बनाना; हमारे एंड्रॉइड ऐप में अतिरिक्त स्क्रीन जोड़ना; हमारे ऐप को इंटरनेट से जोड़ना; BaaS और फायरबेस का परिचय; गूगल प्ले स्टोर में ऐप्स सूचीबद्ध करना; एंड्रॉइड डेवलपमेंट का भविष्य: आर्टिफिशियल इंटेलिजेंस और कोटलिन मल्टीप्लेटफ़ॉर्म; अंतिम प्रोजेक्ट; अंतिम टेस्ट।') 
-      ], 
-      icon: <Smartphone size={20} className="text-green-500" /> 
+    {
+      org: t('Android App Development', 'एंड्रॉइड ऐप डेवलपमेंट'),
+      courses: [
+        t('Android App Development — Native Android application development, Kotlin, Jetpack development, Android UI, app interactivity, additional screens, internet connectivity, Firebase integration, Google Play Store publishing, AI-assisted Android development and final project development.', 'एंड्रॉइड ऐप डेवलपमेंट — नेटिव एंड्रॉइड एप्लिकेशन डेवलपमेंट, कोटलिन, जेटपैक डेवलपमेंट, एंड्रॉइड यूआई, ऐप इंटरैक्टिविटी, अतिरिक्त स्क्रीन, इंटरनेट कनेक्टिविटी, फायरबेस एकीकरण, गूगल प्ले स्टोर पब्लिशिंग, एआई-असिस्टेड एंड्रॉइड डेवलपमेंट और अंतिम प्रोजेक्ट डेवलपमेंट।'),
+        t('Android App Development with AI — Jumpstart Your Android Adventure; Kotlin Bootcamp; Kickstarting Android App Development: Kotlin and Jetpack Compose; Levelling Up Kotlin Skills; Making an Android App Interactive; Adding Additional Screens to our Android App; Connecting Our App to the Internet; Introduction to BaaS and Firebase; Listing Apps in Google Play Store; Future of Android Development: Artificial Intelligence & Kotlin Multiplatform; The Final Project; Final Test.', 'एआई के साथ एंड्रॉइड ऐप डेवलपमेंट — अपने एंड्रॉइड एडवेंचर को जंपस्टार्ट करें; कोटलिन बूटकैंप; एंड्रॉइड ऐप डेवलपमेंट की शुरुआत: कोटलिन और जेटपैक कंपोज़; कोटलिन कौशल को बढ़ाना; एंड्रॉइड ऐप को इंटरैक्टिव बनाना; हमारे एंड्रॉइड ऐप में अतिरिक्त स्क्रीन जोड़ना; हमारे ऐप को इंटरनेट से जोड़ना; BaaS और फायरबेस का परिचय; गूगल प्ले स्टोर में ऐप्स सूचीबद्ध करना; एंड्रॉइड डेवलपमेंट का भविष्य: आर्टिफिशियल इंटेलिजेंस और कोटलिन मल्टीप्लेटफ़ॉर्म; अंतिम प्रोजेक्ट; अंतिम टेस्ट।')
+      ],
+      icon: <Smartphone size={20} className="text-green-500" />
     },
-    { 
-      org: t('AI / AI Training', 'एआई / एआई प्रशिक्षण'), 
-      courses: [ 
-        t('YUVA AI for ALL — NASSCOM FutureSkills Prime: The Future of AI, AI Ethics and Responsible AI, AI Capability to Think and Plan, AI to Learn and Create, and the Technology Behind AI', 'सभी के लिए युवा एआई — नैसकॉम फ्यूचरस्किल्स प्राइम: एआई का भविष्य, एआई नैतिकता और जिम्मेदार एआई, सोचने और योजना बनाने की एआई क्षमता, सीखने और बनाने के लिए एआई, और एआई के पीछे की तकनीक'), 
-        t('YUVA Artificial Intelligence (AI) — TCS iON: The Future of AI, AI Ethics and Responsible AI, AI Capability to Think and Plan, AI to Learn and Create, and the Technology Behind AI', 'युवा आर्टिफिशियल इंटेलिजेंस (एआई) — टीसीएस आईओएन: एआई का भविष्य, एआई नैतिकता और जिम्मेदार एआई, सोचने और योजना बनाने की एआई क्षमता, सीखने और बनाने के लिए एआई, और एआई के पीछे की तकनीक') 
-      ], 
-      icon: <BrainCircuit size={20} className="text-purple-500" /> 
+    {
+      org: t('AI / AI Training', 'एआई / एआई प्रशिक्षण'),
+      courses: [
+        t('YUVA AI for ALL — NASSCOM FutureSkills Prime: The Future of AI, AI Ethics and Responsible AI, AI Capability to Think and Plan, AI to Learn and Create, and the Technology Behind AI', 'सभी के लिए युवा एआई — नैसकॉम फ्यूचरस्किल्स प्राइम: एआई का भविष्य, एआई नैतिकता और जिम्मेदार एआई, सोचने और योजना बनाने की एआई क्षमता, सीखने और बनाने के लिए एआई, और एआई के पीछे की तकनीक'),
+        t('YUVA Artificial Intelligence (AI) — TCS iON: The Future of AI, AI Ethics and Responsible AI, AI Capability to Think and Plan, AI to Learn and Create, and the Technology Behind AI', 'युवा आर्टिफिशियल इंटेलिजेंस (एआई) — टीसीएस आईओएन: एआई का भविष्य, एआई नैतिकता और जिम्मेदार एआई, सोचने और योजना बनाने की एआई क्षमता, सीखने और बनाने के लिए एआई, और एआई के पीछे की तकनीक')
+      ],
+      icon: <BrainCircuit size={20} className="text-purple-500" />
     },
-    { 
-      org: t('Other', 'अन्य'), 
-      courses: [ 
-        t('Operating Systems Basics — Cisco Networking Academy: Android, Linux, Mobile Network Connectivity, Operating System Security, Windows, iOS', 'ऑपरेटिंग सिस्टम बेसिक्स — सिस्को नेटवर्किंग अकादमी: एंड्रॉइड, लिनक्स, मोबाइल नेटवर्क कनेक्टिविटी, ऑपरेटिंग सिस्टम सुरक्षा, विंडोज, आईओएस'), 
-        t('Visit Bharat Online Pledge; Recognition; VBYLD 2026', 'विजिट भारत ऑनलाइन प्रतिज्ञा; मान्यता; VBYLD 2026'), 
-        t('TATA Crucible Campus Quiz 2025', 'टाटा क्रूसिबल कैंपस क्विज़ 2025'), 
-        t("Puzzler's Pursuit — IIM Rohtak", 'पज़लर्स परस्यूट — आईआईएम रोहतक') 
-      ], 
-      icon: <Award size={20} className="text-pink-500" /> 
+    {
+      org: t('Other', 'अन्य'),
+      courses: [
+        t('Operating Systems Basics — Cisco Networking Academy: Android, Linux, Mobile Network Connectivity, Operating System Security, Windows, iOS', 'ऑपरेटिंग सिस्टम बेसिक्स — सिस्को नेटवर्किंग अकादमी: एंड्रॉइड, लिनक्स, मोबाइल नेटवर्क कनेक्टिविटी, ऑपरेटिंग सिस्टम सुरक्षा, विंडोज, आईओएस'),
+        t('Visit Bharat Online Pledge; Recognition; VBYLD 2026', 'विजिट भारत ऑनलाइन प्रतिज्ञा; मान्यता; VBYLD 2026'),
+        t('TATA Crucible Campus Quiz 2025', 'टाटा क्रूसिबल कैंपस क्विज़ 2025'),
+        t("Puzzler's Pursuit — IIM Rohtak", 'पज़लर्स परस्यूट — आईआईएम रोहतक')
+      ],
+      icon: <Award size={20} className="text-pink-500" />
     }
   ];
 
@@ -1117,7 +1410,7 @@ const Footer = ({ rotateX, rotateY, isMobile }) => {
       <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto border-t border-slate-200 pt-16 pointer-events-auto will-change-transform">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
           <div className="lg:col-span-7 space-y-6">
-            <Text3D as="h2" id="heading-contact" depth={6} className="tts-card text-4xl md:text-6xl font-black tracking-tighter cursor-pointer" color="text-slate-900" shadowColor="#cbd5e1">{t("Let's build something exceptional.", "आइए कुछ असाधारण बनाएं।")}</Text3D>
+            <Text3D as="h2" id="heading-contact" depth={6} className="tts-card text-4xl md:text-6xl font-black tracking-tighter cursor-pointer" color="text-slate-900" shadowColor="#cbd5e1">{t("Let's build something exceptional.", 'आइए कुछ असाधारण बनाएं।')}</Text3D>
             <Text3D as="p" depth={1} className="tts-card text-sm md:text-base text-slate-600 font-medium max-w-lg leading-relaxed cursor-pointer" onClick={playUISound}>
               {t('I am currently open to freelance engineering projects, contract opportunities, internships, and full-time software engineering or architecture roles. If you are looking for someone to design, build, optimize, or maintain a production-ready application, I would be glad to discuss your requirements. I can contribute across the complete development lifecycle—from architecture and UI engineering to multimedia systems, databases, backend integration, 3D/WebGL experiences, testing, deployment, and release. My primary strengths include Kotlin and Jetpack Compose for native Android applications, as well as React, Three.js, WebGL, and Firebase for interactive modern web experiences. If you have a project, product idea, technical requirement, or engineering opportunity that aligns with these skills, please feel free to reach out. I would be happy to connect, understand your needs, and explore how I can contribute to building it.', 'मैं वर्तमान में फ्रीलांस इंजीनियरिंग प्रोजेक्ट्स, कॉन्ट्रैक्ट अवसरों, इंटर्नशिप तथा फुल-टाइम सॉफ्टवेयर इंजीनियरिंग या आर्किटेक्चर भूमिकाओं के लिए उपलब्ध हूँ। यदि आप किसी प्रोडक्शन-रेडी एप्लिकेशन को डिजाइन, विकसित, ऑप्टिमाइज़ या मेंटेन करने के लिए किसी इंजीनियर की तलाश कर रहे हैं, तो मुझे आपकी आवश्यकताओं पर चर्चा करने में खुशी होगी। मैं पूरे डेवलपमेंट लाइफसाइकल में योगदान दे सकता हूँ—आर्किटेक्चर और UI इंजीनियरिंग से लेकर मल्टीमीडिया सिस्टम, डेटाबेस, बैकएंड इंटीग्रेशन, 3D/WebGL अनुभव, टेस्टिंग, डिप्लॉयमेंट और रिलीज़ तक। मेरी मुख्य विशेषज्ञताओं में नेटिव Android एप्लिकेशन के लिए Kotlin और Jetpack Compose तथा इंटरैक्टिव आधुनिक वेब अनुभवों के लिए React, Three.js, WebGL और Firebase शामिल हैं। यदि आपके पास कोई प्रोजेक्ट, प्रोडक्ट आइडिया, तकनीकी आवश्यकता या ऐसी इंजीनियरिंग opportunity है जो मेरी skills से मेल खाती है, तो कृपया मुझसे संपर्क करें। मुझे आपसे जुड़कर आपकी आवश्यकताओं को समझने और यह जानने में खुशी होगी कि मैं आपके प्रोजेक्ट के निर्माण में किस प्रकार योगदान दे सकता हूँ।')}
             </Text3D>
@@ -1134,9 +1427,9 @@ const Footer = ({ rotateX, rotateY, isMobile }) => {
                 <div className="tts-card p-4 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 text-sm font-bold flex items-center gap-2 shadow-inner"><CheckCircle2 size={18} className="text-cyan-600" /> <Text3D depth={1}>{t('Thank you! Your message has been initiated.', 'धन्यवाद! आपका संदेश भेज दिया गया है।')}</Text3D></div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <div><label className="block text-xs font-bold text-slate-600 mb-1">{t('Your Name', 'आपका नाम')}</label><input type="text" required placeholder={t("e.g. Satoshi Nakamoto", "उदा. सातोशी नाकामोतो")} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 placeholder-slate-400 shadow-inner" /></div>
+                  <div><label className="block text-xs font-bold text-slate-600 mb-1">{t('Your Name', 'आपका नाम')}</label><input type="text" required placeholder={t('e.g. Satoshi Nakamoto', 'उदा. सातोशी नाकामोतो')} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 placeholder-slate-400 shadow-inner" /></div>
                   <div><label className="block text-xs font-bold text-slate-600 mb-1">{t('Email Address', 'ईमेल पता')}</label><input type="email" required placeholder="you@company.com" className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 placeholder-slate-400 shadow-inner" /></div>
-                  <div><label className="block text-xs font-bold text-slate-600 mb-1">{t('Project Brief', 'प्रोजेक्ट संक्षिप्त')}</label><textarea rows={3} required placeholder={t("Describe what you want to build...", "वर्णन करें कि आप क्या बनाना चाहते हैं...")} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 placeholder-slate-400 resize-none shadow-inner" /></div>
+                  <div><label className="block text-xs font-bold text-slate-600 mb-1">{t('Project Brief', 'प्रोजेक्ट संक्षिप्त')}</label><textarea rows={3} required placeholder={t('Describe what you want to build...', 'वर्णन करें कि आप क्या बनाना चाहते हैं...')} className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 placeholder-slate-400 resize-none shadow-inner" /></div>
                   <motion.button type="submit" whileHover={{ y: -3, boxShadow: '0 12px 20px -3px rgba(236, 72, 153, 0.5)' }} whileTap={{ y: 0, boxShadow: '0 2px 5px -1px rgba(236, 72, 153, 0.4)' }} className="tts-card w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 via-pink-500 to-blue-500 shadow-lg text-sm transition-all"><Text3D depth={1} color="text-white">{t('Submit Project Request', 'प्रोजेक्ट अनुरोध सबमिट करें')}</Text3D></motion.button>
                 </form>
               )}
@@ -1165,8 +1458,8 @@ const Footer = ({ rotateX, rotateY, isMobile }) => {
 export default function App() {
   const [isMobile, setIsMobile] = useState(false);
   const [voiceEnabled, setVoiceEnabled] = useState(false);
-  const [lang, setLang] = useState('en'); 
-  const [pendingLink, setPendingLink] = useState(null); 
+  const [lang, setLang] = useState('en');
+  const [pendingLink, setPendingLink] = useState(null);
   const [voices, setVoices] = useState([]);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -1202,26 +1495,26 @@ export default function App() {
 
   useEffect(() => {
     const handleGlobalClick = (e) => {
-      if (!voiceEnabled) return; 
+      if (!voiceEnabled) return;
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
       if (e.target.closest('.no-tts')) return;
       if (e.target.tagName && e.target.tagName.toLowerCase() === 'canvas') return;
-      
+
       const anchor = e.target.closest('a');
       let textToRead = '';
-      
+
       if (anchor && anchor.href && !anchor.href.includes('mailto') && !anchor.hasAttribute('download')) {
-        e.preventDefault(); 
+        e.preventDefault();
         if (pendingLink === anchor.href) {
           window.open(anchor.href, anchor.target || '_self');
           setPendingLink(null);
-          return; 
+          return;
         } else {
           setPendingLink(anchor.href);
-          setTimeout(() => setPendingLink(null), 5000); 
+          setTimeout(() => setPendingLink(null), 5000);
         }
       }
-      
+
       const validTags = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'li', 'div'];
       let sourceElement = null;
       if (e.target.closest('.tts-card')) sourceElement = e.target.closest('.tts-card');
@@ -1245,7 +1538,7 @@ export default function App() {
         let preferredVoice = voices.find(v => v.lang.includes(lang === 'hi' ? 'hi' : 'en') && (v.name.includes('Female') || v.name.includes('Google') || v.name.includes('Zira') || v.name.includes('Swara') || v.name.includes('Sangeeta') || v.name.includes('Lekha')));
         if (preferredVoice) utterance.voice = preferredVoice;
         utterance.pitch = 1.0;
-        utterance.rate = 0.95; 
+        utterance.rate = 0.95;
         window.speechSynthesis.speak(utterance);
       }
     };
