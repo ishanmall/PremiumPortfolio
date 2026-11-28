@@ -1122,6 +1122,18 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       url: 'https://checkers-89ecf.web.app/'
     },
     {
+  title: '3D Infinite Runner',
+  type: 'Web Game',
+  category: 'Website Games',
+  desc: t(
+    'An immersive 3D infinite running game featuring endless obstacle courses, dynamic gameplay, and an exciting running adventure.',
+    'अनंत बाधाओं, गतिशील गेमप्ले और रोमांचक दौड़ के अनुभव के साथ एक इमर्सिव 3D इनफिनिट रनिंग गेम।'
+  ),
+  tags: ['Website Games', '3D Game', 'Infinite Runner', 'Arcade'],
+  icon: <Gamepad2 size={24} className="text-purple-500" />,
+  url: 'https://infinite-chase.web.app/'
+},
+    {
       title: 'WhatsAppSwift',
       type: 'Chrome Extension',
       category: 'Extensions',
