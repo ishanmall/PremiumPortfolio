@@ -1074,6 +1074,54 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
       url: 'https://github.com/ishanmall/FacebookSwift'
     },
     {
+      title: '3D Snake Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Classic arcade Snake reimagined in 3D with smooth controls, dynamic growth mechanics, and immersive 3D visuals.',
+        'स्मूथ कंट्रोल्स, डायनामिक ग्रोथ मैकेनिक्स और इमर्सिव 3D विजुअल्स के साथ 3D में फिर से तैयार किया गया क्लासिक आर्केड स्नेक गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Arcade', 'Game'],
+      icon: <Gamepad2 size={24} className="text-green-500" />,
+      url: 'https://snake-d9f59.web.app/'
+    },
+    {
+      title: '3D 2048 Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Interactive 3D 2048 number-merging puzzle browser game combining strategic tile sliding with sleek 3D animations.',
+        'रणनीतिक टाइल स्लाइडिंग और आकर्षक 3D एनिमेशन के संयोजन वाला इंटरैक्टिव 3D 2048 नंबर-मर्जिंग पज़ल ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Puzzle', 'Logic'],
+      icon: <Gamepad2 size={24} className="text-rose-500" />,
+      url: 'https://classic-2048-1fa97.web.app/'
+    },
+    {
+      title: '3D Air Hockey Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Fast-paced 3D Air Hockey browser game featuring responsive striker physics, smart AI opponent, and competitive arcade action.',
+        'रिस्पॉन्सिव स्ट्राइकर भौतिकी, स्मार्ट AI प्रतिद्वंद्वी और प्रतिस्पर्धी आर्केड एक्शन की विशेषता वाला तेज़-तर्रार 3D एयर हॉकी ब्राउज़र गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Physics', 'Arcade'],
+      icon: <Gamepad2 size={24} className="text-cyan-500" />,
+      url: 'https://air-hockey-14d65.web.app/'
+    },
+    {
+      title: '3D Checkers Game',
+      type: 'Web Game',
+      category: 'Website Games',
+      desc: t(
+        'Classic Checkers board game brought into 3D with tactical diagonal captures, smart AI, and immersive 3D board visuals.',
+        'रणनीतिक चालों, स्मार्ट AI और इमर्सिव 3D बोर्ड विजुअल्स के साथ 3D में प्रस्तुत क्लासिक चेकर्स बोर्ड गेम।'
+      ),
+      tags: ['Website Games', '3D Game', 'Board Game', 'Strategy'],
+      icon: <Gamepad2 size={24} className="text-red-500" />,
+      url: 'https://checkers-89ecf.web.app/'
+    },
+    {
       title: 'WhatsAppSwift',
       type: 'Chrome Extension',
       category: 'Extensions',
