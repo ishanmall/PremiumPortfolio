@@ -1133,6 +1133,42 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
   icon: <Gamepad2 size={24} className="text-purple-500" />,
   url: 'https://infinite-chase.web.app/'
 },
+ {
+  title: '3D Doodle Jump',
+  type: 'Web Game',
+  category: 'Website Games',
+  desc: t(
+    'A 3D take on the classic Doodle Jump game featuring endless platform jumping, challenging obstacles, and exciting vertical gameplay.',
+    'अनंत प्लेटफॉर्म जंपिंग, चुनौतीपूर्ण बाधाओं और रोमांचक वर्टिकल गेमप्ले के साथ क्लासिक डूडल जंप का 3D संस्करण।'
+  ),
+  tags: ['Website Games', '3D Game', 'Doodle Jump', 'Arcade'],
+  icon: <Gamepad2 size={24} className="text-green-500" />,
+  url: 'https://doodle-jump-96a59.web.app/'
+},
+{
+  title: '3D Flappy Bird',
+  type: 'Web Game',
+  category: 'Website Games',
+  desc: t(
+    'A 3D version of the classic Flappy Bird arcade game, featuring precise flying controls, challenging obstacles, and endless gameplay.',
+    'सटीक उड़ान नियंत्रण, चुनौतीपूर्ण बाधाओं और अनंत गेमप्ले के साथ क्लासिक फ्लैपी बर्ड आर्केड गेम का 3D संस्करण।'
+  ),
+  tags: ['Website Games', '3D Game', 'Flappy Bird', 'Arcade'],
+  icon: <Gamepad2 size={24} className="text-yellow-500" />,
+  url: 'https://flappy-bird-10665.web.app/'
+},
+{
+  title: '3D Rubik\'s Cube Solver',
+  type: 'Web Game',
+  category: 'Website Games',
+  desc: t(
+    'An interactive 3D Rubik\'s Cube solver featuring realistic cube rotations, interactive controls, and puzzle-solving functionality.',
+    'यथार्थवादी क्यूब रोटेशन, इंटरैक्टिव कंट्रोल और पज़ल सॉल्विंग सुविधाओं वाला 3D रूबिक क्यूब सॉल्वर।'
+  ),
+  tags: ['Website Games', '3D Game', 'Rubik\'s Cube', 'Puzzle', 'Solver'],
+  icon: <Gamepad2 size={24} className="text-blue-500" />,
+  url: 'https://rubiks-49a51.web.app/'
+},
     {
       title: 'WhatsAppSwift',
       type: 'Chrome Extension',
