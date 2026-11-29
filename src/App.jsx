@@ -2,7 +2,7 @@ import React, { useRef, useMemo, Suspense, useEffect, useState } from 'react';
 import { motion, useScroll, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
-import { ArrowUpRight, Code2, Play, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, ShieldCheck, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Cpu, Orbit, Wrench, Clock, Settings, Volume2, VolumeX, Languages, SmilePlus, Puzzle, Gamepad2 } from 'lucide-react';
+import { ArrowUpRight, Code2, Play, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2, VolumeX, Languages, SmilePlus, Puzzle, Gamepad2 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, Sparkles, Grid, useProgress } from '@react-three/drei';
@@ -18,7 +18,7 @@ const STRUCTURED_DATA = {
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'Ishan Mall — Android Developer, Software Engineer & 3D Web Portfolio',
-      description: 'Official portfolio of Ishan Mall featuring published Android apps on Google Play, 3D WebGL/React websites, 3D website games, Chrome extensions, and NASA, ISRO/IIRS, and Google certifications.',
+      description: 'Official portfolio of Ishan Mall featuring published Android apps on Google Play, 3D WebGL/React websites, 3D website games, Chrome extensions, and NASA and ISRO/IIRS certifications.',
       inLanguage: ['en', 'hi'],
       publisher: { '@id': `${SITE_URL}/#person` },
     },
@@ -57,7 +57,6 @@ const STRUCTURED_DATA = {
         'https://github.com/ishanmall',
         'https://www.linkedin.com/in/ishan-mall-4b20ab296/',
         'https://www.youtube.com/@ishanmall9527',
-        'https://me.developers.google.com/u/114187295149454370660',
         'https://www.credly.com/users/ishan-mall/',
       ],
       knowsAbout: [
@@ -86,7 +85,6 @@ const STRUCTURED_DATA = {
         { '@type': 'EducationalOccupationalCredential', name: 'ISRO / IIRS — NISAR Applications (SAR, Polarimetric & Interferometric Analysis)', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'ISRO / IIRS' } },
         { '@type': 'EducationalOccupationalCredential', name: 'ISRO / IIRS — Science Discussion (Vigyan Charcha)', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'ISRO / IIRS' } },
         { '@type': 'EducationalOccupationalCredential', name: 'ISRO / IIRS — Basics of Remote Sensing, GIS and GNSS', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'ISRO / IIRS' } },
-        { '@type': 'EducationalOccupationalCredential', name: 'Google Developer Profile & Google Cloud Computing Badges (Kotlin, Jetpack Compose, Room, WorkManager, DataStore, Navigation, SQL)', credentialCategory: 'badge', url: 'https://me.developers.google.com/u/114187295149454370660', recognizedBy: { '@type': 'Organization', name: 'Google' } },
         { '@type': 'EducationalOccupationalCredential', name: 'Android App Development & Android App Development with AI', credentialCategory: 'certificate' },
         { '@type': 'EducationalOccupationalCredential', name: 'YUVA AI for ALL', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'NASSCOM FutureSkills Prime' } },
         { '@type': 'EducationalOccupationalCredential', name: 'YUVA Artificial Intelligence (AI)', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'TCS iON' } },
@@ -137,7 +135,7 @@ const SEOHead = ({ lang = 'en' }) => {
         : 'Ishan Mall — Android Developer, Software Engineer | Apps, 3D Websites, NASA & ISRO Certifications';
 
     const description =
-      'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Explore published Android apps (GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector), 3D/Web platforms (Cosmic Codex Simulator, Mandir Dharshan, Who Is God?, Gaystiny), Website Games (3D Ludo, 3D Carrom, 3D Chess, 3D Tic-Tac-Toe, 3D Business Board Game, 3D Indian Chess, 3D Pachisi, 3D Sudoku), Chrome Extensions (InstaSwift, FacebookSwift, WhatsAppSwift), and 30+ NASA, ISRO/IIRS, Google Developer, and Cisco certifications.';
+      'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Explore published Android apps (GalleryBox, Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector), 3D/Web platforms (Cosmic Codex Simulator, Mandir Dharshan, Who Is God?, Gaystiny), Website Games (3D Ludo, 3D Carrom, 3D Chess, 3D Tic-Tac-Toe, 3D Business Board Game, 3D Indian Chess, 3D Pachisi, 3D Sudoku), Chrome Extensions (InstaSwift, FacebookSwift, WhatsAppSwift), and NASA, ISRO/IIRS, and Cisco certifications.';
 
     document.title = title;
 
@@ -751,11 +749,10 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang }) => {
   const [isOpen, setIsOpen] = useState(false);
   const links = [
     { en: 'Experience', hi: 'अनुभव', href: '#experience' },
-    { en: 'Database', hi: 'डेटाबेस', href: '#database' },
-    { en: 'Extensions', hi: 'एक्सटेंशन', href: '#database' },
+    { en: 'Projects', hi: 'प्रोजेक्ट्स', href: '#projects' },
+    { en: 'Extensions', hi: 'एक्सटेंशन', href: '#projects' },
     { en: 'Lab', hi: 'प्रयोगशाला', href: '#lab' },
-    { en: 'Matrix', hi: 'मैट्रिक्स', href: '#matrix' },
-    { en: 'Credentials', hi: 'प्रमाणपत्र', href: '#credentials' },
+    { en: 'Certifications', hi: 'प्रमाणपत्र', href: '#training' },
     { en: 'Contact', hi: 'संपर्क', href: '#contact' },
   ];
   const handleVoiceToggle = () => { playUISound(); setVoiceEnabled(!voiceEnabled); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); };
@@ -854,30 +851,131 @@ const ProfileAndExperience = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
 
   return (
-    <section id="experience" aria-labelledby="heading-experience" className="py-10 md:py-20 px-6 md:px-10 relative z-10 pointer-events-none perspective-[1200px]">
-      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pointer-events-auto items-start will-change-transform">
+    <section
+      id="experience"
+      aria-labelledby="heading-experience"
+      className="py-10 md:py-20 px-6 md:px-10 relative z-10 pointer-events-none perspective-[1200px]"
+    >
+      <motion.div
+        style={{
+          rotateX: isMobile ? 0 : rotateX,
+          rotateY: isMobile ? 0 : rotateY,
+          transformStyle: 'preserve-3d'
+        }}
+        className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pointer-events-auto items-start will-change-transform"
+      >
+        {/* Profile Card */}
         <div className="lg:col-span-4 order-1 relative">
-          <motion.div initial={{ rotateY: 15, opacity: 0, y: 30 }} whileInView={{ rotateY: isMobile ? 0 : 5, opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }} transition={{ duration: 0.8 }} whileHover={!isMobile ? { scale: 1.02, rotateY: 8, rotateX: 4, y: -5, boxShadow: '25px 25px 50px -12px rgba(0,0,0,0.25)' } : {}} className="w-full max-w-sm mx-auto lg:mx-0 rounded-3xl overflow-hidden border shadow-xl backdrop-blur-xl p-2.5 bg-white/80 border-black/5 sticky top-32 transition-all duration-300">
-            <div className="tts-card rounded-2xl overflow-hidden aspect-[4/5] relative bg-slate-200 cursor-pointer" onClick={playUISound}>
-              <img src="/isha.ndisha_1785611777_3954320607764516452_77465641188.webp" alt="Ishan Mall — Android Developer, Software Engineer, B.Tech CSE AKTU, Gorakhpur India" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-center z-0" />
+          <motion.div
+            initial={{ rotateY: 15, opacity: 0, y: 30 }}
+            whileInView={{
+              rotateY: isMobile ? 0 : 5,
+              opacity: 1,
+              y: 0
+            }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.8 }}
+            whileHover={
+              !isMobile
+                ? {
+                    scale: 1.02,
+                    rotateY: 8,
+                    rotateX: 4,
+                    y: -5,
+                    boxShadow: '25px 25px 50px -12px rgba(0,0,0,0.25)'
+                  }
+                : {}
+            }
+            className="w-full max-w-sm mx-auto lg:mx-0 rounded-3xl overflow-hidden border shadow-xl backdrop-blur-xl p-2.5 bg-white/80 border-black/5 sticky top-32 transition-all duration-300"
+          >
+            <div
+              className="tts-card rounded-2xl overflow-hidden aspect-[4/5] relative bg-slate-200 cursor-pointer"
+              onClick={playUISound}
+            >
+              <img
+                src="/isha.ndisha_1785611777_3954320607764516452_77465641188.webp"
+                alt="Ishan Mall — Android Developer, Software Engineer, B.Tech CSE AKTU, Gorakhpur India"
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover object-center z-0"
+              />
+
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/30 to-transparent z-10" />
+
               <div className="absolute bottom-0 left-0 p-5 md:p-6 w-full z-20">
-                <Text3D as="h2" depth={3} className="text-2xl md:text-3xl font-black mb-3" color="text-white" shadowColor="#1e293b">{t('Ishan Mall', 'ईशान मल्ल')}</Text3D>
+                <Text3D
+                  as="h2"
+                  depth={3}
+                  className="text-2xl md:text-3xl font-black mb-3"
+                  color="text-white"
+                  shadowColor="#1e293b"
+                >
+                  {t('Ishan Mall', 'ईशान मल्ल')}
+                </Text3D>
+
                 <div className="space-y-2 mt-2">
-                  <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><GraduationCap size={16} className="text-cyan-400 shrink-0" /> <Text3D as="span" depth={1} color="text-slate-200">{t('B.Tech CSE (2024-2027), AKTU', 'बी.टेक सीएसई (2024-2027), AKTU')}</Text3D></p>
-                  <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><Award size={16} className="text-pink-400 shrink-0" /> <Text3D as="span" depth={1} color="text-slate-200">{t('Class XII Science (2022)', 'कक्षा १२ विज्ञान (२०२२)')}</Text3D></p>
-                  <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><BookOpen size={16} className="text-blue-400 shrink-0" /> <Text3D as="span" depth={1} color="text-slate-200">{t('Class X (2020)', 'कक्षा १० (२०२०)')}</Text3D></p>
+                  <p className="text-slate-200 text-xs flex items-center gap-2 font-bold">
+                    <GraduationCap size={16} className="text-cyan-400 shrink-0" />
+                    <Text3D as="span" depth={1} color="text-slate-200">
+                      {t('B.Tech CSE (2024-2027), AKTU', 'बी.टेक सीएसई (2024-2027), AKTU')}
+                    </Text3D>
+                  </p>
+
+                  <p className="text-slate-200 text-xs flex items-center gap-2 font-bold">
+                    <Award size={16} className="text-pink-400 shrink-0" />
+                    <Text3D as="span" depth={1} color="text-slate-200">
+                      {t('Class XII Science (2022)', 'कक्षा १२ विज्ञान (२०२२)')}
+                    </Text3D>
+                  </p>
+
+                  <p className="text-slate-200 text-xs flex items-center gap-2 font-bold">
+                    <BookOpen size={16} className="text-blue-400 shrink-0" />
+                    <Text3D as="span" depth={1} color="text-slate-200">
+                      {t('Class X (2020)', 'कक्षा १० (२०२०)')}
+                    </Text3D>
+                  </p>
                 </div>
               </div>
             </div>
           </motion.div>
         </div>
 
+        {/* Professional Summary */}
         <div className="lg:col-span-8 order-2 space-y-10 lg:pl-4">
-          <motion.article onClick={playUISound} whileHover={!isMobile ? { y: -4, boxShadow: '0px 20px 40px -10px rgba(0,0,0,0.15)' } : {}} className="tts-card p-6 md:p-8 rounded-3xl border shadow-xl backdrop-blur-xl bg-gradient-to-br from-blue-50/90 to-purple-50/90 border-black/5 text-slate-800 transition-all duration-300 cursor-pointer">
-            <div className="mb-4"><Text3D as="h2" id="heading-experience" depth={3} className="text-2xl font-black tracking-tight" gradient="from-slate-900 via-blue-900 to-slate-800" shadowColor="#93c5fd">{t('Professional Summary', 'व्यावसायिक सारांश')}</Text3D></div>
-            <Text3D as="p" depth={1} color="text-slate-700" className="text-sm md:text-base font-medium leading-relaxed">
-              {t('Versatile software engineer experienced in designing, developing, and deploying production-grade Android applications, immersive interactive web platforms, multimedia systems, and scientific visualization experiences. Strongly focused on Kotlin, Jetpack Compose, Material 3, MVVM, Hilt, Room, Coroutines, Flow, WorkManager, MediaStore, Storage Access Framework, Media3/ExoPlayer, and scalable offline-first application architectures. Experienced in building advanced photo, video, audio, document, storage, background-processing, authentication, and local-data workflows with an emphasis on performance, reliability, privacy, maintainability, and responsive user experiences. On the web, proficient in React, JavaScript, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber, Drei, WebGL/WebGL2, GSAP, and Firebase, creating responsive 2.5D/3D interfaces, interactive visualizations, and browser-based experiences. Also experienced with scientific and astrophysics visualization, mathematical and physics-based modeling, astronomical calculations, and interactive simulations covering stellar and compact-object systems. Familiar with on-device machine learning and computer-vision technologies including TensorFlow Lite/LiteRT, MediaPipe, Google ML Kit, and OpenCV, along with Git/GitHub, Gradle, Firebase deployment, Google Play Console, testing, debugging, security, SEO, technical documentation, and end-to-end application release workflows.', 'एक बहुमुखी सॉफ्टवेयर इंजीनियर, जिसे प्रोडक्शन-ग्रेड Android एप्लिकेशन, इमर्सिव इंटरैक्टिव वेब प्लेटफॉर्म, मल्टीमीडिया सिस्टम और वैज्ञानिक विज़ुअलाइज़ेशन अनुभवों को डिजाइन, विकसित और डिप्लॉय करने का अनुभव है। Kotlin, Jetpack Compose, Material 3, MVVM, Hilt, Room, Coroutines, Flow, WorkManager, MediaStore, Storage Access Framework, Media3/ExoPlayer और स्केलेबल ऑफलाइन-फर्स्ट एप्लिकेशन आर्किटेक्चर में मजबूत पकड़। फोटो, वीडियो, ऑडियो, डॉक्यूमेंट, स्टोरेज, बैकग्राउंड प्रोसेसिंग, ऑथेंटिकेशन और लोकल-डेटा सिस्टम विकसित करने का अनुभव, जिसमें परफॉर्मेंस, विश्वसनीयता, प्राइवेसी, मेंटेनबिलिटी और रिस्पॉन्सिव यूज़र एक्सपीरियंस पर विशेष ध्यान दिया जाता है। वेब डेवलपमेंट में React, JavaScript, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber, Drei, WebGL/WebGL2, GSAP और Firebase के माध्यम से रिस्पॉन्सिव 2.5D/3D इंटरफेस, इंटरैक्टिव विज़ुअलाइज़ेशन और ब्राउज़र-आधारित अनुभव विकसित करने में सक्षम। Scientific और astrophysics visualization, mathematical एवं physics-based modeling, astronomical calculations तथा stellar और compact-object systems पर आधारित interactive simulations का भी अनुभव। TensorFlow Lite/LiteRT, MediaPipe, Google ML Kit और OpenCV जैसी on-device machine learning एवं computer-vision technologies के साथ कार्य करने का अनुभव, साथ ही Git/GitHub, Gradle, Firebase deployment, Google Play Console, testing, debugging, security, SEO, technical documentation और end-to-end application release workflows में व्यावहारिक दक्षता।')}
+          <motion.article
+            onClick={playUISound}
+            whileHover={
+              !isMobile
+                ? {
+                    y: -4,
+                    boxShadow: '0px 20px 40px -10px rgba(0,0,0,0.15)'
+                  }
+                : {}
+            }
+            className="tts-card p-6 md:p-8 rounded-3xl border shadow-xl backdrop-blur-xl bg-gradient-to-br from-blue-50/90 to-purple-50/90 border-black/5 text-slate-800 transition-all duration-300 cursor-pointer"
+          >
+            <div className="mb-4">
+              <Text3D
+                as="h2"
+                id="heading-experience"
+                depth={3}
+                className="text-2xl font-black tracking-tight"
+                gradient="from-slate-900 via-blue-900 to-slate-800"
+                shadowColor="#93c5fd"
+              >
+                {t('Professional Summary', 'व्यावसायिक सारांश')}
+              </Text3D>
+            </div>
+
+            <Text3D
+              as="p"
+              depth={1}
+              color="text-slate-700"
+              className="text-sm md:text-base font-medium leading-relaxed"
+            >
+              {t(
+                'Software engineer specializing in Android development (Kotlin, Jetpack Compose), modern web technologies (React, TypeScript, Three.js), and interactive 3D experiences. Experienced in scientific visualization, astrophysics simulations, multimedia systems, AI/ML, computer vision, and building scalable, high-performance applications.',
+                'Android डेवलपमेंट (Kotlin, Jetpack Compose), आधुनिक वेब टेक्नोलॉजी (React, TypeScript, Three.js) और इंटरैक्टिव 3D अनुभवों में विशेषज्ञता रखने वाले सॉफ्टवेयर इंजीनियर। वैज्ञानिक विज़ुअलाइज़ेशन, एस्ट्रोफिजिक्स सिमुलेशन, मल्टीमीडिया सिस्टम, AI/ML, कंप्यूटर विज़न और स्केलेबल, हाई-परफॉर्मेंस एप्लिकेशन डेवलपमेंट का अनुभव।'
+              )}
             </Text3D>
           </motion.article>
         </div>
@@ -890,302 +988,230 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState('ALL');
+
   const filters = ['ALL', 'Websites', 'Website Games', 'Android', 'Extensions'];
+
   const allItems = [
+    // ANDROID APPLICATIONS
     {
-      title: 'GalleryBox', type: 'App', category: 'Android',
-      desc: t('Large-scale multi-domain multimedia platform combining Gallery, Stories, Trash lifecycles, Duo Music Player, Radio, and Video processing tools.', 'गैलरी, स्टोरीज़, ट्रैश लाइफ़साइकिल, डुओ म्यूज़िक प्लेयर, रेडियो और वीडियो प्रोसेसिंग टूल के संयोजन वाला बड़े पैमाने का मल्टी-डोमेन मल्टीमीडिया प्लेटफॉर्म।'),
-      tags: ['Android'], icon: <Camera size={24} className="text-pink-500" />, url: 'https://play.google.com/store/apps/details?id=com.gallerybox'
+      title: 'GalleryBox',
+      type: 'App',
+      category: 'Android',
+      icon: <Camera size={20} className="text-pink-500" />,
+      url: 'https://play.google.com/store/apps/details?id=com.gallerybox'
     },
     {
-      title: 'Ananta Brahmanda', type: 'App', category: 'Android',
-      desc: t('Spiritual and cosmic knowledge platform combining Vedic ephemeris with exact alarms, notifications, and persistent location background services.', 'सटीक अलार्म, सूचनाओं और स्थान पृष्ठभूमि सेवाओं के साथ वैदिक पंचांग के संयोजन वाला आध्यात्मिक और ब्रह्मांडीय ज्ञान मंच।'),
-      tags: ['Android'], icon: <Globe size={24} className="text-purple-500" />, url: 'https://play.google.com/store/apps/details?id=com.brahmanda'
+      title: 'Ananta Brahmanda',
+      type: 'App',
+      category: 'Android',
+      icon: <Globe size={20} className="text-purple-500" />,
+      url: 'https://play.google.com/store/apps/details?id=com.brahmanda'
     },
     {
-      title: 'ResumeMakers', type: 'App', category: 'Android',
-      desc: t('Comprehensive offline Android resume creator utilizing Apache POI for Excel and document processing, local DB, and FileProvider export infrastructure.', 'एक्सेल और दस्तावेज़ प्रसंस्करण के लिए अपाचे POI का उपयोग करने वाला व्यापक ऑफ़लाइन एंड्रॉइड बायोडाटा निर्माता।'),
-      tags: ['Android'], icon: <Layers size={24} className="text-blue-500" />, url: 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker'
+      title: 'ResumeMakers',
+      type: 'App',
+      category: 'Android',
+      icon: <Layers size={20} className="text-blue-500" />,
+      url: 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker'
     },
     {
-      title: 'Ananta Gita', type: 'App', category: 'Android',
-      desc: t('Deeply immersive multilingual scripture reader covering the complete 18 Adhyayas. Translates Sanskrit source text into Hindi and English.', 'संपूर्ण 18 अध्यायों को कवर करने वाला गहराई से इमर्सिव बहुभाषी शास्त्र पाठक। संस्कृत को हिंदी और अंग्रेजी में अनुवाद करता है।'),
-      tags: ['Android'], icon: <BookOpen size={24} className="text-orange-500" />, url: 'https://play.google.com/store/apps/details?id=com.anantagita'
+      title: 'Ananta Gita',
+      type: 'App',
+      category: 'Android',
+      icon: <BookOpen size={20} className="text-orange-500" />,
+      url: 'https://play.google.com/store/apps/details?id=com.anantagita'
     },
     {
       title: 'Water Ejector',
       type: 'App',
       category: 'Android',
-      desc: t('A sharply focused offline Android utility leveraging modern Compose UI architecture, interactive Lottie animations, and window adjustments.', 'आधुनिक कंपोज़ यूआई आर्किटेक्चर, इंटरैक्टिव लोटी एनिमेशन और विंडो समायोजन का लाभ उठाने वाली ऑफ़लाइन एंड्रॉइड उपयोगिता।'),
-      tags: ['Android'],
-      icon: <Smartphone size={24} className="text-cyan-500" />,
+      icon: <Smartphone size={20} className="text-cyan-500" />,
       url: 'https://play.google.com/store/apps/details?id=com.waterejector'
     },
+
+    // WEBSITES
     {
-      title: 'Cosmic Codex', type: 'Simulator', category: 'Websites',
-      desc: t('An interactive 3D astrophysical simulator featuring Black Holes, Neutron Stars, and cosmic environments built on React Three Fiber.', 'रिएक्ट थ्री फाइबर पर निर्मित ब्लैक होल, न्यूट्रॉन स्टार और ब्रह्मांडीय वातावरण की विशेषता वाला एक इंटरैक्टिव 3D खगोल भौतिकी सिम्युलेटर।'),
-      tags: ['Websites', 'Simulator', 'Web3D'], icon: <Orbit size={24} className="text-indigo-500" />, url: 'https://cosmic-codex-14559.web.app/'
+      title: 'Cosmic Codex',
+      type: 'Simulator',
+      category: 'Websites',
+      icon: <Orbit size={20} className="text-indigo-500" />,
+      url: 'https://cosmic-codex-14559.web.app/'
     },
     {
-      title: 'Premium Portfolio 3D', type: 'Web3D', category: 'Websites',
-      desc: t('Immersive interactive portfolio experience featuring a scroll-driven racing-car rig, dynamic particles, physics velocity, and bloom.', 'स्क्रॉल-संचालित रेसिंग-कार, गतिशील कणों और भौतिकी वेग की विशेषता वाला इमर्सिव इंटरैक्टिव पोर्टफोलियो अनुभव।'),
-      tags: ['Websites'], icon: <MonitorSmartphone size={24} className="text-pink-500" />, url: 'https://portfolio-b1973.web.app/'
+      title: 'Premium Portfolio 3D',
+      type: 'Web3D',
+      category: 'Websites',
+      icon: <MonitorSmartphone size={20} className="text-pink-500" />,
+      url: 'https://portfolio-b1973.web.app/'
     },
     {
-      title: 'Gaystiny', type: 'Prank', category: 'Websites',
-      desc: t('A humorous interactive prank questionnaire with animated transitions, dynamic form states, and playful fictional results.', 'हास्यपूर्ण काल्पनिक परिणामों और एनिमेटेड ट्रांज़िशन के साथ एक इंटरैक्टिव प्रैंक प्रश्नावली वेबसाइट।'),
-      tags: ['Websites', 'Prank', 'Entertainment'], icon: <SmilePlus size={24} className="text-yellow-500" />, url: 'https://gaystiny-a5016.web.app/'
+      title: 'Gaystiny',
+      type: 'Prank',
+      category: 'Websites',
+      icon: <SmilePlus size={20} className="text-yellow-500" />,
+      url: 'https://gaystiny-a5016.web.app/'
     },
     {
-      title: 'Mandir Dharshan', type: 'Web', category: 'Websites',
-      desc: t('Large-scale visual temple knowledge catalogue heavily driven by structured local data, featuring custom location searches and dark mode.', 'कस्टम स्थान खोजों और डार्क मोड की विशेषता वाला संरचित स्थानीय डेटा द्वारा संचालित बड़े पैमाने का दृश्य मंदिर ज्ञान कैटलॉग।'),
-      tags: ['Websites'], icon: <Globe size={24} className="text-orange-500" />, url: 'https://mandir-dharshan.web.app/'
+      title: 'Mandir Dharshan',
+      type: 'Web',
+      category: 'Websites',
+      icon: <Globe size={20} className="text-orange-500" />,
+      url: 'https://mandir-dharshan.web.app/'
     },
     {
       title: 'Who Is God?',
       type: 'Web',
       category: 'Websites',
-      desc: t(
-        'An interactive spiritual knowledge platform exploring the concept of God, divine philosophies, Vedic perspectives, and interconnected aspects of Hindu philosophy.',
-        'ईश्वर की अवधारणा, दिव्य दर्शन, वैदिक दृष्टिकोण और हिंदू दर्शन के विभिन्न परस्पर जुड़े पहलुओं को समझने वाला एक इंटरैक्टिव आध्यात्मिक ज्ञान मंच।'
-      ),
-      tags: ['Websites', 'Spirituality', 'Hindu Philosophy', 'Vedic Knowledge'],
-      icon: <BookOpen size={24} className="text-amber-500" />,
+      icon: <BookOpen size={20} className="text-amber-500" />,
       url: 'https://who-is-god.web.app/'
     },
+
+    // WEBSITE GAMES
     {
       title: '3D Ludo Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Interactive 3D Ludo browser game featuring smart AI opponents, local multiplayer modes, and 3D dice gameplay.',
-        'स्मार्ट AI विरोधियों, लोकल मल्टीप्लेयर मोड और 3D पासे की विशेषता वाला इंटरैक्टिव 3D लूडो ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'AI', 'Board Game'],
-      icon: <Gamepad2 size={24} className="text-emerald-500" />,
+      icon: <Gamepad2 size={20} className="text-emerald-500" />,
       url: 'https://ludo-bf2b4.web.app/'
     },
     {
       title: '3D Carrom Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Interactive 3D Carrom board browser game built with realistic striker physics and responsive PC and mobile controls.',
-        'यथार्थवादी स्ट्राइकर भौतिकी और रिस्पॉन्सिव पीसी व मोबाइल नियंत्रण के साथ बनाया गया इंटरैक्टिव 3D कैरम बोर्ड ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Physics', 'Board Game'],
-      icon: <Gamepad2 size={24} className="text-amber-500" />,
+      icon: <Gamepad2 size={20} className="text-amber-500" />,
       url: 'https://carrom-9315f.web.app/'
     },
     {
       title: '3D Chess Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Interactive 3D Chess browser game featuring challenging computer AI difficulty levels and local two-player mode.',
-        'चुनौतीपूर्ण कंप्यूटर AI कठिनाई स्तरों और लोकल टू-प्लेयर मोड की विशेषता वाला इंटरैक्टिव 3D शतरंज ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'AI', 'Strategy'],
-      icon: <Gamepad2 size={24} className="text-purple-500" />,
+      icon: <Gamepad2 size={20} className="text-purple-500" />,
       url: 'https://chess-27194.web.app/'
     },
     {
       title: '3D Tic-Tac-Toe Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Interactive 3D Tic-Tac-Toe browser game featuring an unbeatable Minimax AI, local 2-player mode, neon-noir visuals, particle effects, and Web Audio SFX.',
-        'अनबीटेबल मिनिमैक्स AI, लोकल 2-प्लेयर मोड, नियॉन-नॉयर विजुअल्स, पार्टिकल इफेक्ट्स और वेब ऑडियो SFX के साथ इंटरैक्टिव 3D टिक-टैक-टो ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Minimax AI', 'Game'],
-      icon: <Gamepad2 size={24} className="text-cyan-500" />,
+      icon: <Gamepad2 size={20} className="text-cyan-500" />,
       url: 'https://tic-tac-toe-2fa6d.web.app/'
     },
     {
       title: '3D Business Board Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Interactive 3D Business Tycoon board browser game featuring property trading, strategic gameplay, and immersive 3D visuals.',
-        'प्रॉपर्टी ट्रेडिंग, रणनीतिक गेमप्ले और इमर्सिव 3D विजुअल्स की विशेषता वाला इंटरैक्टिव 3D बिज़नेस टाइकून बोर्ड ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Board Game', 'Strategy'],
-      icon: <Gamepad2 size={24} className="text-yellow-500" />,
+      icon: <Gamepad2 size={20} className="text-yellow-500" />,
       url: 'https://bussiness-tycoon-6ec83.web.app/'
     },
     {
       title: '3D Indian Chess',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Classic Indian chess reimagined in 3D, celebrating ancient traditions with strategic gameplay and authentic heritage-inspired visuals.',
-        'प्राचीन परंपराओं को जीवंत करता 3D भारतीय शतरंज, जिसमें रणनीतिक गेमप्ले और पारंपरिक विरासत से प्रेरित विजुअल्स हैं।'
-      ),
-      tags: ['Website Games', '3D Game', 'Indian Tradition', 'Strategy'],
-      icon: <Gamepad2 size={24} className="text-amber-500" />,
+      icon: <Gamepad2 size={20} className="text-amber-500" />,
       url: 'https://indian-chess-bc1e1.web.app/'
     },
     {
       title: '3D Pachisi',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Traditional ancient Indian Pachisi board game brought to life in 3D, blending royal heritage with classic dice-and-move gameplay.',
-        'प्राचीन भारतीय पारंपरिक पचीसी बोर्ड गेम का 3D रूप, जो शाही विरासत और क्लासिक पासे के गेमप्ले को एक साथ लाता है।'
-      ),
-      tags: ['Website Games', '3D Game', 'Indian Tradition', 'Board Game'],
-      icon: <Gamepad2 size={24} className="text-orange-500" />,
+      icon: <Gamepad2 size={20} className="text-orange-500" />,
       url: 'https://pachisi-c241a.web.app/'
     },
     {
       title: '3D Sudoku',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Engaging 3D Sudoku puzzle browser game designed to test logic and number-placement skills in an interactive 3D environment.',
-        'इंटरैक्टिव 3D वातावरण में तर्क और संख्या-पहेली कौशल को परखने के लिए डिज़ाइन किया गया आकर्षक 3D सुडोकू ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Puzzle', 'Logic'],
-      icon: <Gamepad2 size={24} className="text-blue-500" />,
+      icon: <Gamepad2 size={20} className="text-blue-500" />,
       url: 'https://sudoku-ebba7.web.app/'
-    },
-    {
-      title: 'InstaSwift',
-      type: 'Chrome Extension',
-      category: 'Extensions',
-      desc: t(
-        'Chrome extension to download Instagram posts, reels, and stories quickly and directly from the browser.',
-        'ब्राउज़र से सीधे इंस्टाग्राम पोस्ट, रील्स और स्टोरीज़ डाउनलोड करने के लिए क्रोम एक्सटेंशन।'
-      ),
-      tags: ['Extensions', 'Chrome Extension', 'Instagram', 'Manifest V3'],
-      icon: <Puzzle size={24} className="text-pink-600" />,
-      url: 'https://github.com/ishanmall/InstaSwift'
-    },
-    {
-      title: 'FacebookSwift',
-      type: 'Chrome Extension',
-      category: 'Extensions',
-      desc: t(
-        'Chrome extension to download Facebook posts, reels, and stories directly from the browser.',
-        'ब्राउज़र से सीधे फेसबुक पोस्ट, रील्स और स्टोरीज़ डाउनलोड करने के लिए क्रोम एक्सटेंशन।'
-      ),
-      tags: ['Extensions', 'Chrome Extension', 'Facebook', 'Manifest V3'],
-      icon: <Puzzle size={24} className="text-blue-600" />,
-      url: 'https://github.com/ishanmall/FacebookSwift'
     },
     {
       title: '3D Snake Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Classic arcade Snake reimagined in 3D with smooth controls, dynamic growth mechanics, and immersive 3D visuals.',
-        'स्मूथ कंट्रोल्स, डायनामिक ग्रोथ मैकेनिक्स और इमर्सिव 3D विजुअल्स के साथ 3D में फिर से तैयार किया गया क्लासिक आर्केड स्नेक गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Arcade', 'Game'],
-      icon: <Gamepad2 size={24} className="text-green-500" />,
+      icon: <Gamepad2 size={20} className="text-green-500" />,
       url: 'https://snake-d9f59.web.app/'
     },
     {
       title: '3D 2048 Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Interactive 3D 2048 number-merging puzzle browser game combining strategic tile sliding with sleek 3D animations.',
-        'रणनीतिक टाइल स्लाइडिंग और आकर्षक 3D एनिमेशन के संयोजन वाला इंटरैक्टिव 3D 2048 नंबर-मर्जिंग पज़ल ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Puzzle', 'Logic'],
-      icon: <Gamepad2 size={24} className="text-rose-500" />,
+      icon: <Gamepad2 size={20} className="text-rose-500" />,
       url: 'https://classic-2048-1fa97.web.app/'
     },
     {
       title: '3D Air Hockey Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Fast-paced 3D Air Hockey browser game featuring responsive striker physics, smart AI opponent, and competitive arcade action.',
-        'रिस्पॉन्सिव स्ट्राइकर भौतिकी, स्मार्ट AI प्रतिद्वंद्वी और प्रतिस्पर्धी आर्केड एक्शन की विशेषता वाला तेज़-तर्रार 3D एयर हॉकी ब्राउज़र गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Physics', 'Arcade'],
-      icon: <Gamepad2 size={24} className="text-cyan-500" />,
+      icon: <Gamepad2 size={20} className="text-cyan-500" />,
       url: 'https://air-hockey-14d65.web.app/'
     },
     {
       title: '3D Checkers Game',
       type: 'Web Game',
       category: 'Website Games',
-      desc: t(
-        'Classic Checkers board game brought into 3D with tactical diagonal captures, smart AI, and immersive 3D board visuals.',
-        'रणनीतिक चालों, स्मार्ट AI और इमर्सिव 3D बोर्ड विजुअल्स के साथ 3D में प्रस्तुत क्लासिक चेकर्स बोर्ड गेम।'
-      ),
-      tags: ['Website Games', '3D Game', 'Board Game', 'Strategy'],
-      icon: <Gamepad2 size={24} className="text-red-500" />,
+      icon: <Gamepad2 size={20} className="text-red-500" />,
       url: 'https://checkers-89ecf.web.app/'
     },
     {
-  title: '3D Infinite Runner',
-  type: 'Web Game',
-  category: 'Website Games',
-  desc: t(
-    'An immersive 3D infinite running game featuring endless obstacle courses, dynamic gameplay, and an exciting running adventure.',
-    'अनंत बाधाओं, गतिशील गेमप्ले और रोमांचक दौड़ के अनुभव के साथ एक इमर्सिव 3D इनफिनिट रनिंग गेम।'
-  ),
-  tags: ['Website Games', '3D Game', 'Infinite Runner', 'Arcade'],
-  icon: <Gamepad2 size={24} className="text-purple-500" />,
-  url: 'https://infinite-chase.web.app/'
-},
- {
-  title: '3D Doodle Jump',
-  type: 'Web Game',
-  category: 'Website Games',
-  desc: t(
-    'A 3D take on the classic Doodle Jump game featuring endless platform jumping, challenging obstacles, and exciting vertical gameplay.',
-    'अनंत प्लेटफॉर्म जंपिंग, चुनौतीपूर्ण बाधाओं और रोमांचक वर्टिकल गेमप्ले के साथ क्लासिक डूडल जंप का 3D संस्करण।'
-  ),
-  tags: ['Website Games', '3D Game', 'Doodle Jump', 'Arcade'],
-  icon: <Gamepad2 size={24} className="text-green-500" />,
-  url: 'https://doodle-jump-96a59.web.app/'
-},
-{
-  title: '3D Flappy Bird',
-  type: 'Web Game',
-  category: 'Website Games',
-  desc: t(
-    'A 3D version of the classic Flappy Bird arcade game, featuring precise flying controls, challenging obstacles, and endless gameplay.',
-    'सटीक उड़ान नियंत्रण, चुनौतीपूर्ण बाधाओं और अनंत गेमप्ले के साथ क्लासिक फ्लैपी बर्ड आर्केड गेम का 3D संस्करण।'
-  ),
-  tags: ['Website Games', '3D Game', 'Flappy Bird', 'Arcade'],
-  icon: <Gamepad2 size={24} className="text-yellow-500" />,
-  url: 'https://flappy-bird-10665.web.app/'
-},
-{
-  title: '3D Rubik\'s Cube Solver',
-  type: 'Web Game',
-  category: 'Website Games',
-  desc: t(
-    'An interactive 3D Rubik\'s Cube solver featuring realistic cube rotations, interactive controls, and puzzle-solving functionality.',
-    'यथार्थवादी क्यूब रोटेशन, इंटरैक्टिव कंट्रोल और पज़ल सॉल्विंग सुविधाओं वाला 3D रूबिक क्यूब सॉल्वर।'
-  ),
-  tags: ['Website Games', '3D Game', 'Rubik\'s Cube', 'Puzzle', 'Solver'],
-  icon: <Gamepad2 size={24} className="text-blue-500" />,
-  url: 'https://rubiks-49a51.web.app/'
-},
+      title: '3D Infinite Runner',
+      type: 'Web Game',
+      category: 'Website Games',
+      icon: <Gamepad2 size={20} className="text-purple-500" />,
+      url: 'https://infinite-chase.web.app/'
+    },
+    {
+      title: '3D Doodle Jump',
+      type: 'Web Game',
+      category: 'Website Games',
+      icon: <Gamepad2 size={20} className="text-green-500" />,
+      url: 'https://doodle-jump-96a59.web.app/'
+    },
+    {
+      title: '3D Flappy Bird',
+      type: 'Web Game',
+      category: 'Website Games',
+      icon: <Gamepad2 size={20} className="text-yellow-500" />,
+      url: 'https://flappy-bird-10665.web.app/'
+    },
+    {
+      title: "3D Rubik's Cube Solver",
+      type: 'Web Game',
+      category: 'Website Games',
+      icon: <Gamepad2 size={20} className="text-blue-500" />,
+      url: 'https://rubiks-49a51.web.app/'
+    },
+
+    // BROWSER EXTENSIONS
+    {
+      title: 'InstaSwift',
+      type: 'Chrome Extension',
+      category: 'Extensions',
+      icon: <Puzzle size={20} className="text-pink-600" />,
+      url: 'https://github.com/ishanmall/InstaSwift'
+    },
+    {
+      title: 'FacebookSwift',
+      type: 'Chrome Extension',
+      category: 'Extensions',
+      icon: <Puzzle size={20} className="text-blue-600" />,
+      url: 'https://github.com/ishanmall/FacebookSwift'
+    },
     {
       title: 'WhatsAppSwift',
       type: 'Chrome Extension',
       category: 'Extensions',
-      desc: t(
-        'Chrome extension to download WhatsApp statuses quickly and directly from WhatsApp Web.',
-        'व्हाट्सएप वेब से सीधे व्हाट्सएप स्टेटस डाउनलोड करने के लिए क्रोम एक्सटेंशन।'
-      ),
-      tags: ['Extensions', 'Chrome Extension', 'WhatsApp', 'Manifest V3'],
-      icon: <Puzzle size={24} className="text-green-600" />,
+      icon: <Puzzle size={20} className="text-green-600" />,
       url: 'https://github.com/ishanmall/WhatsAppSwift'
     }
   ];
 
   const filteredItems = allItems.filter(item => {
-    const filterMatch = activeFilter === 'ALL' || item.category === activeFilter || item.tags.includes(activeFilter);
-    const searchMatch = item.title.toLowerCase().includes(searchTerm.toLowerCase()) || item.desc.toLowerCase().includes(searchTerm.toLowerCase()) || item.tags.some(tg => tg.toLowerCase().includes(searchTerm.toLowerCase()));
+    const filterMatch =
+      activeFilter === 'ALL' || item.category === activeFilter;
+
+    const searchMatch =
+      item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      item.type.toLowerCase().includes(searchTerm.toLowerCase());
+
     return filterMatch && searchMatch;
   });
 
@@ -1198,48 +1224,184 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
   };
 
   return (
-    <section id="database" aria-labelledby="heading-database" className="py-20 md:py-32 relative z-10 pointer-events-none perspective-[1200px]">
-      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto will-change-transform">
-        <div className="mb-12 text-center md:text-left">
-          <Text3D as="h2" id="heading-database" depth={6} className="tts-card text-4xl md:text-5xl font-black tracking-tight cursor-pointer" color="text-slate-900" shadowColor="#cbd5e1">{t('Global Database', 'ग्लोबल डेटाबेस')}</Text3D>
-          <Text3D as="p" depth={1} className="tts-card mt-3 text-sm md:text-base font-bold text-slate-500 max-w-2xl">{t('Explore the complete repository of projects, web applications, browser games, and technical architectures.', 'प्रोजेक्ट्स, वेब एप्लिकेशन, ब्राउज़र गेम्स और तकनीकी आर्किटेक्चर की पूरी रिपॉजिटरी का अन्वेषण करें।')}</Text3D>
+    <section
+      id="projects"
+      aria-labelledby="heading-projects"
+      className="py-12 md:py-20 relative z-10 pointer-events-none perspective-[1200px]"
+    >
+      <motion.div
+        style={{
+          rotateX: isMobile ? 0 : rotateX,
+          rotateY: isMobile ? 0 : rotateY,
+          transformStyle: 'preserve-3d'
+        }}
+        className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto will-change-transform"
+      >
+        {/* Section Heading */}
+        <div className="mb-6 text-center md:text-left">
+          <Text3D
+            as="h2"
+            id="heading-projects"
+            depth={6}
+            className="tts-card text-4xl md:text-5xl font-black tracking-tight cursor-pointer"
+            color="text-slate-900"
+            shadowColor="#cbd5e1"
+          >
+            {t('Projects', 'प्रोजेक्ट्स')}
+          </Text3D>
+
+          <Text3D
+            as="p"
+            depth={1}
+            className="tts-card mt-2 text-sm md:text-base font-bold text-slate-500 max-w-2xl"
+          >
+            {t(
+              'Explore projects, applications, games, and extensions.',
+              'प्रोजेक्ट्स, एप्लिकेशन, गेम्स और एक्सटेंशन का अन्वेषण करें।'
+            )}
+          </Text3D>
         </div>
-        <div className="relative max-w-3xl mb-8 group">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><Search className="text-slate-400 group-focus-within:text-pink-500 transition-colors" size={20} /></div>
-          <input type="text" aria-label="Search projects" placeholder={t('Search projects, technologies, architectures...', 'प्रोजेक्ट्स, तकनीक, आर्किटेक्चर खोजें...')} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full pl-12 pr-4 py-4 rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm md:text-base font-medium text-slate-900 placeholder-slate-400 shadow-sm transition-all" />
+
+        {/* Search */}
+        <div className="relative max-w-3xl mb-5 group">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Search
+              className="text-slate-400 group-focus-within:text-pink-500 transition-colors"
+              size={18}
+            />
+          </div>
+
+          <input
+            type="text"
+            aria-label="Search projects"
+            placeholder={t('Search projects...', 'प्रोजेक्ट्स खोजें...')}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 bg-white/70 backdrop-blur-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm md:text-base font-medium text-slate-900 placeholder-slate-400 shadow-sm transition-all"
+          />
         </div>
-        <div className="flex flex-wrap gap-2 mb-12">
+
+        {/* Category Filters */}
+        <div className="flex flex-wrap gap-2 mb-6">
           {filters.map((filter) => (
-            <motion.button key={filter} onClick={() => { playUISound(); setActiveFilter(filter); }} whileHover={{ y: -3, boxShadow: '0 8px 15px -3px rgba(0,0,0,0.1)' }} whileTap={{ y: 0, boxShadow: 'none' }} className={`tts-card px-4 py-2 rounded-full text-xs font-bold transition-all border flex items-center gap-2 ${activeFilter === filter ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-md' : 'bg-white/90 text-slate-700 hover:bg-white border-slate-200 shadow-sm'}`}>
-              {filter === 'ALL' && <Filter size={14} />} <Text3D depth={1} color="currentColor">{getFilterLabel(filter)}</Text3D>
+            <motion.button
+              key={filter}
+              onClick={() => {
+                playUISound();
+                setActiveFilter(filter);
+              }}
+              whileHover={{
+                y: -2,
+                boxShadow: '0 8px 15px -3px rgba(0,0,0,0.1)'
+              }}
+              whileTap={{
+                y: 0,
+                boxShadow: 'none'
+              }}
+              className={`tts-card px-4 py-2 rounded-full text-xs font-bold transition-all border flex items-center gap-2 ${
+                activeFilter === filter
+                  ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-md'
+                  : 'bg-white/90 text-slate-700 hover:bg-white border-slate-200 shadow-sm'
+              }`}
+            >
+              {filter === 'ALL' && <Filter size={14} />}
+              <Text3D depth={1} color="currentColor">
+                {getFilterLabel(filter)}
+              </Text3D>
             </motion.button>
           ))}
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+
+        {/* Compact Project Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-4">
           <AnimatePresence mode="popLayout">
             {filteredItems.length > 0 ? (
               filteredItems.map((item) => {
                 const CardComponent = item.url ? motion.a : motion.article;
-                const linkProps = item.url ? { href: item.url, target: '_blank', rel: 'noopener noreferrer', title: `${item.title} — ${item.type} by Ishan Mall` } : {};
+
+                const linkProps = item.url
+                  ? {
+                      href: item.url,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      title: item.title
+                    }
+                  : {};
+
                 return (
-                  <CardComponent {...linkProps} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.3 }} key={item.title} onClick={playUISound} whileHover={!isMobile ? { y: -8, boxShadow: '0px 25px 40px -10px rgba(0,0,0,0.15)' } : {}} className={`tts-card flex flex-col p-6 md:p-8 rounded-3xl border shadow-lg backdrop-blur-xl bg-white/80 border-black/5 h-full transition-all group ${item.url ? 'cursor-pointer' : ''}`}>
-                    <div className="flex justify-between items-start mb-4">
-                      <div className="p-3 bg-slate-50 rounded-2xl w-fit border border-slate-100 shadow-sm group-hover:scale-105 transition-transform">{item.icon}</div>
-                      {item.url ? <ArrowUpRight className="text-slate-300 group-hover:text-pink-500 transition-colors link-indicator" /> : <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-1 bg-slate-100 text-slate-500 rounded-lg"><Text3D depth={1} color="text-slate-500">{item.type}</Text3D></span>}
+                  <CardComponent
+                    {...linkProps}
+                    layout
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.25 }}
+                    key={item.title}
+                    onClick={playUISound}
+                    whileHover={
+                      !isMobile
+                        ? {
+                            y: -3,
+                            boxShadow: '0px 12px 24px -8px rgba(0,0,0,0.12)'
+                          }
+                        : {}
+                    }
+                    className={`tts-card flex items-center justify-between gap-3 p-3.5 md:p-4 rounded-2xl border shadow-sm backdrop-blur-xl bg-white/80 hover:bg-white border-black/5 transition-all group ${
+                      item.url ? 'cursor-pointer' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="p-2 bg-slate-50 rounded-xl border border-slate-100 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        {item.icon}
+                      </div>
+                      <Text3D
+                        as="h3"
+                        depth={2}
+                        className="text-sm md:text-base font-black leading-tight truncate"
+                        color="text-slate-900"
+                        shadowColor="#cbd5e1"
+                      >
+                        {item.title}
+                      </Text3D>
                     </div>
-                    <div className="mb-2"><Text3D as="h3" depth={3} className="text-xl font-black" color="text-slate-900" shadowColor="#cbd5e1">{item.title}</Text3D></div>
-                    <Text3D as="p" depth={1} color="text-slate-600" className="text-sm font-medium mb-6 flex-1 leading-relaxed">{item.desc}</Text3D>
-                    <div className="flex flex-wrap gap-1.5 mt-auto">
-                      {item.tags.slice(0, 4).map(tag => <span key={tag} className="text-[10px] font-bold px-2 py-1 bg-white border border-slate-200 text-slate-600 rounded-md"><Text3D depth={1} color="text-slate-600">{tag}</Text3D></span>)}
-                    </div>
+
+                    {item.url ? (
+                      <ArrowUpRight
+                        className="shrink-0 text-slate-300 group-hover:text-pink-500 transition-colors"
+                        size={18}
+                      />
+                    ) : (
+                      <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest px-2 py-1 bg-slate-100 text-slate-500 rounded-lg">
+                        {item.type}
+                      </span>
+                    )}
                   </CardComponent>
                 );
               })
             ) : (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="col-span-full py-20 text-center flex flex-col items-center">
-                <Search size={48} className="text-slate-300 mb-4" />
-                <Text3D as="h3" depth={2} className="tts-card text-2xl font-black text-slate-800">{t('No results found', 'कोई परिणाम नहीं मिला')}</Text3D>
-                <Text3D as="p" depth={1} className="tts-card text-slate-500 mt-2 font-medium">{t('Try adjusting your search term or filter category.', 'खोज शब्द या फ़िल्टर श्रेणी को बदलने का प्रयास करें।')}</Text3D>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="col-span-full py-12 text-center flex flex-col items-center"
+              >
+                <Search size={40} className="text-slate-300 mb-3" />
+                <Text3D
+                  as="h3"
+                  depth={2}
+                  className="tts-card text-xl font-black text-slate-800"
+                >
+                  {t('No results found', 'कोई परिणाम नहीं मिला')}
+                </Text3D>
+                <Text3D
+                  as="p"
+                  depth={1}
+                  className="tts-card text-slate-500 mt-1 text-sm font-medium"
+                >
+                  {t(
+                    'Try another search term or category.',
+                    'दूसरा खोज शब्द या श्रेणी आज़माएं।'
+                  )}
+                </Text3D>
               </motion.div>
             )}
           </AnimatePresence>
@@ -1251,152 +1413,130 @@ const UnifiedDatabase = ({ rotateX, rotateY, isMobile }) => {
 
 const UnderConstructionSection = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
+
   const wipApps = [
-    { title: 'Ananta Sanatan', tech: 'Kotlin, Compose, Firestore, Room', desc: t('Expansive digital Sanatan knowledge platform backed by heavy cloud infrastructure, persistent local storage, and Google credential integration.', 'अत्यधिक क्लाउड इंफ्रास्ट्रक्चर, स्थायी स्थानीय भंडारण और Google क्रेडेंशियल एकीकरण द्वारा समर्थित व्यापक डिजिटल सनातन ज्ञान मंच।'), icon: <ShieldCheck size={20} className="text-red-500" />, url: 'https://github.com/ishanmall/AnantaSanatan' }
+    {
+      title: 'Ananta Sanatan',
+      url: 'https://github.com/ishanmall/AnantaSanatan'
+    }
   ];
+
   const wipWeb = [
-    { title: 'Portfolio Website', tech: 'React, TypeScript, Three.js, Firebase', desc: t('Robust full-stack web portfolio architecture combining React, GSAP animations, 3D WebGL scenes, and Firebase Serverless backends.', 'रिएक्ट, GSAP एनिमेशन, 3D WebGL दृश्यों और फायरबेस सर्वरलेस बैकएंड के संयोजन वाला मजबूत वेब पोर्टफोलियो आर्किटेक्चर।'), icon: <MonitorSmartphone size={20} className="text-indigo-500" />, url: 'https://github.com/ishanmall/Portfolio-Website' }
+    {
+      title: 'Portfolio Website',
+      url: 'https://github.com/ishanmall/Portfolio-Website'
+    }
   ];
 
+  const renderProjects = (projects) =>
+    projects.map((project, idx) => (
+      <motion.a
+        key={idx}
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={project.title}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: idx * 0.1 }}
+        onClick={playUISound}
+        whileHover={
+          !isMobile
+            ? {
+                y: -4,
+                boxShadow: '0px 15px 30px -10px rgba(0,0,0,0.1)'
+              }
+            : {}
+        }
+        className="tts-card flex items-center justify-between gap-4 w-full p-5 md:p-6 rounded-3xl border shadow-sm backdrop-blur-xl bg-white/90 border-slate-200 hover:bg-white transition-all duration-300 cursor-pointer active:scale-[0.98] group"
+      >
+        <Text3D
+          as="h4"
+          depth={2}
+          className="text-base md:text-lg font-black text-slate-900"
+        >
+          {project.title}
+        </Text3D>
+
+        <ArrowUpRight
+          size={20}
+          className="shrink-0 text-slate-400 group-hover:text-pink-500 transition-colors"
+        />
+      </motion.a>
+    ));
+
   return (
-    <section id="lab" aria-labelledby="heading-lab" className="py-20 md:py-32 relative z-10 pointer-events-none perspective-[1200px]">
-      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto will-change-transform">
-        <div className="tts-card mb-14 flex flex-col md:flex-row items-center gap-4 cursor-pointer" onClick={playUISound}>
-          <div className="p-4 bg-[#fff9cc] rounded-[1.25rem] border border-[#fce96a] shadow-sm"><Wrench size={32} className="text-[#d97706]" /></div>
+    <section
+      id="lab"
+      aria-labelledby="heading-lab"
+      className="py-16 md:py-24 relative z-10 pointer-events-none perspective-[1200px]"
+    >
+      <motion.div
+        style={{
+          rotateX: isMobile ? 0 : rotateX,
+          rotateY: isMobile ? 0 : rotateY,
+          transformStyle: 'preserve-3d'
+        }}
+        className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto will-change-transform"
+      >
+        {/* Section Heading */}
+        <div
+          className="tts-card mb-10 flex flex-col md:flex-row items-center gap-4 cursor-pointer"
+          onClick={playUISound}
+        >
+          <div className="p-4 bg-[#fff9cc] rounded-[1.25rem] border border-[#fce96a] shadow-sm">
+            <Wrench size={32} className="text-[#d97706]" />
+          </div>
+
           <div>
-            <h2 id="heading-lab" className="text-4xl md:text-5xl font-black tracking-tight text-slate-900" style={{ textShadow: '2px 2px 0px #fce96a' }}>{t('In The Lab', 'प्रयोगशाला में')}</h2>
-            <Text3D as="p" depth={1} className="mt-2 text-sm md:text-base font-bold text-[#d97706] flex items-center gap-2 justify-center md:justify-start"><Clock size={16} /> {t('Work in Progress & Active Architecture', 'प्रगतिरत कार्य एवं सक्रिय आर्किटेक्चर')}</Text3D>
+            <h2
+              id="heading-lab"
+              className="text-4xl md:text-5xl font-black tracking-tight text-slate-900"
+              style={{ textShadow: '2px 2px 0px #fce96a' }}
+            >
+              {t('In The Lab', 'प्रयोगशाला में')}
+            </h2>
+
+            <Text3D
+              as="p"
+              depth={1}
+              className="mt-2 text-sm md:text-base font-bold text-[#d97706]"
+            >
+              {t('Work in Progress', 'प्रगतिरत कार्य')}
+            </Text3D>
           </div>
         </div>
+
+        {/* Projects */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          {/* Mobile Applications */}
           <div>
-            <h3 className="tts-card text-[17px] font-black text-slate-800 mb-6 flex items-center gap-2 cursor-pointer" onClick={playUISound}><Smartphone size={18} className="text-pink-500" /> <Text3D depth={1} as="span">{t('Mobile Applications', 'मोबाइल एप्लिकेशन')}</Text3D></h3>
-            <div className="space-y-4">
-              {wipApps.map((app, idx) => {
-                const CardComp = app.url ? motion.a : motion.article;
-                const props = app.url ? { href: app.url, target: '_blank', rel: 'noopener noreferrer', title: `${app.title} on GitHub` } : {};
-                return (
-                  <CardComp {...props} key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.1 }} onClick={playUISound} whileHover={!isMobile ? { y: -4, boxShadow: '0px 15px 30px -10px rgba(0,0,0,0.1)' } : {}} className={`tts-card block w-full p-6 rounded-3xl border shadow-sm backdrop-blur-xl bg-white/90 border-slate-200 relative overflow-hidden group ${app.url ? 'cursor-pointer active:scale-[0.98]' : ''} transition-all`}>
-                    <div className="absolute top-0 right-0 p-4 flex items-center gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
-                      {app.url && <ArrowUpRight size={14} className="text-slate-400 group-hover:text-pink-500 link-indicator" />}
-                      <Settings size={12} className="animate-spin-slow text-slate-400" /><span className="text-[10px] font-bold uppercase tracking-widest text-slate-400"><Text3D depth={1} color="text-slate-400">WIP</Text3D></span>
-                    </div>
-                    <div className="flex items-start gap-4">
-                      <div className="p-3 bg-slate-50 border border-slate-100 rounded-2xl shrink-0 group-hover:scale-105 transition-transform">{app.icon}</div>
-                      <div className="pr-12"><Text3D as="h4" depth={2} className="text-lg font-black text-slate-900 leading-tight mb-1">{app.title}</Text3D><Text3D as="p" depth={1} className="text-xs font-mono font-bold text-slate-500 mb-3">{app.tech}</Text3D><Text3D as="p" depth={1} className="text-[13px] font-medium text-slate-600 leading-relaxed">{app.desc}</Text3D></div>
-                    </div>
-                  </CardComp>
-                );
-              })}
-            </div>
+            <h3
+              className="tts-card text-[17px] font-black text-slate-800 mb-6 flex items-center gap-2 cursor-pointer"
+              onClick={playUISound}
+            >
+              <Smartphone size={18} className="text-pink-500" />
+              <Text3D depth={1} as="span">
+                {t('Mobile Applications', 'मोबाइल एप्लिकेशन')}
+              </Text3D>
+            </h3>
+            <div className="space-y-4">{renderProjects(wipApps)}</div>
           </div>
+
+          {/* Web Platforms */}
           <div>
-            <h3 className="tts-card text-[17px] font-black text-slate-800 mb-6 flex items-center gap-2 cursor-pointer" onClick={playUISound}><Globe size={18} className="text-blue-500" /> <Text3D depth={1} as="span">{t('Web Platforms', 'वेब प्लेटफॉर्म')}</Text3D></h3>
-            <div className="space-y-4">
-              {wipWeb.map((web, idx) => {
-                const CardComp = web.url ? motion.a : motion.article;
-                const props = web.url ? { href: web.url, target: '_blank', rel: 'noopener noreferrer', title: `${web.title} on GitHub` } : {};
-                return (
-                  <CardComp {...props} key={idx} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.1 }} onClick={playUISound} whileHover={!isMobile ? { y: -4, boxShadow: '0px 15px 30px -10px rgba(0,0,0,0.1)' } : {}} className={`tts-card block w-full p-6 rounded-3xl border shadow-sm backdrop-blur-xl bg-white/90 border-slate-200 relative overflow-hidden group ${web.url ? 'cursor-pointer active:scale-[0.98]' : ''} transition-all`}>
-                    <div className="absolute top-0 right-0 p-4 flex items-center gap-1.5 opacity-60 group-hover:opacity-100 transition-opacity">
-                      {web.url && <ArrowUpRight size={14} className="text-slate-400 group-hover:text-pink-500 link-indicator" />}
-                      <Settings size={12} className="animate-spin-slow text-slate-400" /><span className="text-[10px] font-bold uppercase tracking-widest text-slate-400"><Text3D depth={1} color="text-slate-400">WIP</Text3D></span>
-                    </div>
-                    <div className="flex items-start gap-4">
-                      <div className="p-3 bg-slate-50 border border-slate-100 rounded-2xl shrink-0 group-hover:scale-105 transition-transform">{web.icon}</div>
-                      <div className="pr-12"><Text3D as="h4" depth={2} className="text-lg font-black text-slate-900 leading-tight mb-1">{web.title}</Text3D><Text3D as="p" depth={1} className="text-xs font-mono font-bold text-slate-500 mb-3">{web.tech}</Text3D><Text3D as="p" depth={1} className="text-[13px] font-medium text-slate-600 leading-relaxed">{web.desc}</Text3D></div>
-                    </div>
-                  </CardComp>
-                );
-              })}
-            </div>
+            <h3
+              className="tts-card text-[17px] font-black text-slate-800 mb-6 flex items-center gap-2 cursor-pointer"
+              onClick={playUISound}
+            >
+              <Globe size={18} className="text-blue-500" />
+              <Text3D depth={1} as="span">
+                {t('Web Platforms', 'वेब प्लेटफॉर्म')}
+              </Text3D>
+            </h3>
+            <div className="space-y-4">{renderProjects(wipWeb)}</div>
           </div>
-        </div>
-      </motion.div>
-    </section>
-  );
-};
-
-const TechMatrixSection = ({ rotateX, rotateY, isMobile }) => {
-  const { t } = React.useContext(TranslationContext);
-  const domains = [
-    { domain: 'Android Development', techs: ['Kotlin', 'Java', 'Android SDK', 'AndroidX', 'Jetpack Compose', 'Material 3', 'XML', 'Lifecycle', 'ViewModel', 'Navigation Component', 'Paging'] },
-    { domain: 'Compose UI', techs: ['Jetpack Compose', 'Material 3', 'Composable Architecture', 'State Management', 'StateFlow', 'LazyColumn', 'LazyRow', 'LazyVerticalGrid', 'Animations', 'Gestures', 'Drag & Drop', 'Responsive UI', 'Dark / Light Theme'] },
-    { domain: 'Architecture', techs: ['MVVM', 'Clean Architecture', 'Repository Pattern', 'Dependency Injection', 'Hilt', 'KSP', 'KAPT', 'ViewModel', 'State Management', 'Reactive Architecture'] },
-    { domain: 'Database', techs: ['Room ORM', 'SQLite', 'DAO', 'Entities', 'Repositories', 'Room + Flow', 'Room Paging', 'Local Persistence', 'Database Migrations', 'DataStore'] },
-    { domain: 'Storage', techs: ['MediaStore API', 'Storage Access Framework', 'Scoped Storage', 'FileProvider', 'Local File Management', 'SD Card Storage', 'Media Metadata', 'File Hashing', 'Duplicate Detection'] },
-    { domain: 'Multimedia', techs: ['Media3', 'ExoPlayer', 'Media3 Transformer', 'Android Media APIs', 'Video Playback', 'Video Processing', 'Video Export', 'Audio Playback', 'Background Playback', 'Audio Effects'] },
-    { domain: 'Audio', techs: ['Music Player', 'Media3 Audio', 'Equalizer', 'Bass Boost', 'Virtualizer', 'Queue Management', 'Shuffle', 'Repeat', 'Sleep Timer', 'Duo Music Player', 'Radio Playback'] },
-    { domain: 'Video', techs: ['Video Player', 'Video Editor', 'Media3 Transformer', 'Video Rotation', 'Video Seeking', 'Video Thumbnails', 'Video Processing', 'Video Export', 'Media Selection'] },
-    { domain: 'Web Development', techs: ['React', 'React 19', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'JSX', 'React Hooks', 'Component Architecture', 'Responsive Web Design'] },
-    { domain: 'Frontend', techs: ['React', 'Vite', 'Tailwind CSS', 'PostCSS', 'Responsive Design', 'Dark Mode', 'Light Mode', 'Interactive UI', 'Search UX', 'Modal Interfaces', 'LocalStorage'] },
-    { domain: '3D Web', techs: ['Three.js', 'React Three Fiber', 'React Three Drei', '3D Scenes', '3D Objects', 'Camera Systems', '3D Interaction', 'Responsive 3D', '3D Navigation'] },
-    { domain: 'Graphics', techs: ['WebGL', 'WebGL2', 'GLSL', 'Shaders', 'GSAP', 'Framer Motion', 'Lottie', 'Canvas', 'Hardware-Accelerated Graphics'] },
-    { domain: 'UI / UX', techs: ['Material Design', 'Material 3', '2.5D UI', 'HUD Interfaces', 'Responsive Layouts', 'Accessibility', 'Animations', 'Interactive Navigation', 'Gesture UX', 'Dark / Light Themes', 'Mobile-First Design'] },
-    { domain: 'Firebase', techs: ['Firebase Authentication', 'Firebase Analytics', 'Cloud Firestore', 'Realtime Database', 'Remote Config', 'Firebase Hosting', 'Firebase CLI', 'Firebase Configuration'] },
-    { domain: 'Cloud & Backend', techs: ['Firebase', 'Firestore', 'Realtime Database', 'Authentication', 'REST APIs', 'OkHttp', 'Cloud Data', 'Serverless Architecture', 'Network State Handling'] },
-    { domain: 'Authentication', techs: ['Firebase Auth', 'Email / Password Auth', 'Google Sign-In', 'Credential Manager', 'Google Identity', 'Authentication State', 'Login / Signup', 'Secure Access'] },
-    { domain: 'AI / Machine Learning', techs: ['TensorFlow Lite', 'LiteRT', 'On-Device ML', 'MediaPipe', 'Google ML Kit', 'OpenCV', 'Computer Vision', 'Image Classification', 'Image Embeddings', 'Segmentation'] },
-    { domain: 'Computer Vision', techs: ['Face Detection', 'Text Recognition', 'Barcode Scanning', 'Pose Detection', 'Image Processing', 'OpenCV', 'MediaPipe', 'ML Kit', 'MobileFaceNet'] },
-    { domain: 'Scientific Computing', techs: ['Astrophysics', 'Physics Modeling', 'Mathematical Modeling', 'Scientific Visualization', 'Astronomical Calculations', 'Physical Constants', 'Relativistic Concepts', 'Stellar Physics', 'Compact Object Physics'] },
-    { domain: 'Astrophysics Simulation', techs: ['White Dwarf Models', 'Brown Dwarf Models', 'Neutron Star Models', 'Pulsar Models', 'Magnetar Models', 'Black Hole Models', 'White Hole Concepts', 'Quasar Models', 'Theoretical Physics', 'Interactive Simulations'] },
-    { domain: 'Astronomy & Location', techs: ['SunCalc', 'Astronomical Calculations', 'Location APIs', 'Google Play Services Location', 'Latitude / Longitude', 'Time-Based Calculations', 'Location-Aware Applications'] },
-    { domain: 'Data & Serialization', techs: ['JSON', 'Gson', 'Kotlin Serialization', 'XML', 'Structured Data', 'Data Modeling', 'Large Dataset Handling'] },
-    { domain: 'Document Processing', techs: ['Apache POI', 'POI OOXML', 'Excel Processing', 'Streaming Excel Reader', 'DocumentFile', 'Document Generation', 'File Processing', 'Resume Generation'] },
-    { domain: 'Background Processing', techs: ['WorkManager', 'Hilt Worker', 'Coroutines', 'Background Tasks', 'Periodic Tasks', 'Media Synchronization', 'Story Generation', 'Scheduled Processing', 'Maintenance Jobs'] },
-    { domain: 'Android System', techs: ['Foreground Services', 'Background Services', 'Wake Locks', 'Boot Receivers', 'Exact Alarms', 'Notifications', 'Full-Screen Intents', 'Vibration', 'Wallpaper APIs', 'Media Services'] },
-    { domain: 'Networking', techs: ['OkHttp', 'HTTP Networking', 'REST APIs', 'Firebase Networking', 'Firestore', 'Realtime Database', 'Internet Radio', 'Network State'] },
-    { domain: 'Git & Version Control', techs: ['Git', 'GitHub', 'Git Branching', 'Pull / Push', 'Commit Management', 'Repository Management', 'README Documentation', 'GitHub Workflows'] },
-    { domain: 'Build & Tooling', techs: ['Gradle', 'Gradle Kotlin DSL', 'Android Gradle Plugin', 'KSP', 'KAPT', 'Java 17', 'Vite', 'npm', 'PostCSS', 'Oxlint'] },
-    { domain: 'Testing & Debugging', techs: ['Unit Testing', 'UI Testing', 'Android Studio Profiler', 'Logcat', 'Runtime Debugging', 'Performance Debugging', 'Browser DevTools', 'WebGL Debugging', 'Gradle Debugging', 'Crash Analysis'] },
-    { domain: 'Security & Privacy', techs: ['Android Permissions', 'Scoped Storage', 'FileProvider', 'Biometric Authentication', 'App Lock', 'Firebase Security', 'Authentication Security', 'Privacy Architecture', 'Data Safety'] },
-    { domain: 'Publishing & Monetization', techs: ['Google Play Console', 'Android App Bundles', 'App Release Management', 'Google AdMob', 'Banner Ads', 'Interstitial Ads', 'Google Play Billing', 'Premium Features', 'App Store Optimization'] },
-    { domain: 'Web Deployment & SEO', techs: ['Firebase Hosting', 'Firebase CLI', 'Production Builds', 'npm Build', 'Firebase Deploy', 'robots.txt', 'sitemap.xml', 'Google Search Console', 'Search Indexing', 'Web Metadata', 'Favicon / PWA Assets'] },
-    { domain: 'Research & Documentation', techs: ['Scientific Research', 'Technical Documentation', 'Research Methodology', 'Mathematical Modeling', 'Physics Modeling', 'Project Synopsis', 'Project Reports', 'System Architecture Documentation', 'Testing Documentation'] },
-    { domain: 'Remote Sensing', techs: ['NASA ARSET', 'NASA Earthdata', 'USGS EarthExplorer', 'ISRO Resources', 'Remote Sensing', 'Hyperspectral Data', 'Earth Science Applications'] },
-    { domain: 'Product Development', techs: ['Feature Planning', 'Application Architecture', 'Database Architecture', 'Media Architecture', 'Permission Architecture', 'Security Architecture', 'Monetization Architecture', 'Release Management', 'Technical Documentation'] },
-    { domain: 'App Store Optimization', techs: ['Google Play Store', 'ASO', 'App Titles', 'Short Descriptions', 'Long Descriptions', 'Search Keywords', 'Store Metadata', 'App Screenshots', 'Release Optimization'] }
-  ];
-
-  return (
-    <section id="matrix" aria-labelledby="heading-matrix" className="py-20 md:py-32 px-6 md:px-10 relative z-10 pointer-events-none perspective-[1200px]">
-      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto pointer-events-auto will-change-transform">
-        <div className="mb-12 text-center md:text-left">
-          <Text3D as="h2" id="heading-matrix" depth={6} className="tts-card text-3xl md:text-5xl font-black tracking-tight cursor-pointer" color="text-slate-900" shadowColor="#cbd5e1">{t('Technology Matrix', 'प्रौद्योगिकी मैट्रिक्स')}</Text3D>
-          <Text3D as="p" depth={1} className="tts-card mt-3 text-sm md:text-base font-bold text-slate-500">{t('A comprehensive mapping of domains to specialized technologies utilized in production.', 'उत्पादन में उपयोग की जाने वाली विशेष तकनीकों के लिए डोमेन का एक व्यापक मानचित्रण।')}</Text3D>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {domains.map((row, idx) => (
-            <motion.article key={row.domain} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.4, delay: isMobile ? 0 : (idx % 4) * 0.05 }} onClick={playUISound} whileHover={!isMobile ? { y: -4, boxShadow: '0px 15px 30px -5px rgba(0,0,0,0.15)' } : {}} className="tts-card p-5 border rounded-3xl shadow-md relative group backdrop-blur-xl border-slate-200 bg-white/80 hover:bg-white transition-all duration-300 flex flex-col gap-3 cursor-pointer active:scale-95">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-3"><Cpu size={18} className="text-cyan-500 shrink-0" /><Text3D as="h3" depth={2} className="text-base font-black text-slate-800 leading-tight">{row.domain}</Text3D></div>
-              <div className="flex flex-wrap gap-1.5">{row.techs.map(tech => <span key={tech} className="px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-600"><Text3D depth={1} color="text-slate-600">{tech}</Text3D></span>)}</div>
-            </motion.article>
-          ))}
-        </div>
-      </motion.div>
-    </section>
-  );
-};
-
-const CertificationsSection = ({ rotateX, rotateY, isMobile }) => {
-  const { t } = React.useContext(TranslationContext);
-  const badges = [
-    'Introduction to programming in Kotlin', 'Set up Android Studio', 'Build a Basic Layout', 'Kotlin Fundamentals', 'Add a button to an app', 'Interacting with UI and state', 'Android Views and Compose in Views', 'Views in Compose', 'Schedule tasks with WorkManager', 'Store and access data using keys with DataStore', 'Use Room for data persistence', 'Get data from the internet', 'Load and display images from the internet', 'Introduction to SQL', 'Adaptive layouts', 'Navigation in Jetpack Compose', 'Architecture Components', 'Add theme and animation', 'Build a scrollable list', 'More Kotlin fundamentals', 'First Learning Pathway and Quiz badge', 'Android Studio - Panda releases', 'Android SDK Platform Tools', 'Google Cloud Computing'
-  ];
-
-  return (
-    <section id="credentials" aria-labelledby="heading-credentials" className="py-20 md:py-32 px-6 md:px-10 relative z-10 pointer-events-none perspective-[1200px]">
-      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto pointer-events-auto will-change-transform">
-        <div className="mb-12 text-center md:text-left">
-          <Text3D as="h2" id="heading-credentials" depth={6} className="tts-card text-3xl md:text-5xl font-black tracking-tight cursor-pointer" color="text-slate-900" shadowColor="#cbd5e1">{t('Google Credentials', 'गूगल क्रेडेंशियल्स')}</Text3D>
-          <Text3D as="p" depth={1} className="tts-card mt-2 text-sm md:text-base font-bold text-slate-500">{t('Google Developer Profile and Cloud credentials.', 'गूगल डेवलपर प्रोफाइल और क्लाउड क्रेडेंशियल्स।')}</Text3D>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {badges.map((badge, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.4, delay: isMobile ? 0 : (i % 4) * 0.05 }} onClick={playUISound} whileHover={!isMobile ? { y: -4, boxShadow: '0px 15px 30px -5px rgba(0,0,0,0.15)' } : {}} className="tts-card p-4 border rounded-2xl shadow-md relative group backdrop-blur-xl border-slate-200 bg-white/80 hover:bg-white transition-all duration-300 flex items-center gap-3 cursor-pointer active:scale-95">
-              <Award size={20} className="text-pink-500 shrink-0" /><Text3D as="span" depth={1} className="text-sm font-bold text-slate-800 leading-tight">{badge}</Text3D>
-            </motion.div>
-          ))}
         </div>
       </motion.div>
     </section>
@@ -1405,84 +1545,169 @@ const CertificationsSection = ({ rotateX, rotateY, isMobile }) => {
 
 const TrainingCertificationsSection = ({ rotateX, rotateY, isMobile }) => {
   const { t } = React.useContext(TranslationContext);
+
   const trainingData = [
     {
       org: t('NASA', 'नासा'),
       courses: [
-        t('Fundamentals of Remote Sensing — Module 1: Why Earth Observations?; Module 2: What is Remote Sensing?; Module 3: How Does Remote Sensing Work?; Module 4: How Can I Use Remote Sensing Data?', 'रिमोट सेंसिंग के मूल सिद्धांत — मॉड्यूल 1: पृथ्वी अवलोकन क्यों?; मॉड्यूल 2: रिमोट सेंसिंग क्या है?; मॉड्यूल 3: रिमोट सेंसिंग कैसे काम करता है?; मॉड्यूल 4: मैं रिमोट सेंसिंग डेटा का उपयोग कैसे कर सकता हूं?'),
-        t('Fundamentals of Remote Sensing for Air Quality Application — Module 1: Why Use Remote Sensing for Air Quality?; Module 2: What Determines Air Quality?; Module 3: How Do We Measure Air Quality with Remote Sensors?; Module 4: How Can We Use Remote Sensing Data for Air Quality Applications?; Knowledge Check and Survey', 'वायु गुणवत्ता अनुप्रयोग के लिए रिमोट सेंसिंग के मूल सिद्धांत — मॉड्यूल 1: वायु गुणवत्ता के लिए रिमोट सेंसिंग का उपयोग क्यों करें?; मॉड्यूल 2: वायु गुणवत्ता क्या निर्धारित करती है?; मॉड्यूल 3: हम रिमोट सेंसर से वायु गुणवत्ता कैसे मापते हैं?; मॉड्यूल 4: हम वायु गुणवत्ता अनुप्रयोगों के लिए रिमोट सेंसिंग डेटा का उपयोग कैसे कर सकते हैं?; ज्ञान की जांच और सर्वेक्षण'),
-        t('Hyperspectral Data for Land and Coastal Systems — Module 1: Overview of Hyperspectral Data; Module 2: Hyperspectral Data for Land Management; Module 3: Hyperspectral Data for Coastal and Ocean Systems', 'भूमि और तटीय प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा — मॉड्यूल 1: हाइपरस्पेक्ट्रल डेटा का अवलोकन; मॉड्यूल 2: भूमि प्रबंधन के लिए हाइपरस्पेक्ट्रल डेटा; मॉड्यूल 3: तटीय और महासागर प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा'),
-        t('Sustainable Earth Science Applications — Modules 1–3: Earth Observations Applications Pathway from Concept to User Adoption; Partner and End-User Collaboration; Communication Strategies; EO Application Project Management; Community and Societal Benefits; User Impact Evaluation', 'सतत पृथ्वी विज्ञान अनुप्रयोग — मॉड्यूल 1-3: अवधारणा से उपयोगकर्ता अपनाने तक पृथ्वी अवलोकन अनुप्रयोग मार्ग; भागीदार और अंतिम-उपयोगकर्ता सहयोग; संचार रणनीतियां; ईओ अनुप्रयोग परियोजना प्रबंधन; सामुदायिक और सामाजिक लाभ; उपयोगकर्ता प्रभाव मूल्यांकन'),
-        t('NASA Open Science 101 — Open Science Principles, Practices, Collaboration, Transparency, Reproducibility, Data Sharing and Open Research Workflows', 'नासा ओपन साइंस 101 — ओपन साइंस सिद्धांत, प्रथाएं, सहयोग, पारदर्शिता, प्रतिलिपि प्रस्तुत करने योग्यता, डेटा साझाकरण और ओपन रिसर्च वर्कफ़्लो'),
-        t('NASA Open Science Essentials — Open Science Principles, Practices, Collaboration, Transparency, Reproducibility, Data Sharing and Open Research Workflows', 'नासा ओपन साइंस एसेंशियल्स — ओपन साइंस सिद्धांत, प्रथाएं, सहयोग, पारदर्शिता, प्रतिलिपि प्रस्तुत करने योग्यता, डेटा साझाकरण और ओपन रिसर्च वर्कफ़्लो'),
-        t('Introduction to Satellite Remote Sensing for Air Quality Applications — Session 1: Overview of ARSET and Introduction to Satellite Remote Sensing; Session 2: Fundamentals of Remote Sensing Imagery and Tools to Access; Session 3: NASA Aerosol Products for Particulate Matter Air Quality; Session 4: NASA Trace Gas Products; Session 5: Course Overview, Q&A, and Future Satellite Capabilities for Air Quality Monitoring', 'वायु गुणवत्ता अनुप्रयोगों के लिए उपग्रह रिमोट सेंसिंग का परिचय — सत्र 1: ARSET का परिचय और उपग्रह रिमोट सेंसिंग; सत्र 2: रिमोट सेंसिंग इमेजरी के मूल सिद्धांत और डेटा एक्सेस टूल; सत्र 3: पार्टिकुलेट मैटर वायु गुणवत्ता के लिए NASA एयरोसोल उत्पाद; सत्र 4: NASA ट्रेस गैस उत्पाद; सत्र 5: पाठ्यक्रम सारांश, प्रश्नोत्तर और वायु गुणवत्ता निगरानी के लिए भविष्य की उपग्रह क्षमताएँ')
+        t('Fundamentals of Remote Sensing', 'रिमोट सेंसिंग के मूल सिद्धांत'),
+        t('Fundamentals of Remote Sensing for Air Quality Application', 'वायु गुणवत्ता अनुप्रयोग के लिए रिमोट सेंसिंग के मूल सिद्धांत'),
+        t('Hyperspectral Data for Land and Coastal Systems', 'भूमि और तटीय प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा'),
+        t('Sustainable Earth Science Applications', 'सतत पृथ्वी विज्ञान अनुप्रयोग'),
+        t('NASA Open Science 101', 'नासा ओपन साइंस 101'),
+        t('NASA Open Science Essentials', 'नासा ओपन साइंस एसेंशियल्स'),
+        t('Introduction to Satellite Remote Sensing for Air Quality Applications', 'वायु गुणवत्ता अनुप्रयोगों के लिए उपग्रह रिमोट सेंसिंग का परिचय')
       ],
       icon: <Rocket size={20} className="text-blue-500" />
     },
     {
       org: t('ISRO / IIRS', 'इसरो / आईआईआरएस'),
       courses: [
-        t('Aerosols: Measurement, Retrieval and Impacts — Physics & Optics, Aerosol Forcing, Boundary Layer Dynamics, Aerosol Chemistry, Health Impacts, Ground-Based Instrumentation, Remote Sensing Retrieval, Aerosol Modelling, WRF-Chem, CMAQ, GEOS-Chem, AI/ML-based Retrieval, Satellite/AERONET/Reanalysis Data and iAOD Visualization', 'एरोसोल: मापन, पुनर्प्राप्ति और प्रभाव — भौतिकी और प्रकाशिकी, एरोसोल फोर्सिंग, सीमा परत गतिशीलता, एरोसोल रसायन विज्ञान, स्वास्थ्य प्रभाव, ग्राउंड-आधारित उपकरण, रिमोट सेंसिंग पुनर्प्राप्ति, एरोसोल मॉडलिंग, WRF-Chem, CMAQ, GEOS-Chem, AI/ML-आधारित पुनर्प्राप्ति, सैटेलाइट/AERONET/पुनर्विश्लेषण डेटा और iAOD विज़ुअलाइज़ेशन'),
-        t('AI/ML for Geodata Analysis — GIS Data Analytics, Data Collection, Data Cleaning, Exploratory Data Analysis, Data Visualization, Statistics, Digital Image Processing, Image Enhancement, Image Restoration, Image Transforms, Image Segmentation, Object Detection, Foundation Models for Geodata, Spatial Data Science, Python Image Processing, Geometric Transformations, Image Filtering, Machine Learning, ANN, Deep Learning, CNN, RNN, Image Classification, Instance & Semantic Segmentation, GeoAI, Agriculture Analytics, Smart Governance, Generative AI, LLMs and NLP for Geodata', 'जियोडेटा विश्लेषण के लिए एआई/एमएल — जीआईएस डेटा एनालिटिक्स, डेटा संग्रह, डेटा क्लीनिंग, एक्सप्लोरेटरी डेटा एनालिसिस, डेटा विज़ुअलाइज़ेशन, सांख्यिकी, डिजिटल इमेज प्रोसेसिंग, इमेज एन्हांसमेंट, इमेज रिस्टोरेशन, इमेज ट्रांसफॉर्म्स, इमेज सेगमेंटेशन, ऑब्जेक्ट डिटेक्शन, जियोडेटा के लिए फाउंडेशन मॉडल, स्थानिक डेटा साइंस, पायथन इमेज प्रोसेसिंग, ज्यामितीय ट्रांसफॉर्मेशन, इमेज फ़िल्टरिंग, मशीन लर्निंग, एएनएन, डीप लर्निंग, सीएनएन, आरएनएन, इमेज क्लासिफिकेशन, इंस्टेंस और सिमेंटिक सेगमेंटेशन, जियोएआई, कृषि एनालिटिक्स, स्मार्ट गवर्नेंस, जनरेटिव एआई, एलएलएम और जियोडेटा के लिए एनएलपी'),
-        t('Climate Change Induced Disasters — Geospatial Technology Applications for Cryospheric Hazards, Forest Fires, Heatwaves, Droughts and Hydrological Hazards', 'जलवायु परिवर्तन से प्रेरित आपदाएं — क्रायोस्फेरिक खतरों, जंगल की आग, हीटवेव, सूखे और हाइड्रोलॉजिकल खतरों के लिए भू-स्थानिक प्रौद्योगिकी अनुप्रयोग'),
-        t('Earth Observations & Tropical Cyclone Monitoring and Forecasting — Tropical Cyclone Genesis, Structure & Life Cycle, Numerical Weather Prediction Models, Multi-Sensor Earth Observation Satellites, Cyclone Monitoring, Data Assimilation, AI/ML Forecasting, Next-Generation AI for Extreme Weather Prediction, Cyclone-Induced Inundation, Hazard Mitigation and Operational Monitoring Products', 'पृथ्वी अवलोकन और उष्णकटिबंधीय चक्रवात निगरानी और पूर्वानुमान — उष्णकटिबंधीय चक्रवात उत्पत्ति, संरचना और जीवन चक्र, संख्यात्मक मौसम पूर्वानुमान मॉडल, मल्टी-सेंसर पृथ्वी अवलोकन उपग्रह, चक्रवात निगरानी, डेटा आत्मसात, एआई/एमएल पूर्वानुमान, चरम मौसम पूर्वानुमान के लिए अगली पीढ़ी का एआई, चक्रवात-प्रेरित जलप्लावन, खतरे को कम करना और परिचालन निगरानी उत्पाद'),
-        t('AI/ML for Hydroinformatics — Basics of AI/ML; Introduction to Water Resources & AI/ML for Snow and Glacier Studies; Surface Water and Water Quality Mapping; Rainfall Runoff Modelling; Discharge/Flood Forecasting', 'हाइड्रोइंफॉर्मेटिक्स के लिए एआई/एमएल — एआई/एमएल के मूल सिद्धांत; जल संसाधनों का परिचय और बर्फ व ग्लेशियर अध्ययन के लिए एआई/एमएल; सतही जल और जल गुणवत्ता मानचित्रण; वर्षा-अपवाह मॉडलिंग; डिस्चार्ज/बाढ़ पूर्वानुमान'),
-        t('NISAR Applications — SAR Fundamentals and NISAR Mission Overview; Overview of NISAR Products; Polarimetric Analysis using NISAR Data; Interferometric Analysis using NISAR Data; NISAR Data Applications', 'निसार (NISAR) अनुप्रयोग — SAR के मूल सिद्धांत और निसार मिशन का अवलोकन; निसार उत्पादों का अवलोकन; निसार डेटा का उपयोग करके पोलरिमेट्रिक विश्लेषण; निसार डेटा का उपयोग करके इंटरफेरोमेट्रिक विश्लेषण; निसार डेटा अनुप्रयोग'),
-        t('Science Discussion (Vigyan Charcha) — Disasters; Remote Sensing & Geospatial Technology Concepts; Space Technology Applications in Social Development; Agriculture & Soil; Environment & Ecology; Water Resources; Geology; Urban Regions; Atmosphere; Emerging Space Applications Discussion', 'विज्ञान चर्चा — आपदा; सुदूर संवेदन एवं भू-स्थानिक प्रौद्योगिकी अवधारणाएँ; सामाजिक विकास में अंतरिक्ष प्रौद्योगिकी का अनुप्रयोग; कृषि और मृदा; पर्यावरण एवं पारिस्थितिकी; जल संसाधन; भूविज्ञान; शहरी क्षेत्र; वायुमंडल; उभरते अंतरिक्ष अनुप्रयोग परिचर्चा'),
-        t('Basics of Remote Sensing, Geographical Information System (GIS) and Global Navigation Satellite System (GNSS): Module 1: Remote Sensing & Digital Image Analysis; Module 2: Global Navigation Satellite System (GNSS); Module 3: Geographical Information System (GIS); Module 4: Overview of Geocomputation and Geo-web Services; Module 5: RS & GIS Applications in Natural Resource Management', 'सुदूर संवेदन (RS), भौगोलिक सूचना प्रणाली (GIS) और वैश्विक नेविगेशन उपग्रह प्रणाली (GNSS) के मूल सिद्धांत : मॉड्यूल 1: सुदूर संवेदन और डिजिटल छवि विश्लेषण; मॉड्यूल 2: वैश्विक नेविगेशन उपग्रह प्रणाली; मॉड्यूल 3: भौगोलिक सूचना प्रणाली; मॉड्यूल 4: जियोकम्प्यूटेशन और जियो-वेब सेवाओं का अवलोकन; मॉड्यूल 5: प्राकृतिक संसाधन प्रबंधन में RS और GIS अनुप्रयोग')
+        t('Aerosols: Measurement, Retrieval and Impacts', 'एरोसोल: मापन, पुनर्प्राप्ति और प्रभाव'),
+        t('AI/ML for Geodata Analysis', 'जियोडेटा विश्लेषण के लिए एआई/एमएल'),
+        t('Climate Change Induced Disasters', 'जलवायु परिवर्तन से प्रेरित आपदाएं'),
+        t('Earth Observations & Tropical Cyclone Monitoring and Forecasting', 'पृथ्वी अवलोकन और उष्णकटिबंधीय चक्रवात निगरानी और पूर्वानुमान'),
+        t('AI/ML for Hydroinformatics', 'हाइड्रोइंफॉर्मेटिक्स के लिए एआई/एमएल'),
+        t('NISAR Applications', 'निसार अनुप्रयोग'),
+        t('Science Discussion (Vigyan Charcha)', 'विज्ञान चर्चा'),
+        t('Basics of Remote Sensing, Geographical Information System (GIS) and Global Navigation Satellite System (GNSS)', 'सुदूर संवेदन, भौगोलिक सूचना प्रणाली (GIS) और वैश्विक नेविगेशन उपग्रह प्रणाली (GNSS) के मूल सिद्धांत')
       ],
       icon: <Globe size={20} className="text-orange-500" />
     },
     {
       org: t('Android App Development', 'एंड्रॉइड ऐप डेवलपमेंट'),
       courses: [
-        t('Android App Development — Native Android application development, Kotlin, Jetpack development, Android UI, app interactivity, additional screens, internet connectivity, Firebase integration, Google Play Store publishing, AI-assisted Android development and final project development.', 'एंड्रॉइड ऐप डेवलपमेंट — नेटिव एंड्रॉइड एप्लिकेशन डेवलपमेंट, कोटलिन, जेटपैक डेवलपमेंट, एंड्रॉइड यूआई, ऐप इंटरैक्टिविटी, अतिरिक्त स्क्रीन, इंटरनेट कनेक्टिविटी, फायरबेस एकीकरण, गूगल प्ले स्टोर पब्लिशिंग, एआई-असिस्टेड एंड्रॉइड डेवलपमेंट और अंतिम प्रोजेक्ट डेवलपमेंट।'),
-        t('Android App Development with AI — Jumpstart Your Android Adventure; Kotlin Bootcamp; Kickstarting Android App Development: Kotlin and Jetpack Compose; Levelling Up Kotlin Skills; Making an Android App Interactive; Adding Additional Screens to our Android App; Connecting Our App to the Internet; Introduction to BaaS and Firebase; Listing Apps in Google Play Store; Future of Android Development: Artificial Intelligence & Kotlin Multiplatform; The Final Project; Final Test.', 'एआई के साथ एंड्रॉइड ऐप डेवलपमेंट — अपने एंड्रॉइड एडवेंचर को जंपस्टार्ट करें; कोटलिन बूटकैंप; एंड्रॉइड ऐप डेवलपमेंट की शुरुआत: कोटलिन और जेटपैक कंपोज़; कोटलिन कौशल को बढ़ाना; एंड्रॉइड ऐप को इंटरैक्टिव बनाना; हमारे एंड्रॉइड ऐप में अतिरिक्त स्क्रीन जोड़ना; हमारे ऐप को इंटरनेट से जोड़ना; BaaS और फायरबेस का परिचय; गूगल प्ले स्टोर में ऐप्स सूचीबद्ध करना; एंड्रॉइड डेवलपमेंट का भविष्य: आर्टिफिशियल इंटेलिजेंस और कोटलिन मल्टीप्लेटफ़ॉर्म; अंतिम प्रोजेक्ट; अंतिम टेस्ट।')
+        t('Android App Development', 'एंड्रॉइड ऐप डेवलपमेंट'),
+        t('Android App Development with AI', 'एआई के साथ एंड्रॉइड ऐप डेवलपमेंट')
       ],
       icon: <Smartphone size={20} className="text-green-500" />
     },
     {
       org: t('AI / AI Training', 'एआई / एआई प्रशिक्षण'),
       courses: [
-        t('YUVA AI for ALL — NASSCOM FutureSkills Prime: The Future of AI, AI Ethics and Responsible AI, AI Capability to Think and Plan, AI to Learn and Create, and the Technology Behind AI', 'सभी के लिए युवा एआई — नैसकॉम फ्यूचरस्किल्स प्राइम: एआई का भविष्य, एआई नैतिकता और जिम्मेदार एआई, सोचने और योजना बनाने की एआई क्षमता, सीखने और बनाने के लिए एआई, और एआई के पीछे की तकनीक'),
-        t('YUVA Artificial Intelligence (AI) — TCS iON: The Future of AI, AI Ethics and Responsible AI, AI Capability to Think and Plan, AI to Learn and Create, and the Technology Behind AI', 'युवा आर्टिफिशियल इंटेलिजेंस (एआई) — टीसीएस आईओएन: एआई का भविष्य, एआई नैतिकता और जिम्मेदार एआई, सोचने और योजना बनाने की एआई क्षमता, सीखने और बनाने के लिए एआई, और एआई के पीछे की तकनीक')
+        t('YUVA AI for ALL', 'सभी के लिए युवा एआई'),
+        t('YUVA Artificial Intelligence (AI)', 'युवा आर्टिफिशियल इंटेलिजेंस (एआई)')
       ],
       icon: <BrainCircuit size={20} className="text-purple-500" />
     },
     {
       org: t('Other', 'अन्य'),
       courses: [
-        t('Operating Systems Basics — Cisco Networking Academy: Android, Linux, Mobile Network Connectivity, Operating System Security, Windows, iOS', 'ऑपरेटिंग सिस्टम बेसिक्स — सिस्को नेटवर्किंग अकादमी: एंड्रॉइड, लिनक्स, मोबाइल नेटवर्क कनेक्टिविटी, ऑपरेटिंग सिस्टम सुरक्षा, विंडोज, आईओएस'),
-        t('Visit Bharat Online Pledge; Recognition; VBYLD 2026', 'विजिट भारत ऑनलाइन प्रतिज्ञा; मान्यता; VBYLD 2026'),
+        t('Operating Systems Basics', 'ऑपरेटिंग सिस्टम बेसिक्स'),
+        t('Visit Bharat Online Pledge', 'विजिट भारत ऑनलाइन प्रतिज्ञा'),
         t('TATA Crucible Campus Quiz 2025', 'टाटा क्रूसिबल कैंपस क्विज़ 2025'),
-        t("Puzzler's Pursuit — IIM Rohtak", 'पज़लर्स परस्यूट — आईआईएम रोहतक')
+        t("Puzzler's Pursuit", 'पज़लर्स परस्यूट')
       ],
       icon: <Award size={20} className="text-pink-500" />
     }
   ];
 
   return (
-    <section id="training" aria-labelledby="heading-training" className="py-20 md:py-32 px-6 md:px-10 relative z-10 pointer-events-none perspective-[1200px]">
-      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY, transformStyle: 'preserve-3d' }} className="max-w-7xl mx-auto pointer-events-auto will-change-transform">
+    <section
+      id="training"
+      aria-labelledby="heading-training"
+      className="py-16 md:py-24 px-6 md:px-10 relative z-10 pointer-events-none perspective-[1200px]"
+    >
+      <motion.div
+        style={{
+          rotateX: isMobile ? 0 : rotateX,
+          rotateY: isMobile ? 0 : rotateY,
+          transformStyle: 'preserve-3d'
+        }}
+        className="max-w-7xl mx-auto pointer-events-auto will-change-transform"
+      >
         <div className="mb-10 text-center md:text-left">
-          <Text3D as="h2" id="heading-training" depth={6} className="tts-card text-3xl md:text-5xl font-black tracking-tight cursor-pointer" color="text-slate-900" shadowColor="#cbd5e1">{t('Training & Certifications', 'प्रशिक्षण और प्रमाणपत्र')}</Text3D>
-          <Text3D as="p" depth={1} className="tts-card mt-3 text-sm md:text-base font-bold text-slate-500">{t('Professional development, specialized training, and foundational knowledge.', 'व्यावसायिक विकास, विशेष प्रशिक्षण और मूलभूत ज्ञान।')}</Text3D>
+          <Text3D
+            as="h2"
+            id="heading-training"
+            depth={6}
+            className="tts-card text-3xl md:text-5xl font-black tracking-tight cursor-pointer"
+            color="text-slate-900"
+            shadowColor="#cbd5e1"
+          >
+            {t('Training & Certifications', 'प्रशिक्षण और प्रमाणपत्र')}
+          </Text3D>
+
+          <Text3D
+            as="p"
+            depth={1}
+            className="tts-card mt-3 text-sm md:text-base font-bold text-slate-500"
+          >
+            {t(
+              'Professional development, specialized training, and foundational knowledge.',
+              'व्यावसायिक विकास, विशेष प्रशिक्षण और मूलभूत ज्ञान।'
+            )}
+          </Text3D>
         </div>
 
         <div className="space-y-10 md:space-y-12">
           {trainingData.map((category, idx) => (
             <div key={idx} className="flex flex-col gap-4">
-              <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.5, delay: isMobile ? 0 : 0.1 }} onClick={playUISound} className="tts-card inline-flex items-center gap-3 p-3 md:p-4 rounded-2xl border shadow-sm backdrop-blur-xl bg-white/90 border-slate-200 self-start cursor-pointer active:scale-95 transition-transform relative z-10">
-                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100 shadow-sm shrink-0">{category.icon}</div>
-                <Text3D as="h3" depth={2} className="text-lg md:text-xl font-black pr-2" color="text-slate-900" shadowColor="#cbd5e1">{category.org}</Text3D>
+              {/* Organization Heading */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-50px' }}
+                transition={{
+                  duration: 0.5,
+                  delay: isMobile ? 0 : 0.1
+                }}
+                onClick={playUISound}
+                className="tts-card inline-flex items-center gap-3 p-3 md:p-4 rounded-2xl border shadow-sm backdrop-blur-xl bg-white/90 border-slate-200 self-start cursor-pointer active:scale-95 transition-transform relative z-10"
+              >
+                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100 shadow-sm shrink-0">
+                  {category.icon}
+                </div>
+
+                <Text3D
+                  as="h3"
+                  depth={2}
+                  className="text-lg md:text-xl font-black pr-2"
+                  color="text-slate-900"
+                  shadowColor="#cbd5e1"
+                >
+                  {category.org}
+                </Text3D>
               </motion.div>
 
+              {/* Course Names */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 pl-4 md:pl-6 border-l-2 border-slate-200 ml-5 md:ml-7">
                 {category.courses.map((course, cIdx) => (
-                  <motion.article key={cIdx} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-50px' }} transition={{ duration: 0.3, delay: isMobile ? 0 : cIdx * 0.05 }} onClick={playUISound} whileHover={!isMobile ? { y: -2, boxShadow: '0px 10px 20px -5px rgba(0,0,0,0.1)' } : {}} className="tts-card p-4 border rounded-2xl shadow-sm relative group backdrop-blur-xl border-slate-200 bg-white/70 hover:bg-white transition-all duration-300 flex flex-col justify-start cursor-pointer active:scale-[0.98]">
+                  <motion.article
+                    key={cIdx}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-50px' }}
+                    transition={{
+                      duration: 0.3,
+                      delay: isMobile ? 0 : cIdx * 0.05
+                    }}
+                    onClick={playUISound}
+                    whileHover={
+                      !isMobile
+                        ? {
+                            y: -2,
+                            boxShadow: '0px 10px 20px -5px rgba(0,0,0,0.1)'
+                          }
+                        : {}
+                    }
+                    className="tts-card p-4 border rounded-2xl shadow-sm relative group backdrop-blur-xl border-slate-200 bg-white/70 hover:bg-white transition-all duration-300 flex flex-col justify-start cursor-pointer active:scale-[0.98]"
+                  >
                     <div className="flex items-start gap-2.5">
-                      <span aria-hidden="true" className="text-pink-500 font-black text-sm leading-none opacity-80 mt-0.5 shrink-0">✦</span>
-                      <Text3D as="p" depth={1} className="text-xs md:text-sm font-medium text-slate-700 leading-snug">{course}</Text3D>
+                      <span
+                        aria-hidden="true"
+                        className="text-pink-500 font-black text-sm leading-none opacity-80 mt-0.5 shrink-0"
+                      >
+                        ✦
+                      </span>
+
+                      <Text3D
+                        as="p"
+                        depth={1}
+                        className="text-xs md:text-sm font-medium text-slate-700 leading-snug"
+                      >
+                        {course}
+                      </Text3D>
                     </div>
                   </motion.article>
                 ))}
@@ -1538,7 +1763,6 @@ const Footer = ({ rotateX, rotateY, isMobile }) => {
               { label: 'GitHub', icon: Code2, url: 'https://github.com/ishanmall' },
               { label: 'LinkedIn', icon: Briefcase, url: 'https://www.linkedin.com/in/ishan-mall-4b20ab296/' },
               { label: 'YouTube', icon: Tv, url: 'https://www.youtube.com/@ishanmall9527' },
-              { label: 'Google Developer', icon: Code2, url: 'https://me.developers.google.com/u/114187295149454370660' },
               { label: 'Credly', icon: Award, url: 'https://www.credly.com/users/ishan-mall/' }
             ].map((social) => (
               <motion.a key={social.label} href={social.url} target="_blank" rel="noopener noreferrer" title={`Ishan Mall on ${social.label}`} onClick={playUISound} whileHover={{ y: -3, boxShadow: '0 6px 10px -2px rgba(0,0,0,0.15)' }} whileTap={{ y: 0, boxShadow: 'none' }} className="tts-card flex items-center gap-2 px-4 py-2 rounded-full border font-bold bg-white/90 border-slate-200 text-slate-700 text-xs shadow-md transition-all active:scale-95"><social.icon size={16} /> <Text3D depth={1} color="text-slate-700">{social.label}</Text3D></motion.a>
@@ -1655,8 +1879,6 @@ export default function App() {
           <ProfileAndExperience rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
           <UnifiedDatabase rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
           <UnderConstructionSection rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
-          <TechMatrixSection rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
-          <CertificationsSection rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
           <TrainingCertificationsSection rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
           <Footer rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
 
