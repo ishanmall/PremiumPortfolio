@@ -192,25 +192,31 @@ const Text3D = ({ as: Tag = 'span', id, children, className = '', depth = 4, gra
   );
 };
 
-// --- 3D CITY SCENE: CURVED ROAD, SIDEWALKS, STREETLIGHTS, BUILDINGS, TREES & CAR ---
+// --- INFINITE-HORIZON 3D CITY TRACK (extends deep past both start & end into fog) ---
 const WORLD_UP = new THREE.Vector3(0, 1, 0);
-const ROAD_HALF = 3.6;
-const SIDEWALK_OUTER = 6.4;
+const ROAD_HALF = 3.8;
+const SIDEWALK_OUTER = 6.8;
 const DECK_Y = 0;
 const GROUND_Y = -0.08;
+const SCROLL_T_START = 0.24; // ~90 units of city behind start camera
+const SCROLL_T_END = 0.74;   // ~104 units of city continuing past end into fog
+const scrollToT = (s) => SCROLL_T_START + THREE.MathUtils.clamp(s, 0, 1) * (SCROLL_T_END - SCROLL_T_START);
 
 const trackCurve = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 0, 18),
-  new THREE.Vector3(1, 0, -10),
-  new THREE.Vector3(11, 0, -38),
-  new THREE.Vector3(6, 0, -66),
-  new THREE.Vector3(-10, 0, -94),
-  new THREE.Vector3(-12, 0, -122),
-  new THREE.Vector3(6, 0, -150),
-  new THREE.Vector3(0, 0, -178),
+  new THREE.Vector3(0, 0, 96),
+  new THREE.Vector3(0, 0, 52),
+  new THREE.Vector3(0, 0, 12),
+  new THREE.Vector3(10, 0, -24),
+  new THREE.Vector3(6, 0, -60),
+  new THREE.Vector3(-10, 0, -96),
+  new THREE.Vector3(-12, 0, -132),
+  new THREE.Vector3(7, 0, -168),
+  new THREE.Vector3(0, 0, -206),
+  new THREE.Vector3(-5, 0, -248),
+  new THREE.Vector3(-2, 0, -294),
 ], false, 'centripetal', 0.5);
 
-const TRACK_SAMPLES = Array.from({ length: 140 }, (_, i) => trackCurve.getPointAt(i / 139));
+const TRACK_SAMPLES = Array.from({ length: 240 }, (_, i) => trackCurve.getPointAt(i / 239));
 const minTrackDistXZ = (x, z) => {
   let best = Infinity;
   for (let i = 0; i < TRACK_SAMPLES.length; i++) {
@@ -226,9 +232,8 @@ const getTrackFrame = (rawT, out = null) => {
   const point = trackCurve.getPointAt(t);
   const tangent = trackCurve.getTangentAt(t).normalize();
   const right = new THREE.Vector3().crossVectors(tangent, WORLD_UP).normalize();
-  const up = WORLD_UP.clone();
-  if (out) { out.point.copy(point); out.tangent.copy(tangent); out.right.copy(right); out.up.copy(up); return out; }
-  return { point, tangent, right, up };
+  if (out) { out.point.copy(point); out.tangent.copy(tangent); out.right.copy(right); return out; }
+  return { point, tangent, right };
 };
 
 const buildRibbonGeo = (segs, lOff, rOff, y, uMax, vMax) => {
@@ -257,7 +262,7 @@ const buildSidewalkGeo = (segs, side) => {
     const xIn = point.x + right.x * inner, zIn = point.z + right.z * inner;
     const xOut = point.x + right.x * outer, zOut = point.z + right.z * outer;
     pos.push(xIn, GROUND_Y, zIn, xIn, DECK_Y + 0.16, zIn, xOut, DECK_Y + 0.16, zOut, xOut, GROUND_Y, zOut);
-    uvs.push(0, t * 48, 0.15, t * 48, 1, t * 48, 1.15, t * 48);
+    uvs.push(0, t * 92, 0.15, t * 92, 1, t * 92, 1.15, t * 92);
     if (i < segs) {
       const a = i * 4, b = a + 4;
       for (let k = 0; k < 3; k++) {
@@ -278,16 +283,16 @@ const makeAsphaltFallbackTex = () => {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#3b4454';
+  ctx.fillStyle = '#364050';
   ctx.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 4500; i++) {
-    const v = 45 + Math.floor(Math.random() * 35);
+  for (let i = 0; i < 4000; i++) {
+    const v = 42 + Math.floor(Math.random() * 34);
     ctx.fillStyle = `rgb(${v},${v + 5},${v + 12})`;
     ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2, 48);
+  tex.repeat.set(2, 92);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 };
@@ -319,8 +324,8 @@ const CityRoadMesh = ({ maps, isMobile }) => {
   const fallbackRoad = useMemo(() => (maps?.road?.map ? null : makeAsphaltFallbackTex()), [maps]);
 
   const assets = useMemo(() => {
-    const segs = isMobile ? 110 : 180;
-    const roadGeo = buildRibbonGeo(segs, -ROAD_HALF, ROAD_HALF, DECK_Y + 0.01, 2, 46);
+    const segs = isMobile ? 160 : 260;
+    const roadGeo = buildRibbonGeo(segs, -ROAD_HALF, ROAD_HALF, DECK_Y + 0.01, 2, 92);
     const leftEdgeGeo = buildRibbonGeo(segs, -ROAD_HALF + 0.14, -ROAD_HALF + 0.28, DECK_Y + 0.025, 1, 1);
     const rightEdgeGeo = buildRibbonGeo(segs, ROAD_HALF - 0.28, ROAD_HALF - 0.14, DECK_Y + 0.025, 1, 1);
     const leftWalkGeo = buildSidewalkGeo(segs, -1);
@@ -329,21 +334,20 @@ const CityRoadMesh = ({ maps, isMobile }) => {
     const dashes = [], poles = [], arms = [], heads = [];
     const basis = new THREE.Matrix4(), negT = new THREE.Vector3(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
 
-    const dashCount = isMobile ? 42 : 68;
+    const dashCount = isMobile ? 76 : 124;
     for (let i = 0; i < dashCount; i++) {
-      const { point, tangent, right, up } = getTrackFrame((i + 0.5) / dashCount);
+      const { point, tangent, right } = getTrackFrame((i + 0.5) / dashCount);
       negT.copy(tangent).negate();
-      dashes.push(basis.clone().makeBasis(right, up, negT).setPosition(point.x, DECK_Y + 0.03, point.z));
+      dashes.push(basis.clone().makeBasis(right, WORLD_UP, negT).setPosition(point.x, DECK_Y + 0.03, point.z));
     }
 
-    const lampStops = isMobile ? 11 : 18;
+    const lampStops = isMobile ? 20 : 34;
     for (let i = 1; i < lampStops; i++) {
       const { point, tangent, right } = getTrackFrame(i / lampStops);
-      const yaw = Math.atan2(tangent.x, tangent.z);
-      q.setFromAxisAngle(WORLD_UP, yaw);
+      q.setFromAxisAngle(WORLD_UP, Math.atan2(tangent.x, tangent.z));
       for (const side of [-1, 1]) {
-        const bx = point.x + right.x * side * (ROAD_HALF + 0.45);
-        const bz = point.z + right.z * side * (ROAD_HALF + 0.45);
+        const bx = point.x + right.x * side * (ROAD_HALF + 0.55);
+        const bz = point.z + right.z * side * (ROAD_HALF + 0.55);
         poles.push(new THREE.Matrix4().compose(new THREE.Vector3(bx, DECK_Y + 2.7, bz), q, one));
         arms.push(new THREE.Matrix4().compose(new THREE.Vector3(bx - right.x * side * 0.65, DECK_Y + 5.15, bz - right.z * side * 0.65), q, one));
         heads.push(new THREE.Matrix4().compose(new THREE.Vector3(bx - right.x * side * 1.15, DECK_Y + 5.05, bz - right.z * side * 1.15), q, one));
@@ -371,40 +375,22 @@ const CityRoadMesh = ({ maps, isMobile }) => {
 
   return (
     <group>
-      {/* Seamless Ground Plaza */}
-      <mesh position={[0, GROUND_Y, -80]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[280, 280]} />
+      <mesh position={[0, GROUND_Y, -100]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[520, 560]} />
         <meshStandardMaterial color={maps?.ground?.map ? '#cbd5e1' : '#dbe3ec'} map={maps?.ground?.map || null} normalMap={maps?.ground?.normalMap || null} normalScale={new THREE.Vector2(0.35, 0.35)} roughness={0.92} />
       </mesh>
-
-      {/* Main 2-Lane Road */}
       <mesh geometry={assets.roadGeo}>
-        <meshStandardMaterial
-          color={maps?.road?.map ? '#a8b3c2' : '#ffffff'}
-          map={maps?.road?.map || fallbackRoad}
-          normalMap={maps?.road?.normalMap || null}
-          normalScale={new THREE.Vector2(0.55, 0.55)}
-          roughnessMap={maps?.road?.roughnessMap || null}
-          roughness={0.68}
-          metalness={0.12}
-        />
+        <meshStandardMaterial color={maps?.road?.map ? '#9aa6b8' : '#ffffff'} map={maps?.road?.map || fallbackRoad} normalMap={maps?.road?.normalMap || null} normalScale={new THREE.Vector2(0.55, 0.55)} roughnessMap={maps?.road?.roughnessMap || null} roughness={0.68} metalness={0.12} />
       </mesh>
-
-      {/* Crisp White Outer Lane Lines */}
       <mesh geometry={assets.leftEdgeGeo}><meshBasicMaterial color="#f8fafc" /></mesh>
       <mesh geometry={assets.rightEdgeGeo}><meshBasicMaterial color="#f8fafc" /></mesh>
-
-      {/* Raised Sidewalks & Curbs */}
       <mesh geometry={assets.leftWalkGeo}><meshStandardMaterial color="#d9e0e8" map={maps?.sidewalk?.map || null} roughness={0.88} /></mesh>
       <mesh geometry={assets.rightWalkGeo}><meshStandardMaterial color="#d9e0e8" map={maps?.sidewalk?.map || null} roughness={0.88} /></mesh>
 
-      {/* Dashed Center Divider */}
       <instancedMesh ref={dashRef} args={[null, null, assets.dashes.length]} frustumCulled={false}>
         <boxGeometry args={[0.16, 0.02, 1.55]} />
         <meshBasicMaterial color="#fef08a" />
       </instancedMesh>
-
-      {/* Modern Streetlights */}
       <instancedMesh ref={poleRef} args={[null, null, assets.poles.length]} frustumCulled={false}>
         <cylinderGeometry args={[0.06, 0.09, 5.1, 6]} />
         <meshStandardMaterial color="#334155" metalness={0.6} roughness={0.35} />
@@ -438,9 +424,9 @@ const TexturedCityRoad = ({ isMobile }) => {
       return t;
     };
     return {
-      road: { map: prep(mat.map, 1.8, 46, true), normalMap: prep(mat.normalMap, 1.8, 46), roughnessMap: prep(mat.roughnessMap, 1.8, 46) },
-      sidewalk: { map: prep(mat.map, 0.8, 48, true) },
-      ground: { map: prep(mat.map, 48, 48, true), normalMap: prep(mat.normalMap, 48, 48) },
+      road: { map: prep(mat.map, 1.8, 92, true), normalMap: prep(mat.normalMap, 1.8, 92), roughnessMap: prep(mat.roughnessMap, 1.8, 92) },
+      sidewalk: { map: prep(mat.map, 0.8, 92, true) },
+      ground: { map: prep(mat.map, 84, 90, true), normalMap: prep(mat.normalMap, 84, 90) },
     };
   }, [scene, isMobile]);
 
@@ -450,7 +436,6 @@ const TexturedCityRoad = ({ isMobile }) => {
 
 const CityBuildingsMesh = ({ facadeMaps, isMobile }) => {
   const towerARef = useRef(null), towerBRef = useRef(null), podiumRef = useRef(null), roofRef = useRef(null);
-
   const fallbackMats = useMemo(() => ({
     a: facadeMaps?.[0] ? null : makeFacadeFallbackTex(210, false),
     b: facadeMaps?.[1] ? null : makeFacadeFallbackTex(200, true),
@@ -459,8 +444,8 @@ const CityBuildingsMesh = ({ facadeMaps, isMobile }) => {
   const { listA, listB, podiums, roofs } = useMemo(() => {
     const listA = [], listB = [], podiums = [], roofs = [], placed = [];
     const rows = isMobile
-      ? [{ dist: 11.4, count: 22, minH: 9, maxH: 20 }]
-      : [{ dist: 11.2, count: 28, minH: 10, maxH: 22 }, { dist: 20.5, count: 18, minH: 18, maxH: 34 }];
+      ? [{ dist: 12.2, count: 40, minH: 10, maxH: 22 }]
+      : [{ dist: 12.0, count: 52, minH: 10, maxH: 24 }, { dist: 21.5, count: 34, minH: 18, maxH: 36 }];
 
     let seed = 42;
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -468,11 +453,11 @@ const CityBuildingsMesh = ({ facadeMaps, isMobile }) => {
 
     rows.forEach((row, rIdx) => {
       for (let i = 0; i < row.count; i++) {
-        const t = 0.02 + (i / Math.max(1, row.count - 1)) * 0.96;
+        const t = 0.01 + (i / Math.max(1, row.count - 1)) * 0.98;
         const { point, tangent, right } = getTrackFrame(t);
         for (const side of [-1, 1]) {
-          const w = 4.6 + rand() * 3.2;
-          const d = 4.6 + rand() * 2.8;
+          const w = 4.8 + rand() * 3.4;
+          const d = 4.8 + rand() * 3.0;
           const h = row.minH + rand() * (row.maxH - row.minH);
           const lat = row.dist + (rand() - 0.5) * 1.6;
           const x = point.x + right.x * side * lat;
@@ -480,9 +465,7 @@ const CityBuildingsMesh = ({ facadeMaps, isMobile }) => {
           if (minTrackDistXZ(x, z) < SIDEWALK_OUTER + Math.max(w, d) * 0.56) continue;
           if (placed.some(([px, pz, pr]) => (px - x) ** 2 + (pz - z) ** 2 < (pr + Math.max(w, d) * 0.55) ** 2)) continue;
 
-          const yaw = Math.atan2(tangent.x, tangent.z) + (side > 0 ? -Math.PI / 2 : Math.PI / 2);
-          q.setFromAxisAngle(WORLD_UP, yaw);
-
+          q.setFromAxisAngle(WORLD_UP, Math.atan2(tangent.x, tangent.z) + (side > 0 ? -Math.PI / 2 : Math.PI / 2));
           const bodyMat = new THREE.Matrix4().compose(new THREE.Vector3(x, GROUND_Y + h / 2, z), q, new THREE.Vector3(w, h, d));
           if ((i + rIdx + (side > 0 ? 1 : 0)) % 2 === 0) listA.push(bodyMat);
           else listB.push(bodyMat);
@@ -502,10 +485,7 @@ const CityBuildingsMesh = ({ facadeMaps, isMobile }) => {
       arr.forEach((m, i) => ref.current.setMatrixAt(i, m));
       ref.current.instanceMatrix.needsUpdate = true;
     };
-    apply(towerARef, listA);
-    apply(towerBRef, listB);
-    apply(podiumRef, podiums);
-    apply(roofRef, roofs);
+    apply(towerARef, listA); apply(towerBRef, listB); apply(podiumRef, podiums); apply(roofRef, roofs);
   }, [listA, listB, podiums, roofs]);
 
   useEffect(() => () => { fallbackMats.a?.dispose(); fallbackMats.b?.dispose(); }, [fallbackMats]);
@@ -543,8 +523,7 @@ const CityBuildingsMesh = ({ facadeMaps, isMobile }) => {
 const TexturedCityBuildings = ({ isMobile }) => {
   const { scene } = useGLTF(MODELS.buildings);
   const facadeMaps = useMemo(() => {
-    const byName = {};
-    const anyMaps = [];
+    const byName = {}, anyMaps = [];
     scene.traverse((c) => {
       if (c.isMesh && c.material?.map) {
         const name = c.material.name || '';
@@ -563,8 +542,7 @@ const TexturedCityBuildings = ({ isMobile }) => {
     };
     const m1 = byName['Material.001'] || anyMaps[0] || null;
     const m2 = byName['Material.004'] || anyMaps[1] || m1;
-    const mRoof = byName['Material.003'] || null;
-    return [cloneTex(m1, 1, 2), cloneTex(m2, 1, 2), cloneTex(mRoof, 1, 1)];
+    return [cloneTex(m1, 1, 2), cloneTex(m2, 1, 2), cloneTex(byName['Material.003'] || null, 1, 1)];
   }, [scene]);
 
   useEffect(() => () => facadeMaps.forEach((t) => t?.dispose()), [facadeMaps]);
@@ -584,35 +562,29 @@ const RoadsideTrees = ({ isMobile }) => {
     meshes.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
     const trunkMesh = meshes[0];
     const leafMesh = meshes.find((m) => m !== trunkMesh) || null;
-
     const leafMat = leafMesh?.material ? leafMesh.material.clone() : null;
-    if (leafMat) {
-      leafMat.alphaTest = 0.25;
-      leafMat.side = THREE.DoubleSide;
-      leafMat.transparent = false;
-      leafMat.needsUpdate = true;
-    }
+    if (leafMat) { leafMat.alphaTest = 0.25; leafMat.side = THREE.DoubleSide; leafMat.transparent = false; leafMat.needsUpdate = true; }
 
     const spots = [];
-    const count = isMobile ? 16 : 28;
+    const count = isMobile ? 28 : 50;
     let seed = 91;
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
     for (let i = 0; i < count; i++) {
-      const t = 0.03 + (i / Math.max(1, count - 1)) * 0.94;
+      const t = 0.01 + (i / Math.max(1, count - 1)) * 0.98;
       const { point, right } = getTrackFrame(t);
       for (const side of [-1, 1]) {
         if (isMobile && (i + (side > 0 ? 1 : 0)) % 2 === 0) continue;
-        const x = point.x + right.x * side * 5.25;
-        const z = point.z + right.z * side * 5.25;
-        if (minTrackDistXZ(x, z) < ROAD_HALF + 1.2) continue;
-        if (spots.some((s) => (s.x - x) ** 2 + (s.z - z) ** 2 < 32)) continue;
-        spots.push({ x, z, scale: 0.3 + rand() * 0.08, rot: rand() * Math.PI * 2 });
+        const x = point.x + right.x * side * 5.75;
+        const z = point.z + right.z * side * 5.75;
+        if (minTrackDistXZ(x, z) < ROAD_HALF + 1.6) continue;
+        if (spots.some((s) => (s.x - x) ** 2 + (s.z - z) ** 2 < 42)) continue;
+        spots.push({ x, z, scale: 0.28 + rand() * 0.08, rot: rand() * Math.PI * 2 });
       }
     }
 
     const trunkMats = [], leafMats = [], planterMats = [];
-    const leavesPerTree = isMobile ? 16 : 28;
+    const leavesPerTree = isMobile ? 14 : 24;
     const dummy = new THREE.Object3D(), treeWorld = new THREE.Matrix4(), q = new THREE.Quaternion();
 
     spots.forEach(({ x, z, scale, rot }) => {
@@ -623,12 +595,10 @@ const RoadsideTrees = ({ isMobile }) => {
 
       if (leafMesh) {
         for (let k = 0; k < leavesPerTree; k++) {
-          const theta = rand() * Math.PI * 2;
-          const phi = Math.acos(2 * rand() - 1);
-          const r = 1.6 + rand() * 4.0;
-          dummy.position.set(Math.sin(phi) * Math.cos(theta) * r, 11.0 + Math.cos(phi) * 4.4, Math.sin(phi) * Math.sin(theta) * r);
+          const theta = rand() * Math.PI * 2, phi = Math.acos(2 * rand() - 1), r = 1.6 + rand() * 3.8;
+          dummy.position.set(Math.sin(phi) * Math.cos(theta) * r, 11.0 + Math.cos(phi) * 4.2, Math.sin(phi) * Math.sin(theta) * r);
           dummy.rotation.set(rand() * Math.PI, rand() * Math.PI, rand() * Math.PI);
-          const ls = 1.0 + rand() * 0.9;
+          const ls = 1.0 + rand() * 0.85;
           dummy.scale.set(ls, ls, ls);
           dummy.updateMatrix();
           leafMats.push(treeWorld.clone().multiply(dummy.matrix));
@@ -646,9 +616,7 @@ const RoadsideTrees = ({ isMobile }) => {
       list.forEach((m, i) => ref.current.setMatrixAt(i, m));
       ref.current.instanceMatrix.needsUpdate = true;
     };
-    apply(trunkRef, data.trunkMats);
-    apply(leafRef, data.leafMats);
-    apply(planterRef, data.planterMats);
+    apply(trunkRef, data.trunkMats); apply(leafRef, data.leafMats); apply(planterRef, data.planterMats);
   }, [data]);
 
   useEffect(() => () => data?.leafMat?.dispose(), [data]);
@@ -671,7 +639,7 @@ const RoadsideTrees = ({ isMobile }) => {
 
 const CameraRig = ({ scrollYProgress, isMobile }) => {
   const { camera } = useThree();
-  const offset = useRef(new THREE.Vector3(-4.5, 2.8, 8.5));
+  const offset = useRef(new THREE.Vector3(-2.4, 2.7, 8.6));
   const lookAt = useRef(new THREE.Vector3());
   const pos = useRef(new THREE.Vector3());
   const targetOff = useRef(new THREE.Vector3());
@@ -679,21 +647,22 @@ const CameraRig = ({ scrollYProgress, isMobile }) => {
   const ahead = useRef(new THREE.Vector3());
 
   useFrame(() => {
+    const t = scrollToT(scrollYProgress.get());
+    trackCurve.getPointAt(t, pos.current);
+    // Keep camera inside the road corridor so trees/buildings never clip the lens
     const s = THREE.MathUtils.clamp(scrollYProgress.get(), 0, 1);
-    trackCurve.getPointAt(s, pos.current);
-    if (s < 0.25) targetOff.current.set(isMobile ? -4.8 : -4.4, isMobile ? 3.0 : 2.5, isMobile ? 9.5 : 8.2);
-    else if (s < 0.55) targetOff.current.set(isMobile ? -4.5 : -5.5, 3.2, 7.2);
-    else if (s < 0.8) targetOff.current.set(isMobile ? 4.6 : 4.8, 3.0, 7.6);
-    else targetOff.current.set(0, isMobile ? 4.2 : 3.6, isMobile ? 11.5 : 9.8);
+    if (s < 0.3) targetOff.current.set(isMobile ? -2.2 : -2.6, isMobile ? 2.9 : 2.5, isMobile ? 9.2 : 8.4);
+    else if (s < 0.65) targetOff.current.set(isMobile ? 2.0 : 2.5, 2.9, 8.4);
+    else targetOff.current.set(0, isMobile ? 3.2 : 2.8, isMobile ? 10.0 : 9.2);
 
-    offset.current.lerp(targetOff.current, 0.04);
+    offset.current.lerp(targetOff.current, 0.045);
     targetPos.current.copy(pos.current).add(offset.current);
-    camera.position.lerp(targetPos.current, 0.06);
+    camera.position.lerp(targetPos.current, 0.07);
 
-    trackCurve.getPointAt(Math.min(1, s + 0.09), ahead.current);
-    ahead.current.y += 1.2;
+    trackCurve.getPointAt(Math.min(1, t + 0.085), ahead.current);
+    ahead.current.y += 1.25;
     if (!lookAt.current.lengthSq()) lookAt.current.copy(ahead.current);
-    lookAt.current.lerp(ahead.current, 0.06);
+    lookAt.current.lerp(ahead.current, 0.07);
     camera.lookAt(lookAt.current);
   });
   return null;
@@ -701,10 +670,9 @@ const CameraRig = ({ scrollYProgress, isMobile }) => {
 
 const RacingCar = ({ scrollYProgress, isMobile }) => {
   const carGroup = useRef(null), wheelsRef = useRef([]);
-  const origin = useRef(new THREE.Vector3()), quat = useRef(new THREE.Quaternion()), mat = useRef(new THREE.Matrix4());
   const targetPos = useRef(new THREE.Vector3());
-  const frameRef = useRef({ point: new THREE.Vector3(), tangent: new THREE.Vector3(), right: new THREE.Vector3(), up: new THREE.Vector3() });
-  const phys = useRef({ last: 0, vel: 0 });
+  const frameRef = useRef({ point: new THREE.Vector3(), tangent: new THREE.Vector3(), right: new THREE.Vector3() });
+  const phys = useRef({ last: 0, speed: 0, dir: 0, reversing: false, yaw: 0 });
   const { scene: carScene } = useGLTF(MODELS.car);
 
   const yOffset = useMemo(() => {
@@ -715,6 +683,8 @@ const RacingCar = ({ scrollYProgress, isMobile }) => {
 
   useEffect(() => {
     phys.current.last = scrollYProgress.get();
+    const { tangent } = getTrackFrame(scrollToT(phys.current.last));
+    phys.current.yaw = Math.atan2(-tangent.x, -tangent.z);
     carScene.traverse((c) => {
       if (!c.isMesh) return;
       const n = (c.material?.name || '').toLowerCase();
@@ -729,20 +699,30 @@ const RacingCar = ({ scrollYProgress, isMobile }) => {
   useFrame((_, delta) => {
     if (!carGroup.current) return;
     const s = THREE.MathUtils.clamp(scrollYProgress.get(), 0, 1);
-    const dt = Math.max(delta, 1e-4);
-    phys.current.vel = THREE.MathUtils.lerp(phys.current.vel, ((s - phys.current.last) / dt) * 0.01, 0.14);
-    phys.current.last = s;
+    const dt = Math.min(Math.max(delta, 1e-4), 0.1);
+    const p = phys.current;
+    const ds = s - p.last;
+    p.last = s;
 
-    const f = getTrackFrame(s, frameRef.current);
+    // Detect forward vs reverse scrolling; rotate front towards viewer when reversing
+    if (ds > 0.00015) p.reversing = false;
+    else if (ds < -0.00015) p.reversing = true;
+
+    const rawSpeed = Math.abs(ds / dt) * 0.01;
+    p.speed = THREE.MathUtils.lerp(p.speed, rawSpeed, 0.15);
+
+    const f = getTrackFrame(scrollToT(s), frameRef.current);
     targetPos.current.copy(f.point);
-    carGroup.current.position.lerp(targetPos.current, 0.16);
+    carGroup.current.position.lerp(targetPos.current, 0.18);
 
-    mat.current.lookAt(origin.current, f.tangent, f.up);
-    quat.current.setFromRotationMatrix(mat.current);
-    carGroup.current.quaternion.slerp(quat.current, 0.14);
+    // Smooth shortest-angle road yaw + clean 180° horizontal turn on reverse (nose = local +Z)
+    const targetYaw = p.reversing ? Math.atan2(f.tangent.x, f.tangent.z) : Math.atan2(-f.tangent.x, -f.tangent.z);
+    const yawDiff = Math.atan2(Math.sin(targetYaw - p.yaw), Math.cos(targetYaw - p.yaw));
+    p.yaw += yawDiff * (1 - Math.exp(-dt * 7));
+    carGroup.current.rotation.set(0, p.yaw, 0);
 
-    if (Math.abs(phys.current.vel) > 1e-4) {
-      wheelsRef.current.forEach((w) => w.rotateX(phys.current.vel * 120));
+    if (p.speed > 1e-4) {
+      wheelsRef.current.forEach((w) => w.rotateX(p.speed * 140));
     }
   });
 
@@ -781,13 +761,13 @@ class SceneErrorBoundary extends React.Component {
 }
 
 const Global3DScene = ({ scrollYProgress, isMobile }) => (
-  <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-[#e6f0fa]">
-    <Canvas dpr={isMobile ? 1 : [1, 1.25]} camera={{ fov: isMobile ? 56 : 48, near: 0.3, far: 170 }} gl={{ alpha: false, antialias: !isMobile, powerPreference: 'high-performance' }} onCreated={({ gl }) => gl.setClearColor('#e6f0fa')}>
+  <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 bg-[#dce8f6]">
+    <Canvas dpr={isMobile ? 1 : [1, 1.25]} camera={{ fov: isMobile ? 56 : 48, near: 0.3, far: 140 }} gl={{ alpha: false, antialias: !isMobile, powerPreference: 'high-performance' }} onCreated={({ gl }) => gl.setClearColor('#dce8f6')}>
       <CameraRig scrollYProgress={scrollYProgress} isMobile={isMobile} />
       <hemisphereLight args={['#dbeafe', '#cbd5e1', 1.15]} />
       <directionalLight position={[28, 42, 22]} intensity={1.7} color="#fffcf0" />
       <directionalLight position={[-20, 18, -24]} intensity={0.65} color="#bae6fd" />
-      <fog attach="fog" args={['#e6f0fa', 34, isMobile ? 95 : 140]} />
+      <fog attach="fog" args={['#dce8f6', 32, isMobile ? 86 : 112]} />
 
       <SceneErrorBoundary fallback={<CityRoadMesh maps={null} isMobile={isMobile} />}>
         <Suspense fallback={<CityRoadMesh maps={null} isMobile={isMobile} />}>
@@ -825,7 +805,7 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang }) => {
 
   return (
     <header>
-      <nav aria-label="Primary Navigation" className="fixed top-0 left-0 right-0 z-50 p-4 md:px-8 md:py-4 flex justify-between items-center backdrop-blur-md border-b bg-white/85 border-black/5 shadow-sm">
+      <nav aria-label="Primary Navigation" className="fixed top-0 left-0 right-0 z-50 p-4 md:px-8 md:py-4 flex justify-between items-center backdrop-blur-md border-b bg-white/90 border-slate-200/80 shadow-sm">
         <a href="#" onClick={playUISound} className="flex items-center gap-2 tts-card">
           <Text3D depth={3} className="text-xl md:text-2xl font-black tracking-tighter" gradient="from-cyan-400 via-pink-500 to-blue-600">ISHAN</Text3D>
           <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/10 text-pink-600 border border-pink-500/20">PORTFOLIO 3D</span>
@@ -863,21 +843,18 @@ const Hero = ({ rotateX, rotateY, isMobile }) => {
   const { t } = useContext(TranslationContext);
   return (
     <section aria-label="Hero" className="h-[100svh] flex flex-col justify-center p-6 md:p-10 relative z-10 perspective-[1200px] pointer-events-none">
-      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY }} className="w-full max-w-7xl mx-auto pointer-events-auto mt-16 md:mt-24 will-change-transform">
-        <div onClick={playUISound} className="tts-card mb-5 inline-flex items-center gap-3 px-5 py-2 rounded-full border border-pink-500/20 bg-white/92 text-pink-600 shadow-sm cursor-pointer">
+      <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY }} className="w-full max-w-7xl mx-auto pointer-events-auto mt-16 md:mt-20 will-change-transform">
+        <div onClick={playUISound} className="tts-card mb-5 inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-pink-500/25 bg-white/95 backdrop-blur-md text-pink-600 shadow-md cursor-pointer">
           <span className="text-xs md:text-sm font-bold uppercase tracking-wider">Kotlin / Jetpack Compose</span>
           <span className="w-2 h-2 rounded-full animate-pulse bg-cyan-500" />
           <span className="hidden md:block text-xs md:text-sm font-bold uppercase tracking-wider text-slate-700">{t('Android Developer', 'एंड्रॉइड डेवलपर')}</span>
         </div>
-        <h1 className="tts-card text-[14vw] md:text-[8.8vw] leading-[0.88] tracking-tighter uppercase font-black flex flex-col items-start select-none cursor-pointer">
+        <h1 className="tts-card text-[14vw] md:text-[8.6vw] leading-[0.88] tracking-tighter uppercase font-black flex flex-col items-start select-none cursor-pointer drop-shadow-[0_4px_18px_rgba(255,255,255,0.85)]">
           <span className="sr-only">Ishan Mall — </span>
-          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#94a3b8" color="text-slate-900">{t('ANDROID', 'एंड्रॉइड')}</Text3D>
-          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#c084fc" gradient="from-pink-500 via-purple-500 to-indigo-600">{t('DEVELOPER', 'डेवलपर')}</Text3D>
-          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#67e8f9" gradient="from-cyan-400 via-blue-500 to-pink-500">{t('ENGINEER', 'इंजीनियर')}</Text3D>
+          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#ffffff" color="text-slate-900">{t('ANDROID', 'एंड्रॉइड')}</Text3D>
+          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#e9d5ff" gradient="from-pink-500 via-purple-500 to-indigo-600">{t('DEVELOPER', 'डेवलपर')}</Text3D>
+          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#cffafe" gradient="from-cyan-400 via-blue-500 to-pink-500">{t('ENGINEER', 'इंजीनियर')}</Text3D>
         </h1>
-        <div onClick={playUISound} className="tts-card mt-8 max-w-xl text-slate-700 font-semibold text-sm md:text-base leading-relaxed bg-white/85 p-4 rounded-2xl border border-white shadow-md cursor-pointer">
-          <p>{t('Crafting high-throughput, offline-first mobile experiences powered by reactive state engines, clean architecture, and interactive Three.js 3D web environments.', 'रिएक्टिव स्टेट इंजन, क्लीन आर्किटेक्चर और इंटरैक्टिव Three.js 3D वेब वातावरण द्वारा संचालित उच्च-थ्रूपुट, ऑफ़लाइन-फर्स्ट मोबाइल अनुभव तैयार करना।')}</p>
-        </div>
       </motion.div>
     </section>
   );
@@ -893,9 +870,9 @@ const Statistics = () => {
     <section aria-label="Statistics" className="py-10 md:py-16 relative z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-5">
         {stats.map(([label, value], i) => (
-          <div key={i} onClick={playUISound} className="tts-card p-4 rounded-2xl border bg-white/90 border-black/5 shadow-sm text-center cursor-pointer">
+          <div key={i} onClick={playUISound} className="tts-card p-4 rounded-2xl border bg-white/95 backdrop-blur-md border-slate-200/80 shadow-md text-center cursor-pointer">
             <Text3D depth={2} className="text-3xl font-black mb-1" gradient="from-pink-500 to-blue-500" shadowColor="#e2e8f0">{value}</Text3D>
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">{label}</span>
+            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">{label}</span>
           </div>
         ))}
       </div>
@@ -909,7 +886,7 @@ const ProfileAndExperience = () => {
     <section id="experience" aria-labelledby="heading-experience" className="py-10 md:py-16 px-6 md:px-10 relative z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 pointer-events-auto items-start">
         <div className="lg:col-span-4">
-          <div className="w-full max-w-sm mx-auto lg:mx-0 rounded-3xl overflow-hidden border shadow-xl p-2.5 bg-white/90 border-black/5 sticky top-24">
+          <div className="w-full max-w-sm mx-auto lg:mx-0 rounded-3xl overflow-hidden border shadow-xl p-2.5 bg-white/95 border-slate-200/80 sticky top-24">
             <div className="tts-card rounded-2xl overflow-hidden aspect-[4/5] relative bg-slate-200 cursor-pointer" onClick={playUISound}>
               <img src={PROFILE_IMG} alt="Ishan Mall — Android Developer & Software Engineer" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/25 to-transparent" />
@@ -923,7 +900,7 @@ const ProfileAndExperience = () => {
           </div>
         </div>
         <div className="lg:col-span-8 lg:pl-4">
-          <article onClick={playUISound} className="tts-card p-6 md:p-8 rounded-3xl border shadow-xl bg-white/90 border-black/5 text-slate-800 cursor-pointer">
+          <article onClick={playUISound} className="tts-card p-6 md:p-8 rounded-3xl border shadow-xl bg-white/95 backdrop-blur-md border-slate-200/80 text-slate-800 cursor-pointer">
             <Text3D as="h2" id="heading-experience" depth={3} className="text-2xl font-black mb-3" gradient="from-slate-900 via-blue-900 to-slate-800" shadowColor="#93c5fd">{t('Professional Summary', 'व्यावसायिक सारांश')}</Text3D>
             <p className="text-sm md:text-base font-medium leading-relaxed text-slate-700">
               {t('Software engineer specializing in Android development (Kotlin, Jetpack Compose), modern web technologies (React, TypeScript, Three.js), and interactive 3D experiences. Experienced in scientific visualization, astrophysics simulations, multimedia systems, AI/ML, computer vision, and building scalable, high-performance applications.', 'Android डेवलपमेंट (Kotlin, Jetpack Compose), आधुनिक वेब टेक्नोलॉजी (React, TypeScript, Three.js) और इंटरैक्टिव 3D अनुभवों में विशेषज्ञता रखने वाले सॉफ्टवेयर इंजीनियर। वैज्ञानिक विज़ुअलाइज़ेशन, एस्ट्रोफिजिक्स सिमुलेशन, मल्टीमीडिया सिस्टम, AI/ML, कंप्यूटर विज़न और स्केलेबल, हाई-परफॉर्मेंस एप्लिकेशन डेवलपमेंट का अनुभव।')}
@@ -950,19 +927,19 @@ const ProjectsSection = () => {
   return (
     <section id="projects" aria-labelledby="heading-projects" className="py-12 md:py-16 relative z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto">
-        <div className="mb-5 text-center md:text-left">
-          <Text3D as="h2" id="heading-projects" depth={4} className="tts-card text-3xl md:text-5xl font-black tracking-tight cursor-pointer">{t('Projects', 'प्रोजेक्ट्स')}</Text3D>
-          <p className="tts-card mt-1.5 text-sm font-bold text-slate-600">{t('Explore projects, applications, games, and extensions.', 'प्रोजेक्ट्स, एप्लिकेशन, गेम्स और एक्सटेंशन का अन्वेषण करें।')}</p>
+        <div className="mb-5 inline-block bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md">
+          <Text3D as="h2" id="heading-projects" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Projects', 'प्रोजेक्ट्स')}</Text3D>
+          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Explore projects, applications, games, and extensions.', 'प्रोजेक्ट्स, एप्लिकेशन, गेम्स और एक्सटेंशन का अन्वेषण करें।')}</p>
         </div>
 
         <div className="relative max-w-2xl mb-4 group">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-pink-500" size={18} />
-          <input type="text" aria-label="Search projects" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('Search projects...', 'प्रोजेक्ट्स खोजें...')} className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-white/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 shadow-sm" />
+          <input type="text" aria-label="Search projects" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('Search projects...', 'प्रोजेक्ट्स खोजें...')} className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 shadow-md" />
         </div>
 
         <div className="flex flex-wrap gap-2 mb-5">
           {filters.map(([key, label]) => (
-            <button key={key} onClick={() => { playUISound(); setCat(key); }} className={`tts-card px-3.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-all ${cat === key ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-md' : 'bg-white/90 text-slate-700 hover:bg-white border-slate-200'}`}>
+            <button key={key} onClick={() => { playUISound(); setCat(key); }} className={`tts-card px-3.5 py-1.5 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-all shadow-sm ${cat === key ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-md' : 'bg-white/95 text-slate-700 hover:bg-white border-slate-200'}`}>
               {key === 'ALL' && <Filter size={13} />}{label}
             </button>
           ))}
@@ -972,16 +949,16 @@ const ProjectsSection = () => {
           {items.length ? items.map(([title, , , iconName, iconColor, url]) => {
             const Icon = ICONS[iconName] || Globe;
             return (
-              <a key={title} href={url} target="_blank" rel="noopener noreferrer" title={title} onClick={playUISound} className="tts-card flex items-center justify-between gap-2.5 p-3.5 rounded-2xl border shadow-sm bg-white/90 hover:bg-white hover:-translate-y-0.5 transition-all border-black/5 group">
+              <a key={title} href={url} target="_blank" rel="noopener noreferrer" title={title} onClick={playUISound} className="tts-card flex items-center justify-between gap-2.5 p-3.5 rounded-2xl border shadow-md bg-white/95 hover:bg-white hover:-translate-y-0.5 transition-all border-slate-200/80 group">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="p-2 bg-slate-50 rounded-xl border border-slate-100 shrink-0"><Icon size={18} className={iconColor} /></div>
                   <h3 className="text-sm font-black text-slate-900 truncate">{title}</h3>
                 </div>
-                <ArrowUpRight className="shrink-0 text-slate-300 group-hover:text-pink-500 transition-colors" size={17} />
+                <ArrowUpRight className="shrink-0 text-slate-400 group-hover:text-pink-500 transition-colors" size={17} />
               </a>
             );
           }) : (
-            <div className="col-span-full py-10 text-center text-slate-500 font-bold">{t('No results found', 'कोई परिणाम नहीं मिला')}</div>
+            <div className="col-span-full py-10 text-center bg-white/95 rounded-2xl border border-slate-200 text-slate-600 font-bold">{t('No results found', 'कोई परिणाम नहीं मिला')}</div>
           )}
         </div>
       </div>
@@ -998,19 +975,19 @@ const UnderConstructionSection = () => {
   return (
     <section id="lab" aria-labelledby="heading-lab" className="py-12 md:py-16 relative z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto">
-        <div className="tts-card mb-8 flex items-center gap-4 cursor-pointer" onClick={playUISound}>
-          <div className="p-3.5 bg-[#fff9cc] rounded-2xl border border-[#fce96a]"><Wrench size={26} className="text-[#d97706]" /></div>
+        <div className="tts-card mb-6 inline-flex items-center gap-3.5 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md cursor-pointer" onClick={playUISound}>
+          <div className="p-3 bg-[#fff9cc] rounded-xl border border-[#fce96a]"><Wrench size={24} className="text-[#d97706]" /></div>
           <div>
-            <h2 id="heading-lab" className="text-3xl md:text-4xl font-black text-slate-900" style={{ textShadow: '2px 2px 0px #fce96a' }}>{t('In The Lab', 'प्रयोगशाला में')}</h2>
-            <p className="text-xs md:text-sm font-bold text-[#d97706]">{t('Work in Progress', 'प्रगतिरत कार्य')}</p>
+            <h2 id="heading-lab" className="text-2xl md:text-3xl font-black text-slate-900">{t('In The Lab', 'प्रयोगशाला में')}</h2>
+            <p className="text-xs font-bold text-[#d97706]">{t('Work in Progress', 'प्रगतिरत कार्य')}</p>
           </div>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {groups.map(({ label, icon: Icon, color, items }) => (
-            <div key={label}>
-              <h3 className="tts-card text-base font-black text-slate-800 mb-3 flex items-center gap-2"><Icon size={17} className={color} />{label}</h3>
+            <div key={label} className="space-y-2.5">
+              <h3 className="tts-card inline-flex items-center gap-2 text-sm font-black text-slate-800 bg-white/95 px-3.5 py-1.5 rounded-xl border border-slate-200/80 shadow-sm"><Icon size={16} className={color} />{label}</h3>
               {items.map(([title, url]) => (
-                <a key={title} href={url} target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center justify-between p-4 rounded-2xl border shadow-sm bg-white/90 border-slate-200 hover:bg-white group">
+                <a key={title} href={url} target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center justify-between p-4 rounded-2xl border shadow-md bg-white/95 border-slate-200/80 hover:bg-white group">
                   <span className="text-sm md:text-base font-black text-slate-900">{title}</span>
                   <ArrowUpRight size={18} className="text-slate-400 group-hover:text-pink-500" />
                 </a>
@@ -1028,22 +1005,22 @@ const TrainingCertificationsSection = () => {
   return (
     <section id="training" aria-labelledby="heading-training" className="py-12 md:py-16 px-6 md:px-10 relative z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto pointer-events-auto">
-        <div className="mb-8 text-center md:text-left">
-          <Text3D as="h2" id="heading-training" depth={4} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Training & Certifications', 'प्रशिक्षण और प्रमाणपत्र')}</Text3D>
-          <p className="tts-card mt-2 text-sm font-bold text-slate-600">{t('Professional development, specialized training, and foundational knowledge.', 'व्यावसायिक विकास, विशेष प्रशिक्षण और मूलभूत ज्ञान।')}</p>
+        <div className="mb-8 inline-block bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md">
+          <Text3D as="h2" id="heading-training" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Training & Certifications', 'प्रशिक्षण और प्रमाणपत्र')}</Text3D>
+          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Professional development, specialized training, and foundational knowledge.', 'व्यावसायिक विकास, विशेष प्रशिक्षण और मूलभूत ज्ञान।')}</p>
         </div>
         <div className="space-y-8">
           {TRAINING.map(({ org, icon: Icon, color, courses }) => (
             <div key={org[0]} className="flex flex-col gap-3">
-              <div onClick={playUISound} className="tts-card inline-flex items-center gap-2.5 p-3 rounded-2xl border shadow-sm bg-white/92 border-slate-200 self-start cursor-pointer">
+              <div onClick={playUISound} className="tts-card inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border shadow-md bg-white/95 border-slate-200/80 self-start cursor-pointer">
                 <div className="p-2 bg-slate-50 rounded-xl border border-slate-100"><Icon size={18} className={color} /></div>
                 <h3 className="text-base md:text-lg font-black text-slate-900 pr-2">{t(org[0], org[1])}</h3>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pl-4 border-l-2 border-slate-300/70 ml-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pl-4 border-l-2 border-white/80 ml-5">
                 {courses.map(([en, hi]) => (
-                  <article key={en} onClick={playUISound} className="tts-card p-3.5 border rounded-2xl shadow-sm border-slate-200 bg-white/88 hover:bg-white cursor-pointer flex items-start gap-2">
+                  <article key={en} onClick={playUISound} className="tts-card p-3.5 border rounded-2xl shadow-md border-slate-200/80 bg-white/95 hover:bg-white cursor-pointer flex items-start gap-2">
                     <span aria-hidden="true" className="text-pink-500 font-black text-xs mt-0.5">✦</span>
-                    <p className="text-xs md:text-sm font-medium text-slate-700 leading-snug">{t(en, hi)}</p>
+                    <p className="text-xs md:text-sm font-semibold text-slate-800 leading-snug">{t(en, hi)}</p>
                   </article>
                 ))}
               </div>
@@ -1068,11 +1045,10 @@ const Footer = () => {
 
   return (
     <footer id="contact" aria-labelledby="heading-contact" className="relative pt-12 md:pt-16 pb-6 px-6 md:px-10 z-10 pointer-events-none">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#eef4fb] z-[-1]" />
-      <div className="max-w-7xl mx-auto border-t border-slate-200 pt-10 pointer-events-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8 items-start">
-          <div className="lg:col-span-7 space-y-3.5">
-            <Text3D as="h2" id="heading-contact" depth={4} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t("Let's build something exceptional.", 'आइए कुछ असाधारण बनाएं।')}</Text3D>
+      <div className="max-w-7xl mx-auto pt-8 pointer-events-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-start">
+          <div className="lg:col-span-7 p-6 rounded-2xl border shadow-lg bg-white/95 backdrop-blur-md border-slate-200/80 space-y-3.5">
+            <Text3D as="h2" id="heading-contact" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t("Let's build something exceptional.", 'आइए कुछ असाधारण बनाएं।')}</Text3D>
             <p className="tts-card text-sm text-slate-600 font-medium max-w-md leading-relaxed cursor-pointer" onClick={playUISound}>
               {t('Open to freelance projects, internships, and full-time roles in Android (Kotlin, Jetpack Compose) and 3D Web (React, Three.js, Firebase). Reach out to discuss your next build.', 'Android (Kotlin, Jetpack Compose) और 3D Web (React, Three.js, Firebase) में फ्रीलांस प्रोजेक्ट्स, इंटर्नशिप और फुल-टाइम अवसरों के लिए उपलब्ध। अपने अगले प्रोजेक्ट पर चर्चा के लिए संपर्क करें।')}
             </p>
@@ -1081,7 +1057,7 @@ const Footer = () => {
             </a>
           </div>
           <div className="lg:col-span-5">
-            <div className="p-5 rounded-2xl border shadow-lg bg-white/92 border-slate-200">
+            <div className="p-5 rounded-2xl border shadow-lg bg-white/95 backdrop-blur-md border-slate-200/80">
               <h3 className="tts-card text-base font-black text-slate-900 mb-3 flex items-center gap-2"><Send size={15} className="text-cyan-500" />{t('Send Direct Inquiry', 'सीधी पूछताछ भेजें')}</h3>
               {submitted ? (
                 <div className="tts-card p-3 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 text-sm font-bold flex items-center gap-2"><CheckCircle2 size={17} />{t('Thank you! Your message has been initiated.', 'धन्यवाद! आपका संदेश भेज दिया गया है।')}</div>
@@ -1096,13 +1072,13 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-5 border-t border-slate-200">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-md">
           <div className="flex flex-wrap gap-2">
             {socials.map(([label, Icon, url]) => (
-              <a key={label} href={url} target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border font-bold bg-white/92 border-slate-200 text-slate-700 text-xs shadow-sm hover:bg-white"><Icon size={14} />{label}</a>
+              <a key={label} href={url} target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border font-bold bg-slate-50 border-slate-200 text-slate-700 text-xs hover:bg-white"><Icon size={14} />{label}</a>
             ))}
           </div>
-          <p className="tts-card text-xs font-mono font-bold text-slate-500">&copy; {new Date().getFullYear()} Ishan Mall — Gorakhpur, UP, India.</p>
+          <p className="tts-card text-xs font-mono font-bold text-slate-600">&copy; {new Date().getFullYear()} Ishan Mall — Gorakhpur, UP, India.</p>
         </div>
       </div>
     </footer>
@@ -1170,7 +1146,7 @@ export default function App() {
     <TranslationContext.Provider value={{ lang, t }}>
       <SEOHead lang={lang} />
       <ReactLenis root options={{ lerp: isMobile ? 0.1 : 0.07, smoothWheel: true }}>
-        <main className="min-h-screen bg-[#e6f0fa] selection:bg-pink-500 selection:text-white overflow-hidden font-sans relative">
+        <main className="min-h-screen bg-[#dce8f6] selection:bg-pink-500 selection:text-white overflow-hidden font-sans relative">
           <LoaderOverlay />
           <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} />
           <Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} />
