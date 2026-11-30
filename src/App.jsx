@@ -64,16 +64,22 @@ const TRAINING = [
   },
   {
     org: ['ISRO / IIRS', 'इसरो / आईआईआरएस'], icon: Globe, color: 'text-orange-500',
-    courses: [
-      ['Aerosols: Measurement, Retrieval and Impacts', 'एरोसोल: मापन, पुनर्प्राप्ति और प्रभाव'],
-      ['AI/ML for Geodata Analysis', 'जियोडेटा विश्लेषण के लिए एआई/एमएल'],
-      ['Climate Change Induced Disasters', 'जलवायु परिवर्तन से प्रेरित आपदाएं'],
-      ['Earth Observations & Tropical Cyclone Monitoring and Forecasting', 'पृथ्वी अवलोकन और उष्णकटिबंधीय चक्रवात निगरानी और पूर्वानुमान'],
-      ['AI/ML for Hydroinformatics', 'हाइड्रोइंफॉर्मेटिक्स के लिए एआई/एमएल'],
-      ['NISAR Applications', 'निसार अनुप्रयोग'],
-      ['Science Discussion (Vigyan Charcha)', 'विज्ञान चर्चा'],
-      ['Basics of Remote Sensing, Geographical Information System (GIS) and Global Navigation Satellite System (GNSS)', 'सुदूर संवेदन, भौगोलिक सूचना प्रणाली (GIS) और वैश्विक नेविगेशन उपग्रह प्रणाली (GNSS) के मूल सिद्धांत'],
-    ],
+   courses: [
+  ['Aerosols: Measurement, Retrieval and Impacts', 'एरोसोल: मापन, पुनर्प्राप्ति और प्रभाव'],
+  ['AI/ML for Geodata Analysis', 'जियोडेटा विश्लेषण के लिए एआई/एमएल'],
+  ['Climate Change Induced Disasters', 'जलवायु परिवर्तन से प्रेरित आपदाएं'],
+  ['Earth Observations & Tropical Cyclone Monitoring and Forecasting', 'पृथ्वी अवलोकन और उष्णकटिबंधीय चक्रवात निगरानी और पूर्वानुमान'],
+  ['AI/ML for Hydroinformatics', 'हाइड्रोइंफॉर्मेटिक्स के लिए एआई/एमएल'],
+  ['NISAR Applications', 'निसार अनुप्रयोग'],
+  ['Science Discussion (Vigyan Charcha)', 'विज्ञान चर्चा'],
+  ['Basics of Remote Sensing, Geographical Information System (GIS) and Global Navigation Satellite System (GNSS)', 'सुदूर संवेदन, भौगोलिक सूचना प्रणाली (GIS) और वैश्विक नेविगेशन उपग्रह प्रणाली (GNSS) के मूल सिद्धांत'],
+  ['Remote Sensing, Geographical Information System and Global Navigation Satellite System', 'सुदूर संवेदन, भौगोलिक सूचना प्रणाली और वैश्विक नेविगेशन उपग्रह प्रणाली'],
+  ['Microwave Remote Sensing Applications in Agriculture', 'कृषि में माइक्रोवेव रिमोट सेंसिंग के अनुप्रयोग'],
+  ['NISAR', 'निसार'],
+  ['Raman Spectroscopy for Earth and Planetary Science', 'पृथ्वी और ग्रह विज्ञान के लिए रमन स्पेक्ट्रोस्कोपी'],
+  ['Remote Sensing and In-situ Observations of the Moon', 'चंद्रमा का रिमोट सेंसिंग और प्रत्यक्ष स्थल-आधारित अवलोकन'],
+  ['Space Technology Applications in Sustaining Himalayan Ecology', 'हिमालयी पारिस्थितिकी के संरक्षण में अंतरिक्ष प्रौद्योगिकी के अनुप्रयोग']
+],
   },
   {
     org: ['Android App Development', 'एंड्रॉइड ऐप डेवलपमेंट'], icon: Smartphone, color: 'text-green-500',
