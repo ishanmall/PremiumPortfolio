@@ -1,4 +1,4 @@
-import React, { useRef, useMemo, Suspense, useEffect, useState, useContext } from 'react';
+﻿import React, { useRef, useMemo, Suspense, useEffect, useState, useContext } from 'react';
 import { motion, useScroll, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
@@ -12,96 +12,102 @@ const PROFILE_IMG = '/isha.ndisha_1785611777_3954320607764516452_77465641188.web
 const MODELS = { car: '/supercar.glb', tree: '/tree.glb', buildings: '/buildings.glb', road: '/road.glb' };
 const ICONS = { Camera, Globe, Layers, BookOpen, Smartphone, Orbit, MonitorSmartphone, SmilePlus, Gamepad2, Puzzle };
 
+
 const PROJECTS = [
-  ['GalleryBox', 'Kotlin • Media3', 'Android', 'Camera', 'text-pink-500', 'https://play.google.com/store/apps/details?id=com.gallerybox'],
-  ['Ananta Brahmanda', 'Kotlin • Compose', 'Android', 'Globe', 'text-purple-500', 'https://play.google.com/store/apps/details?id=com.brahmanda'],
-  ['ResumeMakers', 'Kotlin • Room • POI', 'Android', 'Layers', 'text-blue-500', 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker'],
-  ['Ananta Gita', 'Kotlin • Compose', 'Android', 'BookOpen', 'text-orange-500', 'https://play.google.com/store/apps/details?id=com.anantagita'],
-  ['Water Ejector', 'Kotlin • Compose', 'Android', 'Smartphone', 'text-cyan-500', 'https://play.google.com/store/apps/details?id=com.waterejector'],
-  ['Cosmic Codex', 'R3F • WebGL', 'Websites', 'Orbit', 'text-indigo-500', 'https://cosmic-codex-14559.web.app/'],
-  ['Premium Portfolio 3D', 'React • Three.js', 'Websites', 'MonitorSmartphone', 'text-pink-500', 'https://portfolio-b1973.web.app/'],
-  ['Gaystiny', 'React • Interactive', 'Websites', 'SmilePlus', 'text-yellow-500', 'https://gaystiny-a5016.web.app/'],
-  ['Mandir Dharshan', 'React • Firebase', 'Websites', 'Globe', 'text-orange-500', 'https://mandir-dharshan.web.app/'],
-  ['Who Is God?', 'React • Web', 'Websites', 'BookOpen', 'text-amber-500', 'https://who-is-god.web.app/'],
-  ['3D Ludo Game', 'Three.js • AI', 'Website Games', 'Gamepad2', 'text-emerald-500', 'https://ludo-bf2b4.web.app/'],
-  ['3D Carrom Game', 'Three.js • Physics', 'Website Games', 'Gamepad2', 'text-amber-500', 'https://carrom-9315f.web.app/'],
-  ['3D Chess Game', 'Three.js • AI', 'Website Games', 'Gamepad2', 'text-purple-500', 'https://chess-27194.web.app/'],
-  ['3D Tic-Tac-Toe Game', 'Three.js • Minimax', 'Website Games', 'Gamepad2', 'text-cyan-500', 'https://tic-tac-toe-2fa6d.web.app/'],
-  ['3D Business Board Game', 'Three.js • WebGL', 'Website Games', 'Gamepad2', 'text-yellow-500', 'https://bussiness-tycoon-6ec83.web.app/'],
-  ['3D Indian Chess', 'Three.js • Chaturanga', 'Website Games', 'Gamepad2', 'text-amber-500', 'https://indian-chess-bc1e1.web.app/'],
-  ['3D Pachisi', 'Three.js • Board', 'Website Games', 'Gamepad2', 'text-orange-500', 'https://pachisi-c241a.web.app/'],
-  ['3D Sudoku', 'Three.js • Puzzle', 'Website Games', 'Gamepad2', 'text-blue-500', 'https://sudoku-ebba7.web.app/'],
-  ['3D Snake Game', 'Three.js • Arcade', 'Website Games', 'Gamepad2', 'text-green-500', 'https://snake-d9f59.web.app/'],
-  ['3D 2048 Game', 'Three.js • Puzzle', 'Website Games', 'Gamepad2', 'text-rose-500', 'https://classic-2048-1fa97.web.app/'],
-  ['3D Air Hockey Game', 'Three.js • Physics', 'Website Games', 'Gamepad2', 'text-cyan-500', 'https://air-hockey-14d65.web.app/'],
-  ['3D Checkers Game', 'Three.js • AI', 'Website Games', 'Gamepad2', 'text-red-500', 'https://checkers-89ecf.web.app/'],
-  ['3D Infinite Runner', 'Three.js • GLB', 'Website Games', 'Gamepad2', 'text-purple-500', 'https://infinite-chase.web.app/'],
-  ['3D Doodle Jump', 'Three.js • Shaders', 'Website Games', 'Gamepad2', 'text-green-500', 'https://doodle-jump-96a59.web.app/'],
-  ['3D Flappy Bird', 'Three.js • Physics', 'Website Games', 'Gamepad2', 'text-yellow-500', 'https://flappy-bird-10665.web.app/'],
-  ["3D Rubik's Cube Solver", 'Three.js • Solver', 'Website Games', 'Gamepad2', 'text-blue-500', 'https://rubiks-49a51.web.app/'],
-  ['InstaSwift', 'Chrome MV3', 'Extensions', 'Puzzle', 'text-pink-600', 'https://github.com/ishanmall/InstaSwift'],
-  ['FacebookSwift', 'Chrome MV3', 'Extensions', 'Puzzle', 'text-blue-600', 'https://github.com/ishanmall/FacebookSwift'],
-  ['WhatsAppSwift', 'Chrome MV3', 'Extensions', 'Puzzle', 'text-green-600', 'https://github.com/ishanmall/WhatsAppSwift'],
+  ['GalleryBox', 'Android', 'Camera', 'text-pink-500', 'https://play.google.com/store/apps/details?id=com.gallerybox'],
+  ['Ananta Brahmanda', 'Android', 'Globe', 'text-purple-500', 'https://play.google.com/store/apps/details?id=com.brahmanda'],
+  ['ResumeMakers', 'Android', 'Layers', 'text-blue-500', 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker'],
+  ['Ananta Gita', 'Android', 'BookOpen', 'text-orange-500', 'https://play.google.com/store/apps/details?id=com.anantagita'],
+  ['Water Ejector', 'Android', 'Smartphone', 'text-cyan-500', 'https://play.google.com/store/apps/details?id=com.waterejector'],
+
+  ['Cosmic Codex', 'Websites', 'Orbit', 'text-indigo-500', 'https://cosmic-codex-14559.web.app/'],
+  ['Premium Portfolio 3D', 'Websites', 'MonitorSmartphone', 'text-pink-500', 'https://portfolio-b1973.web.app/'],
+  ['Gaystiny', 'Websites', 'SmilePlus', 'text-yellow-500', 'https://gaystiny-a5016.web.app/'],
+  ['Mandir Dharshan', 'Websites', 'Globe', 'text-orange-500', 'https://mandir-dharshan.web.app/'],
+  ['Who Is God?', 'Websites', 'BookOpen', 'text-amber-500', 'https://who-is-god.web.app/'],
+  ['Dinosaur', 'Website Games', 'Globe', 'text-green-500', 'https://dinosaur-8f282.web.app/'],
+
+  ['3D Ludo Game', 'Website Games', 'Gamepad2', 'text-emerald-500', 'https://ludo-bf2b4.web.app/'],
+  ['3D Carrom Game', 'Website Games', 'Gamepad2', 'text-amber-500', 'https://carrom-9315f.web.app/'],
+  ['3D Chess Game', 'Website Games', 'Gamepad2', 'text-purple-500', 'https://chess-27194.web.app/'],
+  ['3D Tic-Tac-Toe Game', 'Website Games', 'Gamepad2', 'text-cyan-500', 'https://tic-tac-toe-2fa6d.web.app/'],
+  ['3D Business Board Game', 'Website Games', 'Gamepad2', 'text-yellow-500', 'https://bussiness-tycoon-6ec83.web.app/'],
+  ['3D Indian Chess', 'Website Games', 'Gamepad2', 'text-amber-500', 'https://indian-chess-bc1e1.web.app/'],
+  ['3D Pachisi', 'Website Games', 'Gamepad2', 'text-orange-500', 'https://pachisi-c241a.web.app/'],
+  ['3D Sudoku', 'Website Games', 'Gamepad2', 'text-blue-500', 'https://sudoku-ebba7.web.app/'],
+  ['3D Snake Game', 'Website Games', 'Gamepad2', 'text-green-500', 'https://snake-d9f59.web.app/'],
+  ['3D 2048 Game', 'Website Games', 'Gamepad2', 'text-rose-500', 'https://classic-2048-1fa97.web.app/'],
+  ['3D Air Hockey Game', 'Website Games', 'Gamepad2', 'text-cyan-500', 'https://air-hockey-14d65.web.app/'],
+  ['3D Checkers Game', 'Website Games', 'Gamepad2', 'text-red-500', 'https://checkers-89ecf.web.app/'],
+  ['3D Infinite Runner', 'Website Games', 'Gamepad2', 'text-purple-500', 'https://infinite-chase.web.app/'],
+  ['3D Doodle Jump', 'Website Games', 'Gamepad2', 'text-green-500', 'https://doodle-jump-96a59.web.app/'],
+  ['3D Flappy Bird', 'Website Games', 'Gamepad2', 'text-yellow-500', 'https://flappy-bird-10665.web.app/'],
+  ["3D Rubik's Cube Solver", 'Website Games', 'Gamepad2', 'text-blue-500', 'https://rubiks-49a51.web.app/'],
+
+  ['InstaSwift', 'Extensions', 'Puzzle', 'text-pink-600', 'https://github.com/ishanmall/InstaSwift'],
+  ['FacebookSwift', 'Extensions', 'Puzzle', 'text-blue-600', 'https://github.com/ishanmall/FacebookSwift'],
+  ['WhatsAppSwift', 'Extensions', 'Puzzle', 'text-green-600', 'https://github.com/ishanmall/WhatsAppSwift'],
 ];
 
+
 const WIP_PROJECTS = [
-  ['Ananta Sanatan', 'Kotlin • Compose • Firestore', 'https://github.com/ishanmall/AnantaSanatan'],
-  ['Portfolio Website', 'React • Three.js • Firebase', 'https://github.com/ishanmall/Portfolio-Website'],
+  ['Ananta Sanatan', 'Kotlin â€¢ Compose â€¢ Firestore', 'https://github.com/ishanmall/AnantaSanatan'],
+  ['Portfolio Website', 'React â€¢ Three.js â€¢ Firebase', 'https://github.com/ishanmall/Portfolio-Website'],
 ];
 
 const TRAINING = [
   {
-    org: ['NASA', 'नासा'], icon: Rocket, color: 'text-blue-500',
+    org: ['NASA', 'à¤¨à¤¾à¤¸à¤¾'], icon: Rocket, color: 'text-blue-500',
     courses: [
-      ['Fundamentals of Remote Sensing', 'रिमोट सेंसिंग के मूल सिद्धांत'],
-      ['Fundamentals of Remote Sensing for Air Quality Application', 'वायु गुणवत्ता अनुप्रयोग के लिए रिमोट सेंसिंग के मूल सिद्धांत'],
-      ['Hyperspectral Data for Land and Coastal Systems', 'भूमि और तटीय प्रणालियों के लिए हाइपरस्पेक्ट्रल डेटा'],
-      ['Sustainable Earth Science Applications', 'सतत पृथ्वी विज्ञान अनुप्रयोग'],
-      ['NASA Open Science 101', 'नासा ओपन साइंस 101'],
-      ['NASA Open Science Essentials', 'नासा ओपन साइंस एसेंशियल्स'],
-      ['Introduction to Satellite Remote Sensing for Air Quality Applications', 'वायु गुणवत्ता अनुप्रयोगों के लिए उपग्रह रिमोट सेंसिंग का परिचय'],
+      ['Fundamentals of Remote Sensing', 'à¤°à¤¿à¤®à¥‹à¤Ÿ à¤¸à¥‡à¤‚à¤¸à¤¿à¤‚à¤— à¤•à¥‡ à¤®à¥‚à¤² à¤¸à¤¿à¤¦à¥à¤§à¤¾à¤‚à¤¤'],
+      ['Fundamentals of Remote Sensing for Air Quality Application', 'à¤µà¤¾à¤¯à¥ à¤—à¥à¤£à¤µà¤¤à¥à¤¤à¤¾ à¤…à¤¨à¥à¤ªà¥à¤°à¤¯à¥‹à¤— à¤•à¥‡ à¤²à¤¿à¤ à¤°à¤¿à¤®à¥‹à¤Ÿ à¤¸à¥‡à¤‚à¤¸à¤¿à¤‚à¤— à¤•à¥‡ à¤®à¥‚à¤² à¤¸à¤¿à¤¦à¥à¤§à¤¾à¤‚à¤¤'],
+      ['Hyperspectral Data for Land and Coastal Systems', 'à¤­à¥‚à¤®à¤¿ à¤”à¤° à¤¤à¤Ÿà¥€à¤¯ à¤ªà¥à¤°à¤£à¤¾à¤²à¤¿à¤¯à¥‹à¤‚ à¤•à¥‡ à¤²à¤¿à¤ à¤¹à¤¾à¤‡à¤ªà¤°à¤¸à¥à¤ªà¥‡à¤•à¥à¤Ÿà¥à¤°à¤² à¤¡à¥‡à¤Ÿà¤¾'],
+      ['Sustainable Earth Science Applications', 'à¤¸à¤¤à¤¤ à¤ªà¥ƒà¤¥à¥à¤µà¥€ à¤µà¤¿à¤œà¥à¤žà¤¾à¤¨ à¤…à¤¨à¥à¤ªà¥à¤°à¤¯à¥‹à¤—'],
+      ['NASA Open Science 101', 'à¤¨à¤¾à¤¸à¤¾ à¤“à¤ªà¤¨ à¤¸à¤¾à¤‡à¤‚à¤¸ 101'],
+      ['NASA Open Science Essentials', 'à¤¨à¤¾à¤¸à¤¾ à¤“à¤ªà¤¨ à¤¸à¤¾à¤‡à¤‚à¤¸ à¤à¤¸à¥‡à¤‚à¤¶à¤¿à¤¯à¤²à¥à¤¸'],
+      ['Introduction to Satellite Remote Sensing for Air Quality Applications', 'à¤µà¤¾à¤¯à¥ à¤—à¥à¤£à¤µà¤¤à¥à¤¤à¤¾ à¤…à¤¨à¥à¤ªà¥à¤°à¤¯à¥‹à¤—à¥‹à¤‚ à¤•à¥‡ à¤²à¤¿à¤ à¤‰à¤ªà¤—à¥à¤°à¤¹ à¤°à¤¿à¤®à¥‹à¤Ÿ à¤¸à¥‡à¤‚à¤¸à¤¿à¤‚à¤— à¤•à¤¾ à¤ªà¤°à¤¿à¤šà¤¯'],
     ],
   },
   {
-    org: ['ISRO / IIRS', 'इसरो / आईआईआरएस'], icon: Globe, color: 'text-orange-500',
+    org: ['ISRO / IIRS', 'à¤‡à¤¸à¤°à¥‹ / à¤†à¤ˆà¤†à¤ˆà¤†à¤°à¤à¤¸'], icon: Globe, color: 'text-orange-500',
    courses: [
-  ['Aerosols: Measurement, Retrieval and Impacts', 'एरोसोल: मापन, पुनर्प्राप्ति और प्रभाव'],
-  ['AI/ML for Geodata Analysis', 'जियोडेटा विश्लेषण के लिए एआई/एमएल'],
-  ['Climate Change Induced Disasters', 'जलवायु परिवर्तन से प्रेरित आपदाएं'],
-  ['Earth Observations & Tropical Cyclone Monitoring and Forecasting', 'पृथ्वी अवलोकन और उष्णकटिबंधीय चक्रवात निगरानी और पूर्वानुमान'],
-  ['AI/ML for Hydroinformatics', 'हाइड्रोइंफॉर्मेटिक्स के लिए एआई/एमएल'],
-  ['NISAR Applications', 'निसार अनुप्रयोग'],
-  ['Science Discussion (Vigyan Charcha)', 'विज्ञान चर्चा'],
-  ['Basics of Remote Sensing, Geographical Information System (GIS) and Global Navigation Satellite System (GNSS)', 'सुदूर संवेदन, भौगोलिक सूचना प्रणाली (GIS) और वैश्विक नेविगेशन उपग्रह प्रणाली (GNSS) के मूल सिद्धांत'],
-  ['Remote Sensing, Geographical Information System and Global Navigation Satellite System', 'सुदूर संवेदन, भौगोलिक सूचना प्रणाली और वैश्विक नेविगेशन उपग्रह प्रणाली'],
-  ['Microwave Remote Sensing Applications in Agriculture', 'कृषि में माइक्रोवेव रिमोट सेंसिंग के अनुप्रयोग'],
-  ['NISAR', 'निसार'],
-  ['Raman Spectroscopy for Earth and Planetary Science', 'पृथ्वी और ग्रह विज्ञान के लिए रमन स्पेक्ट्रोस्कोपी'],
-  ['Remote Sensing and In-situ Observations of the Moon', 'चंद्रमा का रिमोट सेंसिंग और प्रत्यक्ष स्थल-आधारित अवलोकन'],
-  ['Space Technology Applications in Sustaining Himalayan Ecology', 'हिमालयी पारिस्थितिकी के संरक्षण में अंतरिक्ष प्रौद्योगिकी के अनुप्रयोग']
+  ['Aerosols: Measurement, Retrieval and Impacts', 'à¤à¤°à¥‹à¤¸à¥‹à¤²: à¤®à¤¾à¤ªà¤¨, à¤ªà¥à¤¨à¤°à¥à¤ªà¥à¤°à¤¾à¤ªà¥à¤¤à¤¿ à¤”à¤° à¤ªà¥à¤°à¤­à¤¾à¤µ'],
+  ['AI/ML for Geodata Analysis', 'à¤œà¤¿à¤¯à¥‹à¤¡à¥‡à¤Ÿà¤¾ à¤µà¤¿à¤¶à¥à¤²à¥‡à¤·à¤£ à¤•à¥‡ à¤²à¤¿à¤ à¤à¤†à¤ˆ/à¤à¤®à¤à¤²'],
+  ['Climate Change Induced Disasters', 'à¤œà¤²à¤µà¤¾à¤¯à¥ à¤ªà¤°à¤¿à¤µà¤°à¥à¤¤à¤¨ à¤¸à¥‡ à¤ªà¥à¤°à¥‡à¤°à¤¿à¤¤ à¤†à¤ªà¤¦à¤¾à¤à¤‚'],
+  ['Earth Observations & Tropical Cyclone Monitoring and Forecasting', 'à¤ªà¥ƒà¤¥à¥à¤µà¥€ à¤…à¤µà¤²à¥‹à¤•à¤¨ à¤”à¤° à¤‰à¤·à¥à¤£à¤•à¤Ÿà¤¿à¤¬à¤‚à¤§à¥€à¤¯ à¤šà¤•à¥à¤°à¤µà¤¾à¤¤ à¤¨à¤¿à¤—à¤°à¤¾à¤¨à¥€ à¤”à¤° à¤ªà¥‚à¤°à¥à¤µà¤¾à¤¨à¥à¤®à¤¾à¤¨'],
+  ['AI/ML for Hydroinformatics', 'à¤¹à¤¾à¤‡à¤¡à¥à¤°à¥‹à¤‡à¤‚à¤«à¥‰à¤°à¥à¤®à¥‡à¤Ÿà¤¿à¤•à¥à¤¸ à¤•à¥‡ à¤²à¤¿à¤ à¤à¤†à¤ˆ/à¤à¤®à¤à¤²'],
+  ['NISAR Applications', 'à¤¨à¤¿à¤¸à¤¾à¤° à¤…à¤¨à¥à¤ªà¥à¤°à¤¯à¥‹à¤—'],
+  ['Science Discussion (Vigyan Charcha)', 'à¤µà¤¿à¤œà¥à¤žà¤¾à¤¨ à¤šà¤°à¥à¤šà¤¾'],
+  ['Basics of Remote Sensing, Geographical Information System (GIS) and Global Navigation Satellite System (GNSS)', 'à¤¸à¥à¤¦à¥‚à¤° à¤¸à¤‚à¤µà¥‡à¤¦à¤¨, à¤­à¥Œà¤—à¥‹à¤²à¤¿à¤• à¤¸à¥‚à¤šà¤¨à¤¾ à¤ªà¥à¤°à¤£à¤¾à¤²à¥€ (GIS) à¤”à¤° à¤µà¥ˆà¤¶à¥à¤µà¤¿à¤• à¤¨à¥‡à¤µà¤¿à¤—à¥‡à¤¶à¤¨ à¤‰à¤ªà¤—à¥à¤°à¤¹ à¤ªà¥à¤°à¤£à¤¾à¤²à¥€ (GNSS) à¤•à¥‡ à¤®à¥‚à¤² à¤¸à¤¿à¤¦à¥à¤§à¤¾à¤‚à¤¤'],
+  ['Remote Sensing, Geographical Information System and Global Navigation Satellite System', 'à¤¸à¥à¤¦à¥‚à¤° à¤¸à¤‚à¤µà¥‡à¤¦à¤¨, à¤­à¥Œà¤—à¥‹à¤²à¤¿à¤• à¤¸à¥‚à¤šà¤¨à¤¾ à¤ªà¥à¤°à¤£à¤¾à¤²à¥€ à¤”à¤° à¤µà¥ˆà¤¶à¥à¤µà¤¿à¤• à¤¨à¥‡à¤µà¤¿à¤—à¥‡à¤¶à¤¨ à¤‰à¤ªà¤—à¥à¤°à¤¹ à¤ªà¥à¤°à¤£à¤¾à¤²à¥€'],
+  ['Microwave Remote Sensing Applications in Agriculture', 'à¤•à¥ƒà¤·à¤¿ à¤®à¥‡à¤‚ à¤®à¤¾à¤‡à¤•à¥à¤°à¥‹à¤µà¥‡à¤µ à¤°à¤¿à¤®à¥‹à¤Ÿ à¤¸à¥‡à¤‚à¤¸à¤¿à¤‚à¤— à¤•à¥‡ à¤…à¤¨à¥à¤ªà¥à¤°à¤¯à¥‹à¤—'],
+  ['NISAR', 'à¤¨à¤¿à¤¸à¤¾à¤°'],
+  ['Raman Spectroscopy for Earth and Planetary Science', 'à¤ªà¥ƒà¤¥à¥à¤µà¥€ à¤”à¤° à¤—à¥à¤°à¤¹ à¤µà¤¿à¤œà¥à¤žà¤¾à¤¨ à¤•à¥‡ à¤²à¤¿à¤ à¤°à¤®à¤¨ à¤¸à¥à¤ªà¥‡à¤•à¥à¤Ÿà¥à¤°à¥‹à¤¸à¥à¤•à¥‹à¤ªà¥€'],
+  ['Remote Sensing and In-situ Observations of the Moon', 'à¤šà¤‚à¤¦à¥à¤°à¤®à¤¾ à¤•à¤¾ à¤°à¤¿à¤®à¥‹à¤Ÿ à¤¸à¥‡à¤‚à¤¸à¤¿à¤‚à¤— à¤”à¤° à¤ªà¥à¤°à¤¤à¥à¤¯à¤•à¥à¤· à¤¸à¥à¤¥à¤²-à¤†à¤§à¤¾à¤°à¤¿à¤¤ à¤…à¤µà¤²à¥‹à¤•à¤¨'],
+  ['Space Technology Applications in Sustaining Himalayan Ecology', 'à¤¹à¤¿à¤®à¤¾à¤²à¤¯à¥€ à¤ªà¤¾à¤°à¤¿à¤¸à¥à¤¥à¤¿à¤¤à¤¿à¤•à¥€ à¤•à¥‡ à¤¸à¤‚à¤°à¤•à¥à¤·à¤£ à¤®à¥‡à¤‚ à¤…à¤‚à¤¤à¤°à¤¿à¤•à¥à¤· à¤ªà¥à¤°à¥Œà¤¦à¥à¤¯à¥‹à¤—à¤¿à¤•à¥€ à¤•à¥‡ à¤…à¤¨à¥à¤ªà¥à¤°à¤¯à¥‹à¤—']
 ],
   },
   {
-    org: ['Android App Development', 'एंड्रॉइड ऐप डेवलपमेंट'], icon: Smartphone, color: 'text-green-500',
+    org: ['Android App Development', 'à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡ à¤à¤ª à¤¡à¥‡à¤µà¤²à¤ªà¤®à¥‡à¤‚à¤Ÿ'], icon: Smartphone, color: 'text-green-500',
     courses: [
-      ['Android App Development', 'एंड्रॉइड ऐप डेवलपमेंट'],
-      ['Android App Development with AI', 'एआई के साथ एंड्रॉइड ऐप डेवलपमेंट'],
+      ['Android App Development', 'à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡ à¤à¤ª à¤¡à¥‡à¤µà¤²à¤ªà¤®à¥‡à¤‚à¤Ÿ'],
+      ['Android App Development with AI', 'à¤à¤†à¤ˆ à¤•à¥‡ à¤¸à¤¾à¤¥ à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡ à¤à¤ª à¤¡à¥‡à¤µà¤²à¤ªà¤®à¥‡à¤‚à¤Ÿ'],
     ],
   },
   {
-    org: ['AI / AI Training', 'एआई / एआई प्रशिक्षण'], icon: BrainCircuit, color: 'text-purple-500',
+    org: ['AI / AI Training', 'à¤à¤†à¤ˆ / à¤à¤†à¤ˆ à¤ªà¥à¤°à¤¶à¤¿à¤•à¥à¤·à¤£'], icon: BrainCircuit, color: 'text-purple-500',
     courses: [
-      ['YUVA AI for ALL', 'सभी के लिए युवा एआई'],
-      ['YUVA Artificial Intelligence (AI)', 'युवा आर्टिफिशियल इंटेलिजेंस (एआई)'],
+      ['YUVA AI for ALL', 'à¤¸à¤­à¥€ à¤•à¥‡ à¤²à¤¿à¤ à¤¯à¥à¤µà¤¾ à¤à¤†à¤ˆ'],
+      ['YUVA Artificial Intelligence (AI)', 'à¤¯à¥à¤µà¤¾ à¤†à¤°à¥à¤Ÿà¤¿à¤«à¤¿à¤¶à¤¿à¤¯à¤² à¤‡à¤‚à¤Ÿà¥‡à¤²à¤¿à¤œà¥‡à¤‚à¤¸ (à¤à¤†à¤ˆ)'],
     ],
   },
   {
-    org: ['Other', 'अन्य'], icon: Award, color: 'text-pink-500',
+    org: ['Other', 'à¤…à¤¨à¥à¤¯'], icon: Award, color: 'text-pink-500',
     courses: [
-      ['Operating Systems Basics', 'ऑपरेटिंग सिस्टम बेसिक्स'],
-      ['Visit Bharat Online Pledge', 'विजिट भारत ऑनलाइन प्रतिज्ञा'],
-      ['TATA Crucible Campus Quiz 2025', 'टाटा क्रूसिबल कैंपस क्विज़ 2025'],
-      ["Puzzler's Pursuit", 'पज़लर्स परस्यूट'],
+      ['Operating Systems Basics', 'à¤‘à¤ªà¤°à¥‡à¤Ÿà¤¿à¤‚à¤— à¤¸à¤¿à¤¸à¥à¤Ÿà¤® à¤¬à¥‡à¤¸à¤¿à¤•à¥à¤¸'],
+      ['Visit Bharat Online Pledge', 'à¤µà¤¿à¤œà¤¿à¤Ÿ à¤­à¤¾à¤°à¤¤ à¤‘à¤¨à¤²à¤¾à¤‡à¤¨ à¤ªà¥à¤°à¤¤à¤¿à¤œà¥à¤žà¤¾'],
+      ['TATA Crucible Campus Quiz 2025', 'à¤Ÿà¤¾à¤Ÿà¤¾ à¤•à¥à¤°à¥‚à¤¸à¤¿à¤¬à¤² à¤•à¥ˆà¤‚à¤ªà¤¸ à¤•à¥à¤µà¤¿à¤œà¤¼ 2025'],
+      ["Puzzler's Pursuit", 'à¤ªà¤œà¤¼à¤²à¤°à¥à¤¸ à¤ªà¤°à¤¸à¥à¤¯à¥‚à¤Ÿ'],
     ],
   },
 ];
@@ -111,7 +117,7 @@ const STRUCTURED_DATA = {
   '@graph': [
     {
       '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, inLanguage: ['en', 'hi'],
-      name: 'Ishan Mall — Android Developer, Software Engineer & 3D Web Portfolio',
+      name: 'Ishan Mall â€” Android Developer, Software Engineer & 3D Web Portfolio',
       description: 'Official portfolio of Ishan Mall featuring published Android apps, 3D WebGL/React websites, 3D web games, Chrome extensions, and NASA/ISRO certifications.',
       publisher: { '@id': `${SITE_URL}/#person` },
     },
@@ -120,7 +126,7 @@ const STRUCTURED_DATA = {
       image: `${SITE_URL}${PROFILE_IMG}`, email: 'mailto:ishanmall789@gmail.com',
       jobTitle: 'Android Developer & Software Engineer',
       address: { '@type': 'PostalAddress', addressLocality: 'Gorakhpur', addressRegion: 'Uttar Pradesh', addressCountry: 'IN' },
-      alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU) — B.Tech CSE (2024–2027)' }],
+      alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU) â€” B.Tech CSE (2024â€“2027)' }],
       sameAs: [
         'https://play.google.com/store/apps/dev?id=4926136840256493221',
         'https://github.com/ishanmall',
@@ -129,17 +135,17 @@ const STRUCTURED_DATA = {
         'https://www.credly.com/users/ishan-mall/',
       ],
       hasCredential: TRAINING.flatMap((g) => g.courses.map(([c]) => ({
-        '@type': 'EducationalOccupationalCredential', name: `${g.org[0]} — ${c}`, credentialCategory: 'certificate',
+        '@type': 'EducationalOccupationalCredential', name: `${g.org[0]} â€” ${c}`, credentialCategory: 'certificate',
       }))),
     },
     {
       '@type': 'ItemList', '@id': `${SITE_URL}/#projects`, name: 'Ishan Mall Projects',
       itemListElement: [
-        ...PROJECTS.map(([name, tag, cat, , , url], i) => ({
+        ...PROJECTS.map(([name, cat, , , url], i) => ({
           '@type': 'ListItem', position: i + 1,
           item: {
             '@type': cat === 'Android' ? 'MobileApplication' : cat === 'Extensions' ? 'SoftwareApplication' : 'WebApplication',
-            name, description: `${name} (${tag})`, url, author: { '@id': `${SITE_URL}/#person` },
+            name, description: name, url, author: { '@id': `${SITE_URL}/#person` },
           },
         })),
         ...WIP_PROJECTS.map(([name, tag, url], i) => ({
@@ -155,8 +161,8 @@ const SEOHead = ({ lang = 'en' }) => {
   useEffect(() => {
     document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
     const title = lang === 'hi'
-      ? 'ईशान मल्ल (Ishan Mall) — एंड्रॉइड डेवलपर, सॉफ्टवेयर इंजीनियर, ऐप्स, वेबसाइट्स व प्रमाणपत्र'
-      : 'Ishan Mall — Android Developer, Software Engineer | Apps, 3D Websites & Certifications';
+      ? 'à¤ˆà¤¶à¤¾à¤¨ à¤®à¤²à¥à¤² (Ishan Mall) â€” à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡ à¤¡à¥‡à¤µà¤²à¤ªà¤°, à¤¸à¥‰à¤«à¥à¤Ÿà¤µà¥‡à¤¯à¤° à¤‡à¤‚à¤œà¥€à¤¨à¤¿à¤¯à¤°, à¤à¤ªà¥à¤¸, à¤µà¥‡à¤¬à¤¸à¤¾à¤‡à¤Ÿà¥à¤¸ à¤µ à¤ªà¥à¤°à¤®à¤¾à¤£à¤ªà¤¤à¥à¤°'
+      : 'Ishan Mall â€” Android Developer, Software Engineer | Apps, 3D Websites & Certifications';
     const desc = 'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Published Android apps, 3D WebGL/React websites, 3D web games, Chrome extensions, and NASA/ISRO certifications.';
     document.title = title;
     const setMeta = (a, k, c) => {
@@ -870,8 +876,8 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, scrollYProgress }) 
   const { t } = useContext(TranslationContext);
   const [isOpen, setIsOpen] = useState(false);
   const links = [
-    ['Experience', 'अनुभव', '#experience'], ['Projects', 'प्रोजेक्ट्स', '#projects'],
-    ['Lab', 'प्रयोगशाला', '#lab'], ['Certifications', 'प्रमाणपत्र', '#training'], ['Contact', 'संपर्क', '#contact'],
+    ['Experience', 'à¤…à¤¨à¥à¤­à¤µ', '#experience'], ['Projects', 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿà¥à¤¸', '#projects'],
+    ['Lab', 'à¤ªà¥à¤°à¤¯à¥‹à¤—à¤¶à¤¾à¤²à¤¾', '#lab'], ['Certifications', 'à¤ªà¥à¤°à¤®à¤¾à¤£à¤ªà¤¤à¥à¤°', '#training'], ['Contact', 'à¤¸à¤‚à¤ªà¤°à¥à¤•', '#contact'],
   ];
   const toggleVoice = () => { playUISound(); setVoiceEnabled(!voiceEnabled); window.speechSynthesis?.cancel(); };
   const toggleLang = () => { playUISound(); setLang(lang === 'en' ? 'hi' : 'en'); window.speechSynthesis?.cancel(); };
@@ -889,9 +895,9 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, scrollYProgress }) 
           ))}
         </ul>
         <div className="hidden md:flex items-center gap-2.5">
-          <button aria-label="Switch language" onClick={toggleLang} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><Languages size={15} className="text-blue-500" />{lang === 'en' ? 'हिंदी' : 'ENG'}</button>
-          <button aria-label="Toggle voice" onClick={toggleVoice} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50">{voiceEnabled ? <Volume2 size={15} className="text-pink-500 animate-pulse" /> : <VolumeX size={15} />}{voiceEnabled ? t('Voice ON', 'आवाज़ चालू') : t('Voice OFF', 'आवाज़ बंद')}</button>
-          <a href="https://play.google.com/store/apps/dev?id=4926136840256493221" target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow-md"><Play size={13} fill="currentColor" />{t('Play Store', 'प्ले स्टोर')}</a>
+          <button aria-label="Switch language" onClick={toggleLang} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><Languages size={15} className="text-blue-500" />{lang === 'en' ? 'à¤¹à¤¿à¤‚à¤¦à¥€' : 'ENG'}</button>
+          <button aria-label="Toggle voice" onClick={toggleVoice} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50">{voiceEnabled ? <Volume2 size={15} className="text-pink-500 animate-pulse" /> : <VolumeX size={15} />}{voiceEnabled ? t('Voice ON', 'à¤†à¤µà¤¾à¤œà¤¼ à¤šà¤¾à¤²à¥‚') : t('Voice OFF', 'à¤†à¤µà¤¾à¤œà¤¼ à¤¬à¤‚à¤¦')}</button>
+          <a href="https://play.google.com/store/apps/dev?id=4926136840256493221" target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow-md"><Play size={13} fill="currentColor" />{t('Play Store', 'à¤ªà¥à¤²à¥‡ à¤¸à¥à¤Ÿà¥‹à¤°')}</a>
         </div>
         <div className="md:hidden flex items-center gap-2">
           <button aria-label="Switch language" onClick={toggleLang} className="no-tts p-2 bg-slate-100 rounded-full"><Languages size={18} className="text-blue-500" /></button>
@@ -908,7 +914,7 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, scrollYProgress }) 
               <a key={en} href={href} onClick={() => { playUISound(); setIsOpen(false); }} className="tts-card text-3xl font-black text-slate-800 hover:text-pink-500 border-b border-slate-100 pb-4">{lang === 'hi' ? hi : en}</a>
             ))}
             <a href="https://play.google.com/store/apps/dev?id=4926136840256493221" target="_blank" rel="noopener noreferrer" onClick={() => { playUISound(); setIsOpen(false); }} className="tts-card mt-2 inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow-md">
-              <Play size={15} fill="currentColor" />{t('Play Store', 'प्ले स्टोर')}
+              <Play size={15} fill="currentColor" />{t('Play Store', 'à¤ªà¥à¤²à¥‡ à¤¸à¥à¤Ÿà¥‹à¤°')}
             </a>
           </motion.div>
         )}
@@ -925,13 +931,13 @@ const Hero = ({ rotateX, rotateY, isMobile }) => {
         <div onClick={playUISound} className="tts-card mb-5 inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-pink-500/25 bg-white/95 backdrop-blur-md text-pink-600 shadow-md cursor-pointer">
           <span className="text-xs md:text-sm font-bold uppercase tracking-wider">Kotlin / Jetpack Compose</span>
           <span className="w-2 h-2 rounded-full animate-pulse bg-cyan-500" />
-          <span className="hidden md:block text-xs md:text-sm font-bold uppercase tracking-wider text-slate-700">{t('Android Developer', 'एंड्रॉइड डेवलपर')}</span>
+          <span className="hidden md:block text-xs md:text-sm font-bold uppercase tracking-wider text-slate-700">{t('Android Developer', 'à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡ à¤¡à¥‡à¤µà¤²à¤ªà¤°')}</span>
         </div>
         <h1 className="tts-card text-[14vw] md:text-[8.6vw] leading-[0.88] tracking-tighter uppercase font-black flex flex-col items-start select-none cursor-pointer drop-shadow-[0_4px_18px_rgba(255,255,255,0.85)]">
-          <span className="sr-only">Ishan Mall — </span>
-          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#ffffff" color="text-slate-900">{t('ANDROID', 'एंड्रॉइड')}</Text3D>
-          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#e9d5ff" gradient="from-pink-500 via-purple-500 to-indigo-600">{t('DEVELOPER', 'डेवलपर')}</Text3D>
-          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#cffafe" gradient="from-cyan-400 via-blue-500 to-pink-500">{t('ENGINEER', 'इंजीनियर')}</Text3D>
+          <span className="sr-only">Ishan Mall â€” </span>
+          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#ffffff" color="text-slate-900">{t('ANDROID', 'à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡')}</Text3D>
+          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#e9d5ff" gradient="from-pink-500 via-purple-500 to-indigo-600">{t('DEVELOPER', 'à¤¡à¥‡à¤µà¤²à¤ªà¤°')}</Text3D>
+          <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#cffafe" gradient="from-cyan-400 via-blue-500 to-pink-500">{t('ENGINEER', 'à¤‡à¤‚à¤œà¥€à¤¨à¤¿à¤¯à¤°')}</Text3D>
         </h1>
       </motion.div>
     </section>
@@ -941,8 +947,8 @@ const Hero = ({ rotateX, rotateY, isMobile }) => {
 const Statistics = () => {
   const { t } = useContext(TranslationContext);
   const stats = [
-    [t('Projects', 'प्रोजेक्ट्स'), '29+'], [t('Web Platforms', 'वेब प्लेटफॉर्म'), '21+'],
-    [t('Technologies', 'तकनीकें'), '20+'], [t('Credentials', 'प्रमाणपत्र'), '20+'], [t('Features', 'विशेषताएं'), '100+'],
+    [t('Projects', 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿà¥à¤¸'), '29+'], [t('Web Platforms', 'à¤µà¥‡à¤¬ à¤ªà¥à¤²à¥‡à¤Ÿà¤«à¥‰à¤°à¥à¤®'), '21+'],
+    [t('Technologies', 'à¤¤à¤•à¤¨à¥€à¤•à¥‡à¤‚'), '20+'], [t('Credentials', 'à¤ªà¥à¤°à¤®à¤¾à¤£à¤ªà¤¤à¥à¤°'), '20+'], [t('Features', 'à¤µà¤¿à¤¶à¥‡à¤·à¤¤à¤¾à¤à¤‚'), '100+'],
   ];
   return (
     <section aria-label="Statistics" className="py-10 md:py-16 relative z-10 pointer-events-none">
@@ -966,22 +972,22 @@ const ProfileAndExperience = () => {
         <div className="lg:col-span-4">
           <div className="w-full max-w-sm mx-auto lg:mx-0 rounded-3xl overflow-hidden border shadow-xl p-2.5 bg-white/95 border-slate-200/80 sticky top-24">
             <div className="tts-card rounded-2xl overflow-hidden aspect-[4/5] relative bg-slate-200 cursor-pointer" onClick={playUISound}>
-              <img src={PROFILE_IMG} alt="Ishan Mall — Android Developer & Software Engineer" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={PROFILE_IMG} alt="Ishan Mall â€” Android Developer & Software Engineer" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/25 to-transparent" />
               <div className="absolute bottom-0 left-0 p-5 w-full space-y-2">
-                <Text3D as="h2" depth={3} className="text-2xl font-black" color="text-white" shadowColor="#1e293b">{t('Ishan Mall', 'ईशान मल्ल')}</Text3D>
-                <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><GraduationCap size={15} className="text-cyan-400 shrink-0" />{t('B.Tech CSE (2024-2027), AKTU', 'बी.टेक सीएसई (2024-2027), AKTU')}</p>
-                <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><Award size={15} className="text-pink-400 shrink-0" />{t('Class XII Science (2022)', 'कक्षा १२ विज्ञान (२०२२)')}</p>
-                <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><BookOpen size={15} className="text-blue-400 shrink-0" />{t('Class X (2020)', 'कक्षा १० (२०२०)')}</p>
+                <Text3D as="h2" depth={3} className="text-2xl font-black" color="text-white" shadowColor="#1e293b">{t('Ishan Mall', 'à¤ˆà¤¶à¤¾à¤¨ à¤®à¤²à¥à¤²')}</Text3D>
+                <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><GraduationCap size={15} className="text-cyan-400 shrink-0" />{t('B.Tech CSE (2024-2027), AKTU', 'à¤¬à¥€.à¤Ÿà¥‡à¤• à¤¸à¥€à¤à¤¸à¤ˆ (2024-2027), AKTU')}</p>
+                <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><Award size={15} className="text-pink-400 shrink-0" />{t('Class XII Science (2022)', 'à¤•à¤•à¥à¤·à¤¾ à¥§à¥¨ à¤µà¤¿à¤œà¥à¤žà¤¾à¤¨ (à¥¨à¥¦à¥¨à¥¨)')}</p>
+                <p className="text-slate-200 text-xs flex items-center gap-2 font-bold"><BookOpen size={15} className="text-blue-400 shrink-0" />{t('Class X (2020)', 'à¤•à¤•à¥à¤·à¤¾ à¥§à¥¦ (à¥¨à¥¦à¥¨à¥¦)')}</p>
               </div>
             </div>
           </div>
         </div>
         <div className="lg:col-span-8 lg:pl-4">
           <article onClick={playUISound} className="tts-card p-6 md:p-8 rounded-3xl border shadow-xl bg-white/95 backdrop-blur-md border-slate-200/80 text-slate-800 cursor-pointer">
-            <Text3D as="h2" id="heading-experience" depth={3} className="text-2xl font-black mb-3" gradient="from-slate-900 via-blue-900 to-slate-800" shadowColor="#93c5fd">{t('Professional Summary', 'व्यावसायिक सारांश')}</Text3D>
+            <Text3D as="h2" id="heading-experience" depth={3} className="text-2xl font-black mb-3" gradient="from-slate-900 via-blue-900 to-slate-800" shadowColor="#93c5fd">{t('Professional Summary', 'à¤µà¥à¤¯à¤¾à¤µà¤¸à¤¾à¤¯à¤¿à¤• à¤¸à¤¾à¤°à¤¾à¤‚à¤¶')}</Text3D>
             <p className="text-sm md:text-base font-medium leading-relaxed text-slate-700">
-              {t('Software engineer specializing in Android development (Kotlin, Jetpack Compose), modern web technologies (React, TypeScript, Three.js), and interactive 3D experiences. Experienced in scientific visualization, astrophysics simulations, multimedia systems, AI/ML, computer vision, and building scalable, high-performance applications.', 'Android डेवलपमेंट (Kotlin, Jetpack Compose), आधुनिक वेब टेक्नोलॉजी (React, TypeScript, Three.js) और इंटरैक्टिव 3D अनुभवों में विशेषज्ञता रखने वाले सॉफ्टवेयर इंजीनियर। वैज्ञानिक विज़ुअलाइज़ेशन, एस्ट्रोफिजिक्स सिमुलेशन, मल्टीमीडिया सिस्टम, AI/ML, कंप्यूटर विज़न और स्केलेबल, हाई-परफॉर्मेंस एप्लिकेशन डेवलपमेंट का अनुभव।')}
+              {t('Software engineer specializing in Android development (Kotlin, Jetpack Compose), modern web technologies (React, TypeScript, Three.js), and interactive 3D experiences. Experienced in scientific visualization, astrophysics simulations, multimedia systems, AI/ML, computer vision, and building scalable, high-performance applications.', 'Android à¤¡à¥‡à¤µà¤²à¤ªà¤®à¥‡à¤‚à¤Ÿ (Kotlin, Jetpack Compose), à¤†à¤§à¥à¤¨à¤¿à¤• à¤µà¥‡à¤¬ à¤Ÿà¥‡à¤•à¥à¤¨à¥‹à¤²à¥‰à¤œà¥€ (React, TypeScript, Three.js) à¤”à¤° à¤‡à¤‚à¤Ÿà¤°à¥ˆà¤•à¥à¤Ÿà¤¿à¤µ 3D à¤…à¤¨à¥à¤­à¤µà¥‹à¤‚ à¤®à¥‡à¤‚ à¤µà¤¿à¤¶à¥‡à¤·à¤œà¥à¤žà¤¤à¤¾ à¤°à¤–à¤¨à¥‡ à¤µà¤¾à¤²à¥‡ à¤¸à¥‰à¤«à¥à¤Ÿà¤µà¥‡à¤¯à¤° à¤‡à¤‚à¤œà¥€à¤¨à¤¿à¤¯à¤°à¥¤ à¤µà¥ˆà¤œà¥à¤žà¤¾à¤¨à¤¿à¤• à¤µà¤¿à¤œà¤¼à¥à¤…à¤²à¤¾à¤‡à¤œà¤¼à¥‡à¤¶à¤¨, à¤à¤¸à¥à¤Ÿà¥à¤°à¥‹à¤«à¤¿à¤œà¤¿à¤•à¥à¤¸ à¤¸à¤¿à¤®à¥à¤²à¥‡à¤¶à¤¨, à¤®à¤²à¥à¤Ÿà¥€à¤®à¥€à¤¡à¤¿à¤¯à¤¾ à¤¸à¤¿à¤¸à¥à¤Ÿà¤®, AI/ML, à¤•à¤‚à¤ªà¥à¤¯à¥‚à¤Ÿà¤° à¤µà¤¿à¤œà¤¼à¤¨ à¤”à¤° à¤¸à¥à¤•à¥‡à¤²à¥‡à¤¬à¤², à¤¹à¤¾à¤ˆ-à¤ªà¤°à¤«à¥‰à¤°à¥à¤®à¥‡à¤‚à¤¸ à¤à¤ªà¥à¤²à¤¿à¤•à¥‡à¤¶à¤¨ à¤¡à¥‡à¤µà¤²à¤ªà¤®à¥‡à¤‚à¤Ÿ à¤•à¤¾ à¤…à¤¨à¥à¤­à¤µà¥¤')}
             </p>
           </article>
         </div>
@@ -995,24 +1001,24 @@ const ProjectsSection = () => {
   const [search, setSearch] = useState('');
   const [cat, setCat] = useState('ALL');
   const filters = [
-    ['ALL', 'ALL'], ['Websites', t('Websites', 'वेबसाइटें')], ['Website Games', t('Website Games', 'वेबसाइट गेम्स')],
-    ['Android', t('Android', 'एंड्रॉइड')], ['Extensions', t('Extensions', 'एक्सटेंशन')],
+    ['ALL', 'ALL'], ['Websites', t('Websites', 'à¤µà¥‡à¤¬à¤¸à¤¾à¤‡à¤Ÿà¥‡à¤‚')], ['Website Games', t('Website Games', 'à¤µà¥‡à¤¬à¤¸à¤¾à¤‡à¤Ÿ à¤—à¥‡à¤®à¥à¤¸')],
+    ['Android', t('Android', 'à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡')], ['Extensions', t('Extensions', 'à¤à¤•à¥à¤¸à¤Ÿà¥‡à¤‚à¤¶à¤¨')],
   ];
-  const items = useMemo(() => PROJECTS.filter(([title, tag, category]) =>
-    (cat === 'ALL' || category === cat) && `${title} ${tag} ${category}`.toLowerCase().includes(search.toLowerCase())
+  const items = useMemo(() => PROJECTS.filter(([title, category]) =>
+    (cat === 'ALL' || category === cat) && `${title} ${category}`.toLowerCase().includes(search.toLowerCase())
   ), [cat, search]);
 
   return (
     <section id="projects" aria-labelledby="heading-projects" className="py-12 md:py-16 relative z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto">
         <div className="mb-5 inline-block bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md">
-          <Text3D as="h2" id="heading-projects" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Projects', 'प्रोजेक्ट्स')}</Text3D>
-          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Explore projects, applications, games, and extensions.', 'प्रोजेक्ट्स, एप्लिकेशन, गेम्स और एक्सटेंशन का अन्वेषण करें।')}</p>
+          <Text3D as="h2" id="heading-projects" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Projects', 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿà¥à¤¸')}</Text3D>
+          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Explore projects, applications, games, and extensions.', 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿà¥à¤¸, à¤à¤ªà¥à¤²à¤¿à¤•à¥‡à¤¶à¤¨, à¤—à¥‡à¤®à¥à¤¸ à¤”à¤° à¤à¤•à¥à¤¸à¤Ÿà¥‡à¤‚à¤¶à¤¨ à¤•à¤¾ à¤…à¤¨à¥à¤µà¥‡à¤·à¤£ à¤•à¤°à¥‡à¤‚à¥¤')}</p>
         </div>
 
         <div className="relative max-w-2xl mb-4 group">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-pink-500" size={18} />
-          <input type="text" aria-label="Search projects" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('Search projects...', 'प्रोजेक्ट्स खोजें...')} className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 shadow-md" />
+          <input type="text" aria-label="Search projects" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('Search projects...', 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿà¥à¤¸ à¤–à¥‹à¤œà¥‡à¤‚...')} className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-white/95 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm font-medium text-slate-900 shadow-md" />
         </div>
 
         <div className="flex flex-wrap gap-2 mb-5">
@@ -1024,7 +1030,7 @@ const ProjectsSection = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-          {items.length ? items.map(([title, tag, , iconName, iconColor, url]) => {
+          {items.length ? items.map(([title, category, iconName, iconColor, url]) => {
             const Icon = ICONS[iconName] || Globe;
             return (
               <a key={title} href={url} target="_blank" rel="noopener noreferrer" title={title} onClick={playUISound} className="tts-card flex items-center justify-between gap-2.5 p-3.5 rounded-2xl border shadow-md bg-white/95 hover:bg-white hover:-translate-y-0.5 transition-all border-slate-200/80 group">
@@ -1032,14 +1038,14 @@ const ProjectsSection = () => {
                   <div className="p-2 bg-slate-50 rounded-xl border border-slate-100 shrink-0"><Icon size={18} className={iconColor} /></div>
                   <div className="min-w-0">
                     <h3 className="text-sm font-black text-slate-900 truncate leading-tight">{title}</h3>
-                    <span className="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">{tag}</span>
+                    
                   </div>
                 </div>
                 <ArrowUpRight className="shrink-0 text-slate-400 group-hover:text-pink-500 transition-colors" size={17} />
               </a>
             );
           }) : (
-            <div className="col-span-full py-10 text-center bg-white/95 rounded-2xl border border-slate-200 text-slate-600 font-bold">{t('No results found', 'कोई परिणाम नहीं मिला')}</div>
+            <div className="col-span-full py-10 text-center bg-white/95 rounded-2xl border border-slate-200 text-slate-600 font-bold">{t('No results found', 'à¤•à¥‹à¤ˆ à¤ªà¤°à¤¿à¤£à¤¾à¤® à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¤¾')}</div>
           )}
         </div>
       </div>
@@ -1050,8 +1056,8 @@ const ProjectsSection = () => {
 const UnderConstructionSection = () => {
   const { t } = useContext(TranslationContext);
   const groups = [
-    { label: t('Mobile Applications', 'मोबाइल एप्लिकेशन'), icon: Smartphone, color: 'text-pink-500', items: [WIP_PROJECTS[0]] },
-    { label: t('Web Platforms', 'वेब प्लेटफॉर्म'), icon: Globe, color: 'text-blue-500', items: [WIP_PROJECTS[1]] },
+    { label: t('Mobile Applications', 'à¤®à¥‹à¤¬à¤¾à¤‡à¤² à¤à¤ªà¥à¤²à¤¿à¤•à¥‡à¤¶à¤¨'), icon: Smartphone, color: 'text-pink-500', items: [WIP_PROJECTS[0]] },
+    { label: t('Web Platforms', 'à¤µà¥‡à¤¬ à¤ªà¥à¤²à¥‡à¤Ÿà¤«à¥‰à¤°à¥à¤®'), icon: Globe, color: 'text-blue-500', items: [WIP_PROJECTS[1]] },
   ];
   return (
     <section id="lab" aria-labelledby="heading-lab" className="py-12 md:py-16 relative z-10 pointer-events-none">
@@ -1059,8 +1065,8 @@ const UnderConstructionSection = () => {
         <div className="tts-card mb-6 inline-flex items-center gap-3.5 bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md cursor-pointer" onClick={playUISound}>
           <div className="p-3 bg-[#fff9cc] rounded-xl border border-[#fce96a]"><Wrench size={24} className="text-[#d97706]" /></div>
           <div>
-            <h2 id="heading-lab" className="text-2xl md:text-3xl font-black text-slate-900">{t('In The Lab', 'प्रयोगशाला में')}</h2>
-            <p className="text-xs font-bold text-[#d97706]">{t('Work in Progress', 'प्रगतिरत कार्य')}</p>
+            <h2 id="heading-lab" className="text-2xl md:text-3xl font-black text-slate-900">{t('In The Lab', 'à¤ªà¥à¤°à¤¯à¥‹à¤—à¤¶à¤¾à¤²à¤¾ à¤®à¥‡à¤‚')}</h2>
+            <p className="text-xs font-bold text-[#d97706]">{t('Work in Progress', 'à¤ªà¥à¤°à¤—à¤¤à¤¿à¤°à¤¤ à¤•à¤¾à¤°à¥à¤¯')}</p>
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -1090,8 +1096,8 @@ const TrainingCertificationsSection = () => {
     <section id="training" aria-labelledby="heading-training" className="py-12 md:py-16 px-6 md:px-10 relative z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto pointer-events-auto">
         <div className="mb-8 inline-block bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md">
-          <Text3D as="h2" id="heading-training" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Training & Certifications', 'प्रशिक्षण और प्रमाणपत्र')}</Text3D>
-          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Professional development, specialized training, and foundational knowledge.', 'व्यावसायिक विकास, विशेष प्रशिक्षण और मूलभूत ज्ञान।')}</p>
+          <Text3D as="h2" id="heading-training" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Training & Certifications', 'à¤ªà¥à¤°à¤¶à¤¿à¤•à¥à¤·à¤£ à¤”à¤° à¤ªà¥à¤°à¤®à¤¾à¤£à¤ªà¤¤à¥à¤°')}</Text3D>
+          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Professional development, specialized training, and foundational knowledge.', 'à¤µà¥à¤¯à¤¾à¤µà¤¸à¤¾à¤¯à¤¿à¤• à¤µà¤¿à¤•à¤¾à¤¸, à¤µà¤¿à¤¶à¥‡à¤· à¤ªà¥à¤°à¤¶à¤¿à¤•à¥à¤·à¤£ à¤”à¤° à¤®à¥‚à¤²à¤­à¥‚à¤¤ à¤œà¥à¤žà¤¾à¤¨à¥¤')}</p>
         </div>
         <div className="space-y-8">
           {TRAINING.map(({ org, icon: Icon, color, courses }) => (
@@ -1103,7 +1109,7 @@ const TrainingCertificationsSection = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pl-4 border-l-2 border-white/80 ml-5">
                 {courses.map(([en, hi]) => (
                   <article key={en} onClick={playUISound} className="tts-card p-3.5 border rounded-2xl shadow-md border-slate-200/80 bg-white/95 hover:bg-white cursor-pointer flex items-start gap-2">
-                    <span aria-hidden="true" className="text-pink-500 font-black text-xs mt-0.5">✦</span>
+                    <span aria-hidden="true" className="text-pink-500 font-black text-xs mt-0.5">âœ¦</span>
                     <p className="text-xs md:text-sm font-semibold text-slate-800 leading-snug">{t(en, hi)}</p>
                   </article>
                 ))}
@@ -1158,9 +1164,9 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto pt-8 pointer-events-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-start">
           <div className="lg:col-span-7 p-6 rounded-2xl border shadow-lg bg-white/95 backdrop-blur-md border-slate-200/80 space-y-3.5">
-            <Text3D as="h2" id="heading-contact" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t("Let's build something exceptional.", 'आइए कुछ असाधारण बनाएं।')}</Text3D>
+            <Text3D as="h2" id="heading-contact" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t("Let's build something exceptional.", 'à¤†à¤‡à¤ à¤•à¥à¤› à¤…à¤¸à¤¾à¤§à¤¾à¤°à¤£ à¤¬à¤¨à¤¾à¤à¤‚à¥¤')}</Text3D>
             <p className="tts-card text-sm text-slate-600 font-medium max-w-md leading-relaxed cursor-pointer" onClick={playUISound}>
-              {t('Open to freelance projects, internships, and full-time roles in Android (Kotlin, Jetpack Compose) and 3D Web (React, Three.js, Firebase). Reach out to discuss your next build.', 'Android (Kotlin, Jetpack Compose) और 3D Web (React, Three.js, Firebase) में फ्रीलांस प्रोजेक्ट्स, इंटर्नशिप और फुल-टाइम अवसरों के लिए उपलब्ध। अपने अगले प्रोजेक्ट पर चर्चा के लिए संपर्क करें।')}
+              {t('Open to freelance projects, internships, and full-time roles in Android (Kotlin, Jetpack Compose) and 3D Web (React, Three.js, Firebase). Reach out to discuss your next build.', 'Android (Kotlin, Jetpack Compose) à¤”à¤° 3D Web (React, Three.js, Firebase) à¤®à¥‡à¤‚ à¤«à¥à¤°à¥€à¤²à¤¾à¤‚à¤¸ à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿà¥à¤¸, à¤‡à¤‚à¤Ÿà¤°à¥à¤¨à¤¶à¤¿à¤ª à¤”à¤° à¤«à¥à¤²-à¤Ÿà¤¾à¤‡à¤® à¤…à¤µà¤¸à¤°à¥‹à¤‚ à¤•à¥‡ à¤²à¤¿à¤ à¤‰à¤ªà¤²à¤¬à¥à¤§à¥¤ à¤…à¤ªà¤¨à¥‡ à¤…à¤—à¤²à¥‡ à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿ à¤ªà¤° à¤šà¤°à¥à¤šà¤¾ à¤•à¥‡ à¤²à¤¿à¤ à¤¸à¤‚à¤ªà¤°à¥à¤• à¤•à¤°à¥‡à¤‚à¥¤')}
             </p>
             <a href="mailto:ishanmall789@gmail.com" onClick={playUISound} className="tts-card inline-flex items-center gap-2 text-base md:text-lg font-bold text-slate-900 hover:text-pink-600 group">
               <Mail size={18} className="text-pink-500" />ishanmall789@gmail.com<ArrowUpRight size={18} className="text-pink-500 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
@@ -1168,24 +1174,24 @@ const Footer = () => {
           </div>
           <div className="lg:col-span-5">
             <div className="p-5 rounded-2xl border shadow-lg bg-white/95 backdrop-blur-md border-slate-200/80">
-              <h3 className="tts-card text-base font-black text-slate-900 mb-3 flex items-center gap-2"><Send size={15} className="text-cyan-500" />{t('Send Direct Inquiry', 'सीधी पूछताछ भेजें')}</h3>
+              <h3 className="tts-card text-base font-black text-slate-900 mb-3 flex items-center gap-2"><Send size={15} className="text-cyan-500" />{t('Send Direct Inquiry', 'à¤¸à¥€à¤§à¥€ à¤ªà¥‚à¤›à¤¤à¤¾à¤› à¤­à¥‡à¤œà¥‡à¤‚')}</h3>
               {status === 'sent' ? (
-                <div className="tts-card p-3.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 text-sm font-bold flex items-center gap-2"><CheckCircle2 size={17} />{t('Message sent! I will get back to you soon.', 'संदेश भेज दिया गया है! मैं जल्द ही उत्तर दूँगा।')}</div>
+                <div className="tts-card p-3.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 text-sm font-bold flex items-center gap-2"><CheckCircle2 size={17} />{t('Message sent! I will get back to you soon.', 'à¤¸à¤‚à¤¦à¥‡à¤¶ à¤­à¥‡à¤œ à¤¦à¤¿à¤¯à¤¾ à¤—à¤¯à¤¾ à¤¹à¥ˆ! à¤®à¥ˆà¤‚ à¤œà¤²à¥à¤¦ à¤¹à¥€ à¤‰à¤¤à¥à¤¤à¤° à¤¦à¥‚à¤à¤—à¤¾à¥¤')}</div>
               ) : (
                 <form onSubmit={onSubmit} className="space-y-2.5">
-                  <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('Your Name', 'आपका नाम')} className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm text-slate-900" />
-                  <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={t('Email Address', 'ईमेल पता')} className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm text-slate-900" />
-                  <textarea rows={2} required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t('Project Brief...', 'प्रोजेक्ट संक्षिप्त...')} className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm text-slate-900 resize-none" />
+                  <input type="text" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder={t('Your Name', 'à¤†à¤ªà¤•à¤¾ à¤¨à¤¾à¤®')} className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm text-slate-900" />
+                  <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={t('Email Address', 'à¤ˆà¤®à¥‡à¤² à¤ªà¤¤à¤¾')} className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm text-slate-900" />
+                  <textarea rows={2} required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t('Project Brief...', 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿ à¤¸à¤‚à¤•à¥à¤·à¤¿à¤ªà¥à¤¤...')} className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-pink-500 text-sm text-slate-900 resize-none" />
                   {status === 'error' && (
                     <p className="text-xs font-semibold text-rose-600">
-                      {t('Could not send automatically. ', 'स्वतः भेजा नहीं जा सका। ')}
+                      {t('Could not send automatically. ', 'à¤¸à¥à¤µà¤¤à¤ƒ à¤­à¥‡à¤œà¤¾ à¤¨à¤¹à¥€à¤‚ à¤œà¤¾ à¤¸à¤•à¤¾à¥¤ ')}
                       <a href={`mailto:ishanmall789@gmail.com?subject=Portfolio%20Inquiry&body=${encodeURIComponent(form.message)}`} className="underline">
-                        {t('Email directly', 'सीधे ईमेल करें')}
+                        {t('Email directly', 'à¤¸à¥€à¤§à¥‡ à¤ˆà¤®à¥‡à¤² à¤•à¤°à¥‡à¤‚')}
                       </a>
                     </p>
                   )}
                   <button type="submit" disabled={status === 'sending'} className="tts-card w-full py-2.5 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 via-pink-500 to-blue-500 shadow-md text-sm disabled:opacity-60">
-                    {status === 'sending' ? t('Sending...', 'भेजा जा रहा है...') : t('Submit Project Request', 'प्रोजेक्ट अनुरोध सबमिट करें')}
+                    {status === 'sending' ? t('Sending...', 'à¤­à¥‡à¤œà¤¾ à¤œà¤¾ à¤°à¤¹à¤¾ à¤¹à¥ˆ...') : t('Submit Project Request', 'à¤ªà¥à¤°à¥‹à¤œà¥‡à¤•à¥à¤Ÿ à¤…à¤¨à¥à¤°à¥‹à¤§ à¤¸à¤¬à¤®à¤¿à¤Ÿ à¤•à¤°à¥‡à¤‚')}
                   </button>
                 </form>
               )}
@@ -1198,7 +1204,7 @@ const Footer = () => {
               <a key={label} href={url} target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border font-bold bg-slate-50 border-slate-200 text-slate-700 text-xs hover:bg-white"><Icon size={14} />{label}</a>
             ))}
           </div>
-          <p className="tts-card text-xs font-mono font-bold text-slate-600">&copy; {new Date().getFullYear()} Ishan Mall — Gorakhpur, UP, India.</p>
+          <p className="tts-card text-xs font-mono font-bold text-slate-600">&copy; {new Date().getFullYear()} Ishan Mall â€” Gorakhpur, UP, India.</p>
         </div>
       </div>
     </footer>
@@ -1248,7 +1254,7 @@ export default function App() {
       const el = e.target.closest('.tts-card') || a || e.target;
       const clone = el.cloneNode(true);
       clone.querySelectorAll('[aria-hidden="true"], .no-tts').forEach((n) => n.remove());
-      const txt = (clone.textContent || '').replace(/[✦•]/g, '').trim();
+      const txt = (clone.textContent || '').replace(/[âœ¦â€¢]/g, '').trim();
       if (txt && txt.length < 2500) {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(txt);
@@ -1281,7 +1287,7 @@ export default function App() {
             {pendingLink && voiceEnabled && (
               <motion.div initial={{ opacity: 0, y: 40, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} exit={{ opacity: 0, y: 40, x: '-50%' }} className="fixed bottom-8 left-1/2 z-[100] bg-gradient-to-r from-pink-500 to-purple-600 text-white px-5 py-3 rounded-full font-bold shadow-2xl flex items-center gap-2.5 pointer-events-none">
                 <Volume2 size={18} className="animate-pulse" />
-                <span className="text-sm">{lang === 'hi' ? 'लिंक खोलने के लिए फिर से टैप करें' : 'Tap again to open link'}</span>
+                <span className="text-sm">{lang === 'hi' ? 'à¤²à¤¿à¤‚à¤• à¤–à¥‹à¤²à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤«à¤¿à¤° à¤¸à¥‡ à¤Ÿà¥ˆà¤ª à¤•à¤°à¥‡à¤‚' : 'Tap again to open link'}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -1290,3 +1296,4 @@ export default function App() {
     </TranslationContext.Provider>
   );
 }
+
