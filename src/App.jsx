@@ -25,7 +25,7 @@ const PROJECTS = [
   ['Gaystiny', 'Websites', 'SmilePlus', 'text-yellow-500', 'https://gaystiny-a5016.web.app/'],
   ['Mandir Dharshan', 'Websites', 'Globe', 'text-orange-500', 'https://mandir-dharshan.web.app/'],
   ['Who Is God?', 'Websites', 'BookOpen', 'text-amber-500', 'https://who-is-god.web.app/'],
-  ['Dinosaur', 'Website Games', 'Globe', 'text-green-500', 'https://dinosaur-8f282.web.app/'],
+  ['3D Dinosaur Game', 'Website Games', 'Globe', 'text-green-500', 'https://dinosaur-8f282.web.app/'],
 
   ['3D Ludo Game', 'Website Games', 'Gamepad2', 'text-emerald-500', 'https://ludo-bf2b4.web.app/'],
   ['3D Carrom Game', 'Website Games', 'Gamepad2', 'text-amber-500', 'https://carrom-9315f.web.app/'],
