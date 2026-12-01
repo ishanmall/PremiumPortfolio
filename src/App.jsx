@@ -928,11 +928,6 @@ const Hero = ({ rotateX, rotateY, isMobile }) => {
   return (
     <section aria-label="Hero" className="h-[100svh] flex flex-col justify-center p-6 md:p-10 relative z-10 perspective-[1200px] pointer-events-none">
       <motion.div style={{ rotateX: isMobile ? 0 : rotateX, rotateY: isMobile ? 0 : rotateY }} className="w-full max-w-7xl mx-auto pointer-events-auto mt-16 md:mt-20 will-change-transform">
-        <div onClick={playUISound} className="tts-card mb-5 inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-pink-500/25 bg-white/95 backdrop-blur-md text-pink-600 shadow-md cursor-pointer">
-          <span className="text-xs md:text-sm font-bold uppercase tracking-wider">Kotlin / Jetpack Compose</span>
-          <span className="w-2 h-2 rounded-full animate-pulse bg-cyan-500" />
-          <span className="hidden md:block text-xs md:text-sm font-bold uppercase tracking-wider text-slate-700">{t('Android Developer', 'à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡ à¤¡à¥‡à¤µà¤²à¤ªà¤°')}</span>
-        </div>
         <h1 className="tts-card text-[14vw] md:text-[8.6vw] leading-[0.88] tracking-tighter uppercase font-black flex flex-col items-start select-none cursor-pointer drop-shadow-[0_4px_18px_rgba(255,255,255,0.85)]">
           <span className="sr-only">Ishan Mall â€” </span>
           <Text3D depth={isMobile ? 3 : 6} isMobile={isMobile} shadowColor="#ffffff" color="text-slate-900">{t('ANDROID', 'à¤à¤‚à¤¡à¥à¤°à¥‰à¤‡à¤¡')}</Text3D>
@@ -1277,7 +1272,7 @@ export default function App() {
           <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} />
           <Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} scrollYProgress={scrollYProgress} />
           <Hero rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} />
-          <Statistics />
+
           <ProfileAndExperience />
           <ProjectsSection />
           <UnderConstructionSection />
@@ -1296,4 +1291,5 @@ export default function App() {
     </TranslationContext.Provider>
   );
 }
+
 
