@@ -1111,7 +1111,7 @@ const TrainingCertificationsSection = () => {
 const SHLOKA_AUDIO = '/shloka.mpeg';
 
 const ShlokaTicker = ({ voiceEnabled }) => {
-  const { lang, t } = useContext(TranslationContext);
+  const { lang } = useContext(TranslationContext);
   const audioRef = useRef(null);
 
   useEffect(() => {
@@ -1155,13 +1155,6 @@ const ShlokaTicker = ({ voiceEnabled }) => {
       ? 'यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥ परित्राणाय साधूनां विनाशाय च दुष्कृताम् । धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥'
       : 'Yadā yadā hi dharmasya glānir bhavati bhārata, abhyutthānam adharmasya tadātmānaṁ sṛjāmy aham. Paritrāṇāya sādhūnāṁ vināśāya ca duṣkṛtām, dharmasaṁsthāpanārthāya sambhavāmi yuge yuge.';
 
-  const meaningLine = t(
-    'Whenever righteousness declines and unrighteousness rises, the Divine manifests across ages to protect the virtuous, overcome evil, and re-establish dharma.',
-    'जब-जब धर्म की हानि और अधर्म की वृद्धि होती है, तब-तब सज्जनों की रक्षा, दुष्कर्मियों के विनाश और धर्म की पुनः स्थापना के लिए ईश्वर प्रत्येक युग में अवतार लेते हैं।'
-  );
-
-  const tickerText = `${t('Shrimad Bhagavad Gita • 4.7–4.8', 'श्रीमद्भगवद्गीता • ४.७–४.८')}  ✦  ${shlokaLine}  ✦  ${meaningLine}`;
-
   return (
     <div
       onClick={handleShlokaClick}
@@ -1172,13 +1165,13 @@ const ShlokaTicker = ({ voiceEnabled }) => {
     >
       <motion.div
         animate={{ x: ['0%', '-50%'] }}
-        transition={{ repeat: Infinity, ease: 'linear', duration: 36 }}
+        transition={{ repeat: Infinity, ease: 'linear', duration: 24 }}
         className="flex w-max whitespace-nowrap will-change-transform"
       >
         {[0, 1].map((idx) => (
           <div key={idx} className="flex items-center gap-3 pr-12 text-xs md:text-sm font-black text-slate-900">
             <BookOpen size={15} className="text-pink-500 shrink-0" />
-            <span>{tickerText}</span>
+            <span>{shlokaLine}</span>
           </div>
         ))}
       </motion.div>
