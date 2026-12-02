@@ -1041,7 +1041,6 @@ const ProjectsSection = () => {
     </section>
   );
 };
-
 const UnderConstructionSection = () => {
   const { t } = useContext(TranslationContext);
   const groups = [
@@ -1062,12 +1061,9 @@ const UnderConstructionSection = () => {
           {groups.map(({ label, icon: Icon, color, items }) => (
             <div key={label} className="space-y-2.5">
               <h3 className="tts-card inline-flex items-center gap-2 text-sm font-black text-slate-800 bg-white/95 px-3.5 py-1.5 rounded-xl border border-slate-200/80 shadow-sm"><Icon size={16} className={color} />{label}</h3>
-              {items.map(([title, tag, url]) => (
+              {items.map(([title, , url]) => (
                 <a key={title} href={url} target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center justify-between p-4 rounded-2xl border shadow-md bg-white/95 border-slate-200/80 hover:bg-white group">
-                  <div>
-                    <span className="block text-sm md:text-base font-black text-slate-900">{title}</span>
-                    <span className="block text-xs font-semibold text-slate-500 mt-0.5">{tag}</span>
-                  </div>
+                  <span className="block text-sm md:text-base font-black text-slate-900">{title}</span>
                   <ArrowUpRight size={18} className="text-slate-400 group-hover:text-pink-500" />
                 </a>
               ))}
@@ -1146,6 +1142,8 @@ const Footer = () => {
     ['LinkedIn', Briefcase, 'https://www.linkedin.com/in/ishan-mall-4b20ab296/'],
     ['YouTube', Tv, 'https://www.youtube.com/@ishanmall9527'],
     ['Credly', Award, 'https://www.credly.com/users/ishan-mall/'],
+    ['Google Developer Profile', Camera, 'https://me.developers.google.com/u/114187295149454370660'],
+    ['Google Play Store', Play, 'https://play.google.com/store/apps/dev?id=4926136840256493221'],
   ];
 
   return (
