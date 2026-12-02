@@ -2,7 +2,7 @@
 import { motion, useScroll, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
-import { ArrowUpRight, Code2, Play, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2, VolumeX, Languages, SmilePlus, Puzzle, Gamepad2 } from 'lucide-react';
+import { ArrowUpRight, Code2, Play, Pause, Upload, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2, VolumeX, Languages, SmilePlus, Puzzle, Gamepad2 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, useProgress } from '@react-three/drei';
@@ -1041,6 +1041,7 @@ const ProjectsSection = () => {
     </section>
   );
 };
+
 const UnderConstructionSection = () => {
   const { t } = useContext(TranslationContext);
   const groups = [
@@ -1101,6 +1102,153 @@ const TrainingCertificationsSection = () => {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const SHLOKA_AUDIO = '/shloka.mpeg';
+
+const ShlokaSection = ({ voiceEnabled }) => {
+  const { lang, t } = useContext(TranslationContext);
+  const audioRef = useRef(null);
+  const fileInputRef = useRef(null);
+  const objectUrlRef = useRef(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [audioSrc, setAudioSrc] = useState(SHLOKA_AUDIO);
+  const [audioName, setAudioName] = useState('shloka.mpeg');
+
+  useEffect(() => {
+    const audio = new Audio(audioSrc);
+    audioRef.current = audio;
+    const onEnded = () => setIsPlaying(false);
+    const onStop = () => {
+      audio.pause();
+      setIsPlaying(false);
+    };
+    audio.addEventListener('ended', onEnded);
+    window.addEventListener('stop-shloka', onStop);
+    return () => {
+      audio.pause();
+      audio.removeEventListener('ended', onEnded);
+      window.removeEventListener('stop-shloka', onStop);
+    };
+  }, [audioSrc]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (voiceEnabled) {
+      window.speechSynthesis?.cancel();
+      audio.currentTime = 0;
+      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  }, [voiceEnabled, audioSrc]);
+
+  useEffect(() => () => {
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+  }, []);
+
+  const toggleAudio = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    window.speechSynthesis?.cancel();
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
+    }
+  };
+
+  const handleUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    const url = URL.createObjectURL(file);
+    objectUrlRef.current = url;
+    setAudioSrc(url);
+    setAudioName(file.name);
+    setIsPlaying(false);
+  };
+
+  return (
+    <section aria-label="Bhagavad Gita Shloka" className="py-6 md:py-10 px-6 md:px-10 relative z-10 pointer-events-none">
+      <div className="max-w-4xl mx-auto pointer-events-auto">
+        <div
+          onClick={toggleAudio}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleAudio()}
+          className="no-tts p-6 md:p-8 rounded-3xl border border-amber-300/80 bg-white/95 backdrop-blur-md shadow-xl hover:bg-white transition-all cursor-pointer text-center space-y-4 group"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-amber-500/10 text-amber-700 border border-amber-400/30">
+              <BookOpen className="text-amber-600" size={14} />
+              {t('Shrimad Bhagavad Gita • 4.7–4.8', 'श्रीमद्भगवद्गीता • ४.७–४.८')}
+            </span>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  fileInputRef.current?.click();
+                }}
+                title={t('Upload MPEG Audio', 'MPEG ऑडियो अपलोड करें')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors"
+              >
+                <Upload size={13} />
+                <span className="hidden sm:inline max-w-[110px] truncate">{audioName}</span>
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".mpeg,.mpg,.mp3,audio/mpeg,audio/*"
+                onChange={handleUpload}
+                className="hidden"
+              />
+
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-amber-500 to-orange-600 shadow-sm">
+                {isPlaying ? <Pause fill="currentColor" size={13} /> : <Play fill="currentColor" size={13} />}
+                {isPlaying ? t('Pause Audio', 'रोकें') : t('Listen Shloka', 'श्लोक सुनें')}
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-3 pt-1">
+            <p className="text-lg md:text-2xl font-black text-slate-900 leading-relaxed">
+              यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।<br />
+              अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥<br />
+              परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।<br />
+              धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥
+            </p>
+
+            {lang === 'en' && (
+              <p className="text-xs md:text-sm font-semibold italic text-slate-600 leading-relaxed">
+                Yadā yadā hi dharmasya glānir bhavati bhārata,<br />
+                abhyutthānam adharmasya tadātmānaṁ sṛjāmy aham.<br />
+                Paritrāṇāya sādhūnāṁ vināśāya ca duṣkṛtām,<br />
+                dharmasaṁsthāpanārthāya sambhavāmi yuge yuge.
+              </p>
+            )}
+          </div>
+
+          <p className="text-xs md:text-sm font-medium text-slate-600 pt-1">
+            {t(
+              'Whenever righteousness declines and unrighteousness rises, the Divine manifests across ages to protect the virtuous, overcome evil, and re-establish dharma.',
+              'जब-जब धर्म की हानि और अधर्म की वृद्धि होती है, तब-तब सज्जनों की रक्षा, दुष्कर्मियों के विनाश और धर्म की पुनः स्थापना के लिए ईश्वर प्रत्येक युग में अवतार लेते हैं।'
+            )}
+          </p>
         </div>
       </div>
     </section>
@@ -1243,6 +1391,7 @@ export default function App() {
       clone.querySelectorAll('[aria-hidden="true"], .no-tts').forEach((n) => n.remove());
       const txt = (clone.textContent || '').replace(/[✦•]/g, '').trim();
       if (txt && txt.length < 2500) {
+        window.dispatchEvent(new Event('stop-shloka'));
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(txt);
         u.lang = lang === 'hi' ? 'hi-IN' : 'en-US';
@@ -1268,6 +1417,7 @@ export default function App() {
           <ProjectsSection />
           <UnderConstructionSection />
           <TrainingCertificationsSection />
+          <ShlokaSection voiceEnabled={voiceEnabled} />
           <Footer />
           <AnimatePresence>
             {pendingLink && voiceEnabled && (
