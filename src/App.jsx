@@ -2,7 +2,7 @@
 import { motion, useScroll, useMotionValue, useSpring, useTransform, useReducedMotion, AnimatePresence } from 'framer-motion';
 import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
-import { ArrowUpRight, Code2, Play, Pause, Upload, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2, VolumeX, Languages, SmilePlus, Puzzle, Gamepad2 } from 'lucide-react';
+import { ArrowUpRight, Code2, Play, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2, VolumeX, Languages, SmilePlus, Puzzle, Gamepad2 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, useProgress } from '@react-three/drei';
@@ -1110,24 +1110,20 @@ const TrainingCertificationsSection = () => {
 
 const SHLOKA_AUDIO = '/shloka.mpeg';
 
-const ShlokaSection = ({ voiceEnabled }) => {
+const ShlokaTicker = ({ voiceEnabled }) => {
   const { lang, t } = useContext(TranslationContext);
   const audioRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const audio = new Audio(SHLOKA_AUDIO);
     audioRef.current = audio;
-    const onEnded = () => setIsPlaying(false);
     const onStop = () => {
       audio.pause();
-      setIsPlaying(false);
+      audio.currentTime = 0;
     };
-    audio.addEventListener('ended', onEnded);
     window.addEventListener('stop-shloka', onStop);
     return () => {
       audio.pause();
-      audio.removeEventListener('ended', onEnded);
       window.removeEventListener('stop-shloka', onStop);
     };
   }, []);
@@ -1135,110 +1131,98 @@ const ShlokaSection = ({ voiceEnabled }) => {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    if (voiceEnabled) {
-      window.speechSynthesis?.cancel();
-      audio.currentTime = 0;
-      audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
-    } else {
+    if (!voiceEnabled) {
       audio.pause();
-      setIsPlaying(false);
+      audio.currentTime = 0;
     }
   }, [voiceEnabled]);
 
-  const toggleAudio = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  const handleShlokaClick = () => {
     playUISound();
+    const audio = audioRef.current;
+    if (!voiceEnabled || !audio) return;
     window.speechSynthesis?.cancel();
-    if (isPlaying) {
+    if (!audio.paused) {
       audio.pause();
-      setIsPlaying(false);
     } else {
-      try {
-        await audio.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
     }
   };
 
+  const shlokaLine =
+    lang === 'hi'
+      ? 'यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥ परित्राणाय साधूनां विनाशाय च दुष्कृताम् । धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥'
+      : 'Yadā yadā hi dharmasya glānir bhavati bhārata, abhyutthānam adharmasya tadātmānaṁ sṛjāmy aham. Paritrāṇāya sādhūnāṁ vināśāya ca duṣkṛtām, dharmasaṁsthāpanārthāya sambhavāmi yuge yuge.';
+
+  const meaningLine = t(
+    'Whenever righteousness declines and unrighteousness rises, the Divine manifests across ages to protect the virtuous, overcome evil, and re-establish dharma.',
+    'जब-जब धर्म की हानि और अधर्म की वृद्धि होती है, तब-तब सज्जनों की रक्षा, दुष्कर्मियों के विनाश और धर्म की पुनः स्थापना के लिए ईश्वर प्रत्येक युग में अवतार लेते हैं।'
+  );
+
+  const tickerText = `${t('Shrimad Bhagavad Gita • 4.7–4.8', 'श्रीमद्भगवद्गीता • ४.७–४.८')}  ✦  ${shlokaLine}  ✦  ${meaningLine}`;
+
   return (
-    <section aria-label="Bhagavad Gita Shloka" className="py-12 md:py-16 px-6 md:px-10 relative z-10 pointer-events-none">
-      <div className="max-w-7xl mx-auto pointer-events-auto">
-        <div
-          onClick={toggleAudio}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && toggleAudio()}
-          className="no-tts p-6 md:p-8 rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-md shadow-xl hover:bg-white transition-all cursor-pointer space-y-5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center gap-2.5">
-              <div className="p-2 bg-slate-50 rounded-xl border border-slate-100">
-                <BookOpen size={18} className="text-pink-500" />
-              </div>
-              <Text3D as="h2" depth={3} className="text-xl md:text-2xl font-black tracking-tight" gradient="from-slate-900 via-blue-900 to-slate-800" shadowColor="#93c5fd">
-                {t('Shrimad Bhagavad Gita • 4.7–4.8', 'श्रीमद्भगवद्गीता • ४.७–४.८')}
-              </Text3D>
-            </div>
-
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow-md">
-              {isPlaying ? <Pause fill="currentColor" size={13} /> : <Play fill="currentColor" size={13} />}
-              {isPlaying ? t('Pause', 'रोकें') : t('Listen', 'सुनें')}
-            </span>
+    <div
+      onClick={handleShlokaClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleShlokaClick()}
+      className="no-tts w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 hover:bg-white backdrop-blur-md py-3 shadow-md my-6 cursor-pointer transition-colors"
+    >
+      <motion.div
+        animate={{ x: ['0%', '-50%'] }}
+        transition={{ repeat: Infinity, ease: 'linear', duration: 36 }}
+        className="flex w-max whitespace-nowrap will-change-transform"
+      >
+        {[0, 1].map((idx) => (
+          <div key={idx} className="flex items-center gap-3 pr-12 text-xs md:text-sm font-black text-slate-900">
+            <BookOpen size={15} className="text-pink-500 shrink-0" />
+            <span>{tickerText}</span>
           </div>
-
-          <p className="text-lg md:text-2xl font-black text-slate-900 leading-relaxed text-center">
-            {lang === 'hi' ? (
-              <>
-                यदा यदा हि धर्मस्य ग्लानिर्भवति भारत ।<br />
-                अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥<br />
-                परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।<br />
-                धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥
-              </>
-            ) : (
-              <>
-                Yadā yadā hi dharmasya glānir bhavati bhārata,<br />
-                abhyutthānam adharmasya tadātmānaṁ sṛjāmy aham.<br />
-                Paritrāṇāya sādhūnāṁ vināśāya ca duṣkṛtām,<br />
-                dharmasaṁsthāpanārthāya sambhavāmi yuge yuge.
-              </>
-            )}
-          </p>
-        </div>
-      </div>
-    </section>
+        ))}
+      </motion.div>
+    </div>
   );
 };
 
-const Footer = () => {
+const Footer = ({ voiceEnabled }) => {
   const { t } = useContext(TranslationContext);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [status, setStatus] = useState('idle');
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (status === 'sending') return;
     playUISound();
     setStatus('sending');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
       const res = await fetch('https://formsubmit.co/ajax/ishanmall789@gmail.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           name: form.name,
           email: form.email,
           message: form.message,
           _subject: `Portfolio Inquiry from ${form.name}`,
           _template: 'table',
+          _captcha: 'false',
         }),
       });
-      if (!res.ok) throw new Error('Request failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Request failed');
+      }
       setStatus('sent');
       setForm({ name: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
     } catch {
       setStatus('error');
+    } finally {
+      clearTimeout(timer);
     }
   };
 
@@ -1254,7 +1238,7 @@ const Footer = () => {
   return (
     <footer id="contact" aria-labelledby="heading-contact" className="relative pt-12 md:pt-16 pb-6 px-6 md:px-10 z-10 pointer-events-none">
       <div className="max-w-7xl mx-auto pt-8 pointer-events-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 p-6 rounded-2xl border shadow-lg bg-white/95 backdrop-blur-md border-slate-200/80 space-y-3.5">
             <Text3D as="h2" id="heading-contact" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t("Let's build something exceptional.", 'आइए कुछ असाधारण बनाएं।')}</Text3D>
             <p className="tts-card text-sm text-slate-600 font-medium max-w-md leading-relaxed cursor-pointer" onClick={playUISound}>
@@ -1290,6 +1274,9 @@ const Footer = () => {
             </div>
           </div>
         </div>
+
+        <ShlokaTicker voiceEnabled={voiceEnabled} />
+
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-md">
           <div className="flex flex-wrap gap-2">
             {socials.map(([label, Icon, url]) => (
@@ -1374,8 +1361,7 @@ export default function App() {
           <ProjectsSection />
           <UnderConstructionSection />
           <TrainingCertificationsSection />
-          <ShlokaSection voiceEnabled={voiceEnabled} />
-          <Footer />
+          <Footer voiceEnabled={voiceEnabled} />
           <AnimatePresence>
             {pendingLink && voiceEnabled && (
               <motion.div initial={{ opacity: 0, y: 40, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} exit={{ opacity: 0, y: 40, x: '-50%' }} className="fixed bottom-8 left-1/2 z-[100] bg-gradient-to-r from-pink-500 to-purple-600 text-white px-5 py-3 rounded-full font-bold shadow-2xl flex items-center gap-2.5 pointer-events-none">
