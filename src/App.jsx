@@ -7,7 +7,7 @@ import {
   Menu, X, Smartphone, Layers, CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit,
   MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2, VolumeX, Languages,
   SmilePlus, Puzzle, Gamepad2, Sun, Sunset, Moon, Download, Palette, Video, Gauge,
-  Cpu, Cloud, Compass, ExternalLink, Info, Star, Car,
+  ExternalLink, Info, Car, Waves,
 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -16,12 +16,11 @@ import { useGLTF, useProgress, Environment, Lightformer, OrbitControls } from '@
 const SITE_URL = 'https://portfolio-b1973.web.app';
 const PROFILE_IMG = '/isha.ndisha_1785611777_3954320607764516452_77465641188.webp';
 
-// Optional resume fields (leave blank to omit cleanly on PDF)
 const RESUME_CONFIG = {
-  phone: '', // e.g. '+91-9876543210'
-  cgpa: '', // e.g. '8.45 / 10'
-  schoolXII: '', // e.g. 'Your XII School Name'
-  schoolX: '', // e.g. 'Your X School Name'
+  phone: '',
+  cgpa: '',
+  schoolXII: '',
+  schoolX: '',
 };
 
 const CAR_CANDIDATES = [
@@ -43,7 +42,7 @@ const OPTIONAL_MODELS = {
   drone: '/drone.glb',
   airship: '/airship.glb',
 };
-const ICONS = { Camera, Globe, Layers, BookOpen, Smartphone, Orbit, MonitorSmartphone, SmilePlus, Gamepad2, Puzzle };
+const ICONS = { Camera, Globe, Layers, BookOpen, Smartphone, Orbit, MonitorSmartphone, SmilePlus, Gamepad2, Puzzle, Waves, Car };
 
 const PROJECTS = [
   ['GalleryBox', 'Android', 'Camera', 'text-pink-500', 'https://play.google.com/store/apps/details?id=com.gallerybox',
@@ -67,6 +66,10 @@ const PROJECTS = [
     'स्मार्टफोन स्पीकर से पानी और धूल निकालने के लिए ध्वनि आवृत्ति जनरेटर।',
     ['Kotlin', 'AudioTrack', 'DSP']],
 
+  ['Water Simulator', 'Websites', 'Waves', 'text-sky-500', 'https://realistic-water.web.app/',
+    'Real-time 3D WebGL ocean water simulator featuring custom GLSL wave shaders, caustics, and interactive hydrodynamics.',
+    'कस्टम GLSL वेव शेडर्स, कॉस्टिक्स और इंटरैक्टिव हाइड्रोडायनामिक्स वाला रीयल-टाइम 3D WebGL वॉटर सिमुलेटर।',
+    ['Three.js', 'GLSL', 'WebGL']],
   ['Cosmic Codex', 'Websites', 'Orbit', 'text-indigo-500', 'https://cosmic-codex-14559.web.app/',
     'Real-time 3D astrophysics web suite simulating Kerr black holes, white dwarfs, and neutron stars.',
     'केर ब्लैक होल, व्हाइट ड्वार्फ और न्यूट्रॉन स्टार्स का रीयल-टाइम 3D एस्ट्रोफिजिक्स सिमुलेटर।',
@@ -88,6 +91,10 @@ const PROJECTS = [
     'आध्यात्मिक ग्रंथों और दृष्टिकोणों का इंटरैक्टिव वेब अनुभव।',
     ['React', 'Framer', 'Firebase']],
 
+  ['3D World Car Game', 'Website Games', 'Car', 'text-emerald-500', 'https://car-game-28bba.web.app/',
+    'Basic beginner outline of a 3D world driving game featuring custom shaders, vehicle physics, and open terrain.',
+    'कस्टम शेडर्स, व्हीकल फिजिक्स और ओपन टेरेन के साथ 3D वर्ल्ड गेम की शुरुआती बुनियादी रूपरेखा।',
+    ['React', 'R3F', '3D World']],
   ['3D Dinosaur Game', 'Website Games', 'Globe', 'text-green-500', 'https://dinosaur-8f282.web.app/',
     '3D WebGL reimagining of the classic desert runner with procedural obstacles and crisp controls.',
     'क्लासिक डेजर्ट रनर का 3D WebGL संस्करण।',
@@ -140,10 +147,6 @@ const PROJECTS = [
     '3D Draughts / Checkers with multi-jump captures, king promotions, and AI opponent.',
     'मल्टी-जंप और किंग प्रमोशन के साथ 3D चेकर्स गेम।',
     ['Three.js', 'Board AI', 'React']],
-  ['3D Infinite Runner', 'Website Games', 'Gamepad2', 'text-purple-500', 'https://infinite-chase.web.app/',
-    'Endless lane-switching 3D chase game with dynamic speed scaling and obstacles.',
-    'डायनामिक स्पीड और बाधाओं के साथ 3D इनफिनिट रनर गेम।',
-    ['Three.js', 'Procedural', '60fps']],
   ['3D Doodle Jump', 'Website Games', 'Gamepad2', 'text-green-500', 'https://doodle-jump-96a59.web.app/',
     'Vertical platformer powered by explicit parabolic gravity and spring-boost kinematics.',
     'गुरुत्वाकर्षण और स्प्रिंग किनेमेटिक्स पर आधारित 3D डूडल जंप।',
@@ -169,71 +172,6 @@ const PROJECTS = [
     'Productivity browser extension streamlining WhatsApp Web utilities and quick actions.',
     'व्हाट्सएप वेब प्रोडक्टिविटी और क्विक एक्शंस के लिए क्रोम एक्सटेंशन।',
     ['JavaScript', 'Chrome MV3', 'Web']],
-];
-
-const FLAGSHIP_PROJECTS = [
-  {
-    title: 'GalleryBox',
-    badgeEn: 'Play Store • Production Android',
-    badgeHi: 'प्ले स्टोर • प्रोडक्शन एंड्रॉइड',
-    icon: Camera,
-    accent: 'from-pink-500 to-rose-500',
-    url: 'https://play.google.com/store/apps/details?id=com.gallerybox',
-    metricsEn: 'Multi-Domain Media • Stories • Duo Music • Radio',
-    metricsHi: 'मल्टी-डोमेन मीडिया • स्टोरीज़ • डुओ म्यूज़िक • रेडियो',
-    descEn: 'Built and published a high-speed Android multimedia manager featuring photo/video gallery organization, trash lifecycle recovery, duo audio playback, radio streaming, and video utilities.',
-    descHi: 'हाई-स्पीड गैलरी प्रबंधन, ट्रैश रिकवरी, डुओ म्यूज़िक प्लेयर, रेडियो और वीडियो टूल्स को एक साथ जोड़ने वाला प्रकाशित एंड्रॉइड ऐप।',
-    stack: ['Kotlin', 'Jetpack Compose', 'Hilt', 'Room', 'Coil'],
-  },
-  {
-    title: 'ResumeMakers',
-    badgeEn: 'Play Store • Offline Document Engine',
-    badgeHi: 'प्ले स्टोर • ऑफ़लाइन डॉक्यूमेंट इंजन',
-    icon: Layers,
-    accent: 'from-blue-500 to-cyan-500',
-    url: 'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker',
-    metricsEn: '100% Offline • Apache POI • ATS Export',
-    metricsHi: '100% ऑफ़लाइन • Apache POI • ATS एक्सपोर्ट',
-    descEn: 'Developed an offline-first Android resume builder utilizing Room persistence, MVVM architecture, FileProvider sharing, and Apache POI document/spreadsheet generation.',
-    descHi: 'Room डेटाबेस, MVVM आर्किटेक्चर, FileProvider और Apache POI के साथ निर्मित ऑफ़लाइन-फर्स्ट एंड्रॉइड रिज़्यूमे क्रिएटर।',
-    stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Apache POI', 'MVVM'],
-  },
-  {
-    title: 'Cosmic Codex',
-    badgeEn: 'Live 3D WebGL • Astrophysics Suite',
-    badgeHi: 'लाइव 3D WebGL • एस्ट्रोफिजिक्स सूट',
-    icon: Orbit,
-    accent: 'from-indigo-500 to-purple-600',
-    url: 'https://cosmic-codex-14559.web.app/',
-    metricsEn: 'Custom GLSL Shaders • Relativistic Raymarching',
-    metricsHi: 'कस्टम GLSL शेडर्स • रिलेटिविस्टिक रेमार्चिंग',
-    descEn: 'Created an interactive 3D WebGL astrophysics simulation modeling Kerr black holes, accretion disks, white dwarfs, and neutron stars in React Three Fiber.',
-    descHi: 'React Three Fiber और GLSL शेडर्स में केर ब्लैक होल, एक्रीशन डिस्क, व्हाइट ड्वार्फ और न्यूट्रॉन स्टार्स का लाइव सिमुलेशन।',
-    stack: ['React', 'TypeScript', 'Three.js', 'R3F', 'GLSL Shaders', 'Firebase'],
-  },
-];
-
-const SKILLS_MATRIX = [
-  {
-    titleEn: 'Android Development', titleHi: 'एंड्रॉइड डेवलपमेंट', icon: Smartphone, color: 'text-emerald-600',
-    bg: 'bg-emerald-50 border-emerald-200/80',
-    skills: ['Kotlin', 'Jetpack Compose', 'Hilt (DI)', 'Room DB', 'Paging 3', 'Coil', 'Apache POI', 'Coroutines & Flow', 'Gradle KTS', 'Google Play Console'],
-  },
-  {
-    titleEn: '3D & Web Engineering', titleHi: '3D और वेब इंजीनियरिंग', icon: Cpu, color: 'text-pink-600',
-    bg: 'bg-pink-50 border-pink-200/80',
-    skills: ['React', 'TypeScript', 'Three.js', 'React Three Fiber (R3F)', 'WebGL / GLSL Shaders', 'Tailwind CSS', 'Framer Motion', 'Lenis', 'Vite'],
-  },
-  {
-    titleEn: 'Cloud, Tools & Extensions', titleHi: 'क्लाउड, टूल्स और एक्सटेंशन', icon: Cloud, color: 'text-blue-600',
-    bg: 'bg-blue-50 border-blue-200/80',
-    skills: ['Firebase (Hosting, Firestore)', 'Git & GitHub', 'Chrome Extensions (MV3)', 'glTF-Transform / Draco', 'Node.js', 'REST APIs'],
-  },
-  {
-    titleEn: 'AI/ML, Space & GIS', titleHi: 'एआई/एमएल और अंतरिक्ष / GIS', icon: Compass, color: 'text-purple-600',
-    bg: 'bg-purple-50 border-purple-200/80',
-    skills: ['Python', 'AI/ML for Geodata', 'Computer Vision', 'NASA Remote Sensing', 'ISRO / IIRS GIS & GNSS', 'Hyperspectral & Microwave RS'],
-  },
 ];
 
 const WIP_PROJECTS = [
@@ -306,28 +244,34 @@ const CAR_PAINTS = [
 
 const SCENE_THEMES = {
   day: {
-    top: '#7dd3fc', mid: '#bae6fd', horizon: '#e6f0fa', fog: '#e6f0fa',
-    hemiSky: '#e0f2fe', hemiGround: '#cbd5e1', hemiInt: 1.15,
-    sunPos: [28, 42, 22], sunInt: 1.75, sunColor: '#fffcf0',
+    top: '#38bdf8', mid: '#bae6fd', horizon: '#e6f0fa', fog: '#e6f0fa',
+    hemiSky: '#e0f2fe', hemiGround: '#cbd5e1', hemiInt: 1.1,
+    sunPos: [26, 40, 18], sunInt: 2.1, sunColor: '#fffdf2',
+    sunDir: [0.46, 0.72, -0.52], sunGlowColor: '#fffbeb', cloudColor: '#ffffff', starOpacity: 0.0,
     fillInt: 0.65, fillColor: '#bae6fd',
-    lampGlow: 1.2, windowGlow: 0.0, headGlow: 2.4, beamOpacity: 0.0,
-    envTop: '#ffffff', envSide: '#bae6fd', envInt: 1.45,
+    lampGlow: 1.2, lampConeOpacity: 0.0, windowGlow: 0.0, headGlow: 2.4, beamOpacity: 0.0,
+    roadWetness: 0.14, exposure: 1.06,
+    envTop: '#ffffff', envSide: '#bae6fd', envInt: 1.5,
   },
   sunset: {
     top: '#2e1f5e', mid: '#f472b6', horizon: '#fdba74', fog: '#f5b895',
-    hemiSky: '#fed7aa', hemiGround: '#334155', hemiInt: 0.9,
-    sunPos: [-30, 14, -26], sunInt: 2.1, sunColor: '#ff924c',
+    hemiSky: '#fed7aa', hemiGround: '#334155', hemiInt: 0.85,
+    sunPos: [-28, 16, -24], sunInt: 2.4, sunColor: '#ff924c',
+    sunDir: [-0.54, 0.24, -0.8], sunGlowColor: '#ff7b3b', cloudColor: '#fed7aa', starOpacity: 0.25,
     fillInt: 0.55, fillColor: '#c084fc',
-    lampGlow: 2.8, windowGlow: 0.75, headGlow: 5.0, beamOpacity: 0.11,
-    envTop: '#fdba74', envSide: '#f472b6', envInt: 1.15,
+    lampGlow: 3.1, lampConeOpacity: 0.07, windowGlow: 0.85, headGlow: 5.4, beamOpacity: 0.14,
+    roadWetness: 0.58, exposure: 1.08,
+    envTop: '#fdba74', envSide: '#f472b6', envInt: 1.25,
   },
   night: {
     top: '#020617', mid: '#0f172a', horizon: '#1e293b', fog: '#0f172a',
-    hemiSky: '#38bdf8', hemiGround: '#020617', hemiInt: 0.45,
-    sunPos: [-18, 32, 16], sunInt: 0.55, sunColor: '#93c5fd',
-    fillInt: 0.35, fillColor: '#38bdf8',
-    lampGlow: 4.5, windowGlow: 1.5, headGlow: 7.5, beamOpacity: 0.22,
-    envTop: '#1e293b', envSide: '#38bdf8', envInt: 0.85,
+    hemiSky: '#38bdf8', hemiGround: '#020617', hemiInt: 0.42,
+    sunPos: [-18, 32, 16], sunInt: 0.75, sunColor: '#93c5fd',
+    sunDir: [-0.42, 0.65, -0.63], sunGlowColor: '#dbeafe', cloudColor: '#334155', starOpacity: 1.0,
+    fillInt: 0.38, fillColor: '#38bdf8',
+    lampGlow: 5.2, lampConeOpacity: 0.16, windowGlow: 1.65, headGlow: 8.2, beamOpacity: 0.26,
+    roadWetness: 0.88, exposure: 1.02,
+    envTop: '#1e293b', envSide: '#38bdf8', envInt: 0.95,
   },
 };
 
@@ -337,7 +281,7 @@ const STRUCTURED_DATA = {
     {
       '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, inLanguage: ['en', 'hi'],
       name: 'Ishan Mall — Android Developer, Software Engineer & 3D Web Portfolio',
-      description: 'Official portfolio of Ishan Mall featuring published Android apps, 3D WebGL/React websites, 3D web games, Chrome extensions, and NASA/ISRO certifications.',
+      description: 'Official portfolio of Ishan Mall featuring published Android apps, 3D WebGL/React websites, water & astrophysics simulators, 3D web games, Chrome extensions, and NASA/ISRO certifications.',
       publisher: { '@id': `${SITE_URL}/#person` },
     },
     {
@@ -376,7 +320,6 @@ const STRUCTURED_DATA = {
   ],
 };
 
-// Support EXT_mesh_gpu_instancing in GLTFLoader (used by tree.glb & buildings.glb)
 class GLTFMeshGpuInstancingExtension {
   constructor(parser) {
     this.parser = parser;
@@ -470,7 +413,6 @@ const normalizeGLB = (rawScene, targetHeight) => {
   return wrapper;
 };
 
-// Exact Adobe AFM glyph widths (1/1000 em) for Helvetica & Helvetica-Bold (ASCII 32..126)
 const HELV_W = [
   278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
   556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
@@ -488,7 +430,6 @@ const HELV_B = [
   611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584,
 ];
 
-// Strictly 1-Page ATS PDF 1.4 Generator (A4, 0.5" margins, zero date overlap, exact clickable links)
 const generatePortfolioPDF = () => {
   const PAGE_W = 595.28;
   const PAGE_H = 841.89;
@@ -737,20 +678,21 @@ const generatePortfolioPDF = () => {
   y -= 3.5;
 
   drawProjectHeading(
-    'ResumeMakers',
-    'Kotlin, Jetpack Compose, Room, Apache POI, MVVM',
-    'Play Store',
-    'https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker'
+    'Water Simulator',
+    'Three.js, GLSL Shaders, WebGL, Firebase',
+    'Live Demo',
+    'https://realistic-water.web.app/'
   );
   drawBullet({
-    text: 'Developed an offline-first Android resume builder utilizing Room persistence and MVVM architecture for reliable local data management.',
+    text: 'Built a real-time 3D WebGL ocean water simulator featuring custom GLSL wave shaders, caustics, and interactive hydrodynamic controls.',
     size: 9.1,
   });
   drawBullet({
-    text: 'Integrated Apache POI and FileProvider to generate and export formatted documents and spreadsheets directly on-device.',
+    text: 'Engineered responsive lighting, reflections, and smooth frame pacing for real-time simulation across desktop and mobile browsers.',
     size: 9.1,
   });
   y -= 3.5;
+
 
   drawProjectHeading(
     'Cosmic Codex',
@@ -768,7 +710,7 @@ const generatePortfolioPDF = () => {
   });
   y -= 3.5;
 
-  drawText('Additional Published Apps, Web Platforms & Extensions (27+ Live Releases)', M, y, 9.4, true, BLACK);
+  drawText('Additional Published Apps, Web Platforms & Extensions (28+ Live Releases)', M, y, 9.4, true, BLACK);
   y -= 11.4;
   drawBullet({
     prefix: 'Android Apps:',
@@ -779,7 +721,7 @@ const generatePortfolioPDF = () => {
   });
   drawBullet({
     prefix: '3D Web & Platforms:',
-    text: 'Premium Portfolio 3D, Gaystiny, Mandir Dharshan, Who Is God?',
+    text: 'Water Simulator, Premium Portfolio 3D, Gaystiny, Mandir Dharshan, Who Is God?',
     linkLabel: 'Portfolio 3D',
     linkUri: SITE_URL,
     size: 9.0,
@@ -793,7 +735,7 @@ const generatePortfolioPDF = () => {
   });
   drawBullet({
     prefix: '17 Interactive 3D Web Games:',
-    text: "Built browser-based 3D games in Three.js / WebGL including 3D Chess, 3D Indian Chess, Carrom, Ludo, Rubik's Cube Solver, Sudoku, Air Hockey, Checkers, 2048, and Infinite Runner",
+    text: "Built browser-based 3D games in Three.js / WebGL including 3D World Car Game, 3D Chess, 3D Indian Chess, Carrom, Ludo, Rubik's Cube Solver, Sudoku, Air Hockey, Checkers, and 2048",
     linkLabel: 'Play All',
     linkUri: `${SITE_URL}/#projects`,
     size: 9.0,
@@ -873,7 +815,7 @@ const SEOHead = ({ lang = 'en' }) => {
     const title = lang === 'hi'
       ? 'ईशान मल्ल (Ishan Mall) — एंड्रॉइड डेवलपर, सॉफ्टवेयर इंजीनियर, ऐप्स, वेबसाइट्स व प्रमाणपत्र'
       : 'Ishan Mall — Android Developer, Software Engineer | Apps, 3D Websites & Certifications';
-    const desc = 'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Published Android apps, 3D WebGL/React websites, 3D web games, Chrome extensions, and NASA/ISRO certifications.';
+    const desc = 'Official portfolio of Ishan Mall (B.Tech CSE, AKTU, Gorakhpur). Published Android apps, 3D WebGL/React websites, water & astrophysics simulators, 3D web games, Chrome extensions, and NASA/ISRO certifications.';
     document.title = title;
     const setMeta = (a, k, c) => {
       let el = document.head.querySelector(`meta[${a}="${k}"]`);
@@ -1094,11 +1036,68 @@ const makeMilestoneSignTex = (title, subtitle, accentHex) => {
   return tex;
 };
 
-const SkyDome = ({ themeMode }) => {
+const makeBillboardTex = (eyebrow, title, subtitle, accentHex, flipY = false) => {
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 410;
+  const ctx = c.getContext('2d');
+  const bg = ctx.createLinearGradient(0, 0, 1024, 410);
+  bg.addColorStop(0, '#0b1120');
+  bg.addColorStop(0.6, '#111827');
+  bg.addColorStop(1, '#1e293b');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 1024, 410);
+
+  ctx.strokeStyle = accentHex;
+  ctx.lineWidth = 14;
+  ctx.strokeRect(18, 18, 988, 374);
+
+  ctx.fillStyle = accentHex;
+  ctx.fillRect(46, 54, 16, 302);
+
+  ctx.fillStyle = accentHex;
+  ctx.font = '800 30px monospace';
+  ctx.fillText(eyebrow, 92, 114);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '900 84px system-ui, sans-serif';
+  ctx.fillText(title, 92, 224);
+
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '700 34px system-ui, sans-serif';
+  ctx.fillText(subtitle, 92, 302);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.08)';
+  ctx.fillRect(92, 330, 840, 6);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.flipY = flipY;
+  tex.needsUpdate = true;
+  return tex;
+};
+
+const makeGlowPoolTex = (innerColor, midColor) => {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(128, 128, 6, 128, 128, 124);
+  g.addColorStop(0, innerColor);
+  g.addColorStop(0.45, midColor);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+};
+
+const SkyDome = ({ themeMode, reducedMotion }) => {
   const domeRef = useRef(null);
   const { camera, gl, scene } = useThree();
   const targetColors = useMemo(() => ({
     top: new THREE.Color(), mid: new THREE.Color(), horizon: new THREE.Color(), fog: new THREE.Color(),
+    sunGlow: new THREE.Color(), cloud: new THREE.Color(), sunDir: new THREE.Vector3(),
   }), []);
 
   const mat = useMemo(() => new THREE.ShaderMaterial({
@@ -1109,15 +1108,86 @@ const SkyDome = ({ themeMode }) => {
       topColor: { value: new THREE.Color(SCENE_THEMES.day.top) },
       midColor: { value: new THREE.Color(SCENE_THEMES.day.mid) },
       horizonColor: { value: new THREE.Color(SCENE_THEMES.day.horizon) },
+      sunGlowColor: { value: new THREE.Color(SCENE_THEMES.day.sunGlowColor) },
+      cloudColor: { value: new THREE.Color(SCENE_THEMES.day.cloudColor) },
+      sunDir: { value: new THREE.Vector3(...SCENE_THEMES.day.sunDir).normalize() },
+      starOpacity: { value: 0.0 },
+      uTime: { value: 0.0 },
     },
-    vertexShader: 'varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `
-      uniform vec3 topColor; uniform vec3 midColor; uniform vec3 horizonColor;
+    vertexShader: `
       varying vec3 vPos;
       void main() {
-        float h = clamp(normalize(vPos).y, 0.0, 1.0);
+        vPos = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 topColor;
+      uniform vec3 midColor;
+      uniform vec3 horizonColor;
+      uniform vec3 sunGlowColor;
+      uniform vec3 cloudColor;
+      uniform vec3 sunDir;
+      uniform float starOpacity;
+      uniform float uTime;
+      varying vec3 vPos;
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float noise2(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float a = hash21(i);
+        float b = hash21(i + vec2(1.0, 0.0));
+        float c = hash21(i + vec2(0.0, 1.0));
+        float d = hash21(i + vec2(1.0, 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 4; i++) {
+          v += a * noise2(p);
+          p *= 2.04;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec3 dir = normalize(vPos);
+        float h = clamp(dir.y, 0.0, 1.0);
         vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.28, h));
-        col = mix(col, topColor, smoothstep(0.24, 0.85, h));
+        col = mix(col, topColor, smoothstep(0.22, 0.86, h));
+
+        float sunDot = max(dot(dir, normalize(sunDir)), 0.0);
+        float mie = pow(sunDot, 10.0) * 0.38 + pow(sunDot, 160.0) * 0.9;
+        float disk = smoothstep(0.9982, 0.9994, sunDot);
+        col += sunGlowColor * (mie + disk * 1.15) * smoothstep(-0.04, 0.12, dir.y);
+
+        if (dir.y > 0.03) {
+          vec2 cloudUv = dir.xz / (dir.y + 0.22) * 1.35 + vec2(uTime * 0.012, uTime * 0.006);
+          float cVal = fbm(cloudUv);
+          float cMask = smoothstep(0.48, 0.82, cVal) * smoothstep(0.03, 0.26, dir.y) * (1.0 - starOpacity * 0.65);
+          vec3 litCloud = mix(cloudColor * 0.86, sunGlowColor * 1.1, pow(sunDot, 4.0) * 0.55);
+          col = mix(col, litCloud, cMask * 0.58);
+        }
+
+        if (starOpacity > 0.01 && dir.y > 0.06) {
+          vec2 starGrid = floor(dir.xz / (dir.y + 0.15) * 95.0);
+          float sHash = hash21(starGrid);
+          if (sHash > 0.992) {
+            float twinkle = 0.55 + 0.45 * sin(uTime * 2.6 + sHash * 600.0);
+            col += vec3(0.92, 0.96, 1.0) * starOpacity * twinkle * smoothstep(0.06, 0.35, dir.y);
+          }
+        }
+
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -1125,7 +1195,7 @@ const SkyDome = ({ themeMode }) => {
 
   useEffect(() => () => mat.dispose(), [mat]);
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     if (domeRef.current) domeRef.current.position.copy(camera.position);
     const cfg = SCENE_THEMES[themeMode] || SCENE_THEMES.day;
     const k = 1 - Math.exp(-Math.min(delta, 0.1) * 4);
@@ -1133,25 +1203,221 @@ const SkyDome = ({ themeMode }) => {
     targetColors.mid.set(cfg.mid);
     targetColors.horizon.set(cfg.horizon);
     targetColors.fog.set(cfg.fog);
+    targetColors.sunGlow.set(cfg.sunGlowColor);
+    targetColors.cloud.set(cfg.cloudColor);
+    targetColors.sunDir.set(...cfg.sunDir).normalize();
+
     mat.uniforms.topColor.value.lerp(targetColors.top, k);
     mat.uniforms.midColor.value.lerp(targetColors.mid, k);
     mat.uniforms.horizonColor.value.lerp(targetColors.horizon, k);
+    mat.uniforms.sunGlowColor.value.lerp(targetColors.sunGlow, k);
+    mat.uniforms.cloudColor.value.lerp(targetColors.cloud, k);
+    mat.uniforms.sunDir.value.lerp(targetColors.sunDir, k).normalize();
+    mat.uniforms.starOpacity.value = THREE.MathUtils.lerp(mat.uniforms.starOpacity.value, cfg.starOpacity, k);
+    if (!reducedMotion) mat.uniforms.uTime.value = clock.elapsedTime;
+
     if (scene.fog) scene.fog.color.lerp(targetColors.fog, k);
+    gl.toneMappingExposure = THREE.MathUtils.lerp(gl.toneMappingExposure, cfg.exposure, k);
     gl.setClearColor(scene.fog ? scene.fog.color : targetColors.fog);
   });
 
   return (
     <mesh ref={domeRef} renderOrder={-1} frustumCulled={false}>
-      <sphereGeometry args={[122, 24, 16]} />
+      <sphereGeometry args={[128, 32, 20]} />
       <primitive object={mat} attach="material" />
     </mesh>
   );
 };
 
-const CityRoadMesh = ({ maps, isMobile, themeMode }) => {
-  const dashRef = useRef(null), poleRef = useRef(null), armRef = useRef(null), headRef = useRef(null);
+const DynamicSunLight = ({ scrollYProgress, themeMode, isMobile }) => {
+  const lightRef = useRef(null);
+  const targetObj = useMemo(() => new THREE.Object3D(), []);
+  const frameRef = useRef({ point: new THREE.Vector3(), tangent: new THREE.Vector3(), right: new THREE.Vector3() });
+  const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day;
+  const shadowSize = isMobile ? 1024 : 2048;
+
+  useEffect(() => {
+    if (lightRef.current) lightRef.current.target = targetObj;
+  }, [targetObj]);
+
+  useFrame(() => {
+    if (!lightRef.current) return;
+    const t = scrollToT(THREE.MathUtils.clamp(scrollYProgress.get(), 0, 1));
+    const { point } = getTrackFrame(t, frameRef.current);
+    targetObj.position.set(point.x, DECK_Y, point.z - 4);
+    targetObj.updateMatrixWorld();
+    lightRef.current.position.set(
+      point.x + theme.sunPos[0],
+      theme.sunPos[1],
+      point.z - 4 + theme.sunPos[2]
+    );
+  });
+
+  return (
+    <>
+      <primitive object={targetObj} />
+      <directionalLight
+        ref={lightRef}
+        castShadow
+        intensity={theme.sunInt}
+        color={theme.sunColor}
+        shadow-mapSize-width={shadowSize}
+        shadow-mapSize-height={shadowSize}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.035}
+        shadow-camera-near={2}
+        shadow-camera-far={120}
+        shadow-camera-left={-28}
+        shadow-camera-right={28}
+        shadow-camera-top={28}
+        shadow-camera-bottom={-28}
+      />
+    </>
+  );
+};
+
+const SpeedParticles = ({ scrollYProgress, telemetryRef, reducedMotion, themeMode }) => {
+  const pointsRef = useRef(null);
+  const frameRef = useRef({ point: new THREE.Vector3(), tangent: new THREE.Vector3(), right: new THREE.Vector3() });
+  const count = 160;
+
+  const { geo, mat } = useMemo(() => {
+    const positions = new Float32Array(count * 3);
+    const scales = new Float32Array(count);
+    let seed = 1337;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (rand() - 0.5) * 14;
+      positions[i * 3 + 1] = 0.25 + rand() * 5.2;
+      positions[i * 3 + 2] = (rand() - 0.5) * 32;
+      scales[i] = 0.6 + rand() * 1.4;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    g.setAttribute('aScale', new THREE.BufferAttribute(scales, 1));
+
+    const m = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: {
+        uTime: { value: 0 },
+        uSpeed: { value: 0 },
+        uColor: { value: new THREE.Color('#38bdf8') },
+        uOpacity: { value: 0.35 },
+      },
+      vertexShader: `
+        attribute float aScale;
+        uniform float uTime;
+        uniform float uSpeed;
+        varying float vAlpha;
+        void main() {
+          vec3 p = position;
+          float drift = uTime * (1.2 + uSpeed * 18.0);
+          p.z = mod(p.z + drift + 16.0, 32.0) - 16.0;
+          p.y += sin(uTime * 1.6 + p.x * 0.7) * 0.14;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_PointSize = aScale * (28.0 / max(-mv.z, 1.0));
+          vAlpha = smoothstep(16.0, 4.0, abs(p.z));
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        varying float vAlpha;
+        void main() {
+          float d = length(gl_PointCoord - vec2(0.5));
+          if (d > 0.5) discard;
+          float soft = pow(1.0 - d * 2.0, 2.0);
+          gl_FragColor = vec4(uColor, soft * vAlpha * uOpacity);
+        }
+      `,
+    });
+    return { geo: g, mat: m };
+  }, []);
+
+  useEffect(() => () => { geo.dispose(); mat.dispose(); }, [geo, mat]);
+
+  useFrame(({ clock }) => {
+    if (!pointsRef.current || reducedMotion) return;
+    const t = scrollToT(THREE.MathUtils.clamp(scrollYProgress.get(), 0, 1));
+    const { point } = getTrackFrame(t, frameRef.current);
+    pointsRef.current.position.set(point.x, DECK_Y, point.z);
+    const speedNorm = Math.min(1, (telemetryRef?.current?.speedKmh || 0) / 180);
+    mat.uniforms.uTime.value = clock.elapsedTime;
+    mat.uniforms.uSpeed.value = speedNorm;
+    mat.uniforms.uColor.value.set(themeMode === 'sunset' ? '#fdba74' : themeMode === 'night' ? '#38bdf8' : '#e0f2fe');
+    mat.uniforms.uOpacity.value = (themeMode === 'day' ? 0.22 : 0.42) + speedNorm * 0.35;
+  });
+
+  if (reducedMotion) return null;
+  return <points ref={pointsRef} geometry={geo} material={mat} frustumCulled={false} />;
+};
+
+const CityRoadMesh = ({ maps, isMobile, themeMode, hideProceduralLamps = false }) => {
+  const dashRef = useRef(null), poleRef = useRef(null), armRef = useRef(null), headRef = useRef(null), coneRef = useRef(null);
   const fallbackRoad = useMemo(() => (maps?.road?.map ? null : makeAsphaltFallbackTex()), [maps]);
   const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day;
+  const wetnessUniform = useRef({ value: SCENE_THEMES.day.roadWetness });
+
+  const roadMaterial = useMemo(() => {
+    const m = new THREE.MeshStandardMaterial({
+      color: maps?.road?.map ? '#9aa6b8' : '#ffffff',
+      map: maps?.road?.map || fallbackRoad,
+      normalMap: maps?.road?.normalMap || null,
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: maps?.road?.roughnessMap || null,
+      metalnessMap: maps?.road?.metalnessMap || null,
+      aoMap: maps?.road?.aoMap || null,
+      aoMapIntensity: maps?.road?.aoMap ? 0.9 : 0,
+      roughness: maps?.road?.roughnessMap ? 0.72 : 0.65,
+      metalness: maps?.road?.metalnessMap ? 0.42 : 0.16,
+      envMapIntensity: 1.45,
+    });
+    m.customProgramCacheKey = () => 'wet-asphalt-pbr-v1';
+    m.onBeforeCompile = (shader) => {
+      shader.uniforms.uWetness = wetnessUniform.current;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', 'varying vec3 vRoadWorldPos;\n#include <common>')
+        .replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvRoadWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', `
+          uniform float uWetness;
+          varying vec3 vRoadWorldPos;
+          float roadHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+          float roadNoise(vec2 p) {
+            vec2 i = floor(p); vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(roadHash(i), roadHash(i + vec2(1.0, 0.0)), f.x),
+              mix(roadHash(i + vec2(0.0, 1.0)), roadHash(i + vec2(1.0, 1.0)), f.x),
+              f.y
+            );
+          }
+          #include <common>
+        `)
+        .replace('#include <roughnessmap_fragment>', `
+          #include <roughnessmap_fragment>
+          float puddleN = roadNoise(vRoadWorldPos.xz * 0.14) * 0.65 + roadNoise(vRoadWorldPos.xz * 0.42) * 0.35;
+          float puddleMask = smoothstep(0.46, 0.74, puddleN) * uWetness;
+          roughnessFactor = mix(roughnessFactor, 0.07, puddleMask);
+        `)
+        .replace('#include <color_fragment>', `
+          #include <color_fragment>
+          float wetDark = 1.0 - smoothstep(0.46, 0.74, roadNoise(vRoadWorldPos.xz * 0.14) * 0.65 + roadNoise(vRoadWorldPos.xz * 0.42) * 0.35) * uWetness * 0.34;
+          diffuseColor.rgb *= wetDark;
+        `);
+    };
+    return m;
+  }, [maps, fallbackRoad]);
+
+  useEffect(() => () => roadMaterial.dispose(), [roadMaterial]);
+
+  useFrame((_, delta) => {
+    const targetWet = (SCENE_THEMES[themeMode] || SCENE_THEMES.day).roadWetness;
+    wetnessUniform.current.value = THREE.MathUtils.lerp(wetnessUniform.current.value, targetWet, 1 - Math.exp(-Math.min(delta, 0.1) * 4));
+  });
 
   const assets = useMemo(() => {
     const segs = isMobile ? 160 : 260;
@@ -1161,7 +1427,7 @@ const CityRoadMesh = ({ maps, isMobile, themeMode }) => {
     const leftWalkGeo = buildSidewalkGeo(segs, -1);
     const rightWalkGeo = buildSidewalkGeo(segs, 1);
 
-    const dashes = [], poles = [], arms = [], heads = [];
+    const dashes = [], poles = [], arms = [], heads = [], cones = [];
     const basis = new THREE.Matrix4(), negT = new THREE.Vector3(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
 
     const dashCount = isMobile ? 76 : 124;
@@ -1178,12 +1444,15 @@ const CityRoadMesh = ({ maps, isMobile, themeMode }) => {
       for (const side of [-1, 1]) {
         const bx = point.x + right.x * side * (ROAD_HALF + 0.55);
         const bz = point.z + right.z * side * (ROAD_HALF + 0.55);
+        const hx = bx - right.x * side * 1.15;
+        const hz = bz - right.z * side * 1.15;
         poles.push(new THREE.Matrix4().compose(new THREE.Vector3(bx, DECK_Y + 2.7, bz), q, one));
         arms.push(new THREE.Matrix4().compose(new THREE.Vector3(bx - right.x * side * 0.65, DECK_Y + 5.15, bz - right.z * side * 0.65), q, one));
-        heads.push(new THREE.Matrix4().compose(new THREE.Vector3(bx - right.x * side * 1.15, DECK_Y + 5.05, bz - right.z * side * 1.15), q, one));
+        heads.push(new THREE.Matrix4().compose(new THREE.Vector3(hx, DECK_Y + 5.05, hz), q, one));
+        cones.push(new THREE.Matrix4().compose(new THREE.Vector3(hx, DECK_Y + 2.55, hz), q, one));
       }
     }
-    return { roadGeo, leftEdgeGeo, rightEdgeGeo, leftWalkGeo, rightWalkGeo, dashes, poles, arms, heads };
+    return { roadGeo, leftEdgeGeo, rightEdgeGeo, leftWalkGeo, rightWalkGeo, dashes, poles, arms, heads, cones };
   }, [isMobile]);
 
   useEffect(() => {
@@ -1193,10 +1462,13 @@ const CityRoadMesh = ({ maps, isMobile, themeMode }) => {
       ref.current.instanceMatrix.needsUpdate = true;
     };
     apply(dashRef, assets.dashes);
-    apply(poleRef, assets.poles);
-    apply(armRef, assets.arms);
-    apply(headRef, assets.heads);
-  }, [assets]);
+    if (!hideProceduralLamps) {
+      apply(poleRef, assets.poles);
+      apply(armRef, assets.arms);
+      apply(headRef, assets.heads);
+      apply(coneRef, assets.cones);
+    }
+  }, [assets, hideProceduralLamps, theme.lampConeOpacity]);
 
   useEffect(() => () => {
     [assets.roadGeo, assets.leftEdgeGeo, assets.rightEdgeGeo, assets.leftWalkGeo, assets.rightWalkGeo].forEach((g) => g.dispose());
@@ -1205,7 +1477,7 @@ const CityRoadMesh = ({ maps, isMobile, themeMode }) => {
 
   return (
     <group>
-      <mesh position={[0, GROUND_Y, -100]} rotation={[-Math.PI / 2, 0, 0]}>
+      <mesh position={[0, GROUND_Y, -100]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <planeGeometry args={[520, 560]} />
         <meshStandardMaterial
           color={themeMode === 'night' ? '#334155' : (maps?.ground?.map ? '#cbd5e1' : '#dbe3ec')}
@@ -1215,46 +1487,44 @@ const CityRoadMesh = ({ maps, isMobile, themeMode }) => {
           roughness={0.92}
         />
       </mesh>
-      <mesh geometry={assets.roadGeo}>
-        <meshStandardMaterial
-          color={maps?.road?.map ? '#9aa6b8' : '#ffffff'}
-          map={maps?.road?.map || fallbackRoad}
-          normalMap={maps?.road?.normalMap || null}
-          normalScale={new THREE.Vector2(0.6, 0.6)}
-          roughnessMap={maps?.road?.roughnessMap || null}
-          metalnessMap={maps?.road?.metalnessMap || null}
-          aoMap={maps?.road?.aoMap || null}
-          aoMapIntensity={maps?.road?.aoMap ? 0.85 : 0}
-          roughness={maps?.road?.roughnessMap ? 0.72 : 0.65}
-          metalness={maps?.road?.metalnessMap ? 0.42 : 0.14}
-        />
-      </mesh>
-      <mesh geometry={assets.leftEdgeGeo}><meshBasicMaterial color="#f8fafc" /></mesh>
-      <mesh geometry={assets.rightEdgeGeo}><meshBasicMaterial color="#f8fafc" /></mesh>
-      <mesh geometry={assets.leftWalkGeo}><meshStandardMaterial color={themeMode === 'night' ? '#64748b' : '#d9e0e8'} map={maps?.sidewalk?.map || null} roughness={0.88} /></mesh>
-      <mesh geometry={assets.rightWalkGeo}><meshStandardMaterial color={themeMode === 'night' ? '#64748b' : '#d9e0e8'} map={maps?.sidewalk?.map || null} roughness={0.88} /></mesh>
+      <mesh geometry={assets.roadGeo} material={roadMaterial} receiveShadow />
+      <mesh geometry={assets.leftEdgeGeo} receiveShadow><meshStandardMaterial color="#f8fafc" roughness={0.6} /></mesh>
+      <mesh geometry={assets.rightEdgeGeo} receiveShadow><meshStandardMaterial color="#f8fafc" roughness={0.6} /></mesh>
+      <mesh geometry={assets.leftWalkGeo} receiveShadow castShadow><meshStandardMaterial color={themeMode === 'night' ? '#64748b' : '#d9e0e8'} map={maps?.sidewalk?.map || null} roughness={0.86} /></mesh>
+      <mesh geometry={assets.rightWalkGeo} receiveShadow castShadow><meshStandardMaterial color={themeMode === 'night' ? '#64748b' : '#d9e0e8'} map={maps?.sidewalk?.map || null} roughness={0.86} /></mesh>
 
-      <instancedMesh ref={dashRef} args={[null, null, assets.dashes.length]} frustumCulled={false}>
+      <instancedMesh ref={dashRef} args={[null, null, assets.dashes.length]} frustumCulled={false} receiveShadow>
         <boxGeometry args={[0.16, 0.02, 1.55]} />
-        <meshBasicMaterial color="#fef08a" />
+        <meshStandardMaterial color="#fef08a" roughness={0.55} />
       </instancedMesh>
-      <instancedMesh ref={poleRef} args={[null, null, assets.poles.length]} frustumCulled={false}>
-        <cylinderGeometry args={[0.06, 0.09, 5.1, 6]} />
-        <meshStandardMaterial color="#334155" metalness={0.65} roughness={0.32} />
-      </instancedMesh>
-      <instancedMesh ref={armRef} args={[null, null, assets.arms.length]} frustumCulled={false}>
-        <boxGeometry args={[1.35, 0.08, 0.08]} />
-        <meshStandardMaterial color="#334155" metalness={0.65} roughness={0.32} />
-      </instancedMesh>
-      <instancedMesh ref={headRef} args={[null, null, assets.heads.length]} frustumCulled={false}>
-        <boxGeometry args={[0.55, 0.12, 0.24]} />
-        <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={theme.lampGlow} toneMapped={false} />
-      </instancedMesh>
+
+      {!hideProceduralLamps && (
+        <>
+          <instancedMesh ref={poleRef} args={[null, null, assets.poles.length]} frustumCulled={false} castShadow receiveShadow>
+            <cylinderGeometry args={[0.06, 0.09, 5.1, 8]} />
+            <meshStandardMaterial color="#334155" metalness={0.72} roughness={0.28} />
+          </instancedMesh>
+          <instancedMesh ref={armRef} args={[null, null, assets.arms.length]} frustumCulled={false} castShadow>
+            <boxGeometry args={[1.35, 0.08, 0.08]} />
+            <meshStandardMaterial color="#334155" metalness={0.72} roughness={0.28} />
+          </instancedMesh>
+          <instancedMesh ref={headRef} args={[null, null, assets.heads.length]} frustumCulled={false}>
+            <boxGeometry args={[0.55, 0.12, 0.24]} />
+            <meshStandardMaterial color="#fef9c3" emissive="#fde047" emissiveIntensity={theme.lampGlow} toneMapped={false} />
+          </instancedMesh>
+          {theme.lampConeOpacity > 0 && (
+            <instancedMesh ref={coneRef} args={[null, null, assets.cones.length]} frustumCulled={false}>
+              <coneGeometry args={[2.1, 4.9, 12, 1, true]} />
+              <meshBasicMaterial color="#fef08a" transparent opacity={theme.lampConeOpacity} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+            </instancedMesh>
+          )}
+        </>
+      )}
     </group>
   );
 };
 
-const TexturedCityRoad = ({ isMobile, themeMode }) => {
+const TexturedCityRoad = ({ isMobile, themeMode, hideProceduralLamps }) => {
   const { scene } = useGLTF(MODELS.road, true, true, extendGLTFLoader);
   const maps = useMemo(() => {
     let mat = null;
@@ -1265,7 +1535,7 @@ const TexturedCityRoad = ({ isMobile, themeMode }) => {
       const t = tex.clone();
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.repeat.set(rx, ry);
-      t.anisotropy = isMobile ? 2 : 4;
+      t.anisotropy = isMobile ? 2 : 8;
       if (isColor) t.colorSpace = THREE.SRGBColorSpace;
       t.needsUpdate = true;
       return t;
@@ -1284,7 +1554,7 @@ const TexturedCityRoad = ({ isMobile, themeMode }) => {
   }, [scene, isMobile]);
 
   useEffect(() => () => { if (maps) Object.values(maps).forEach((g) => Object.values(g).forEach((t) => t?.dispose())); }, [maps]);
-  return <CityRoadMesh maps={maps} isMobile={isMobile} themeMode={themeMode} />;
+  return <CityRoadMesh maps={maps} isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={hideProceduralLamps} />;
 };
 
 const CityBuildingsMesh = ({ facadeMaps, isMobile, themeMode }) => {
@@ -1353,27 +1623,27 @@ const CityBuildingsMesh = ({ facadeMaps, isMobile, themeMode }) => {
   return (
     <group>
       {listA.length > 0 && (
-        <instancedMesh ref={towerARef} args={[null, null, listA.length]} frustumCulled={false}>
+        <instancedMesh ref={towerARef} args={[null, null, listA.length]} frustumCulled={false} castShadow receiveShadow>
           <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial color="#f1f5f9" map={facadeMaps?.a || fallbackMats.a} emissive="#fef08a" emissiveMap={fallbackMats.windowMask} emissiveIntensity={theme.windowGlow} roughness={0.58} metalness={0.22} />
+          <meshStandardMaterial color="#f1f5f9" map={facadeMaps?.a || fallbackMats.a} emissive="#fef08a" emissiveMap={fallbackMats.windowMask} emissiveIntensity={theme.windowGlow} roughness={0.54} metalness={0.26} envMapIntensity={1.2} />
         </instancedMesh>
       )}
       {listB.length > 0 && (
-        <instancedMesh ref={towerBRef} args={[null, null, listB.length]} frustumCulled={false}>
+        <instancedMesh ref={towerBRef} args={[null, null, listB.length]} frustumCulled={false} castShadow receiveShadow>
           <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial color="#f8fafc" map={facadeMaps?.b || facadeMaps?.a || fallbackMats.b} emissive="#bae6fd" emissiveMap={fallbackMats.windowMask} emissiveIntensity={theme.windowGlow * 0.85} roughness={0.64} metalness={0.16} />
+          <meshStandardMaterial color="#f8fafc" map={facadeMaps?.b || facadeMaps?.a || fallbackMats.b} emissive="#bae6fd" emissiveMap={fallbackMats.windowMask} emissiveIntensity={theme.windowGlow * 0.85} roughness={0.6} metalness={0.2} envMapIntensity={1.15} />
         </instancedMesh>
       )}
       {listC.length > 0 && (
-        <instancedMesh ref={towerCRef} args={[null, null, listC.length]} frustumCulled={false}>
+        <instancedMesh ref={towerCRef} args={[null, null, listC.length]} frustumCulled={false} castShadow receiveShadow>
           <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial color="#dbeafe" map={facadeMaps?.c || facadeMaps?.a || fallbackMats.c} roughnessMap={facadeMaps?.glassRough || null} metalnessMap={facadeMaps?.glassRough || null} emissive="#38bdf8" emissiveMap={fallbackMats.windowMask} emissiveIntensity={theme.windowGlow * 0.95} roughness={0.24} metalness={0.68} />
+          <meshStandardMaterial color="#dbeafe" map={facadeMaps?.c || facadeMaps?.a || fallbackMats.c} roughnessMap={facadeMaps?.glassRough || null} metalnessMap={facadeMaps?.glassRough || null} emissive="#38bdf8" emissiveMap={fallbackMats.windowMask} emissiveIntensity={theme.windowGlow * 0.95} roughness={0.2} metalness={0.75} envMapIntensity={1.55} />
         </instancedMesh>
       )}
       {roofs.length > 0 && (
-        <instancedMesh ref={roofRef} args={[null, null, roofs.length]} frustumCulled={false}>
+        <instancedMesh ref={roofRef} args={[null, null, roofs.length]} frustumCulled={false} castShadow receiveShadow>
           <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial color="#64748b" map={facadeMaps?.roof || null} roughness={0.75} metalness={0.2} />
+          <meshStandardMaterial color="#64748b" map={facadeMaps?.roof || null} roughness={0.75} metalness={0.22} />
         </instancedMesh>
       )}
     </group>
@@ -1443,6 +1713,7 @@ const RoadsideTrees = ({ isMobile, reducedMotion }) => {
       leafMat.alphaTest = 0.25;
       leafMat.side = THREE.DoubleSide;
       leafMat.transparent = false;
+      leafMat.customProgramCacheKey = () => 'roadside-tree-wind-v1';
       leafMat.onBeforeCompile = (shader) => {
         shader.uniforms.uWindTime = windUniform.current;
         shader.vertexShader = `uniform float uWindTime;\n${shader.vertexShader}`.replace(
@@ -1532,13 +1803,13 @@ const RoadsideTrees = ({ isMobile, reducedMotion }) => {
 
   return (
     <group>
-      <instancedMesh ref={planterRef} args={[null, null, data.planterMats.length]} frustumCulled={false}>
+      <instancedMesh ref={planterRef} args={[null, null, data.planterMats.length]} frustumCulled={false} castShadow receiveShadow>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#57534e" roughness={0.9} />
       </instancedMesh>
-      <instancedMesh ref={trunkRef} args={[data.trunkGeo, data.trunkMat, data.trunkMats.length]} frustumCulled={false} />
+      <instancedMesh ref={trunkRef} args={[data.trunkGeo, data.trunkMat, data.trunkMats.length]} frustumCulled={false} castShadow receiveShadow />
       {data.leafGeo && data.leafMats.length > 0 && (
-        <instancedMesh ref={leafRef} args={[data.leafGeo, data.leafMat, data.leafMats.length]} frustumCulled={false} />
+        <instancedMesh ref={leafRef} args={[data.leafGeo, data.leafMat, data.leafMats.length]} frustumCulled={false} castShadow receiveShadow />
       )}
     </group>
   );
@@ -1548,7 +1819,7 @@ const RoadsideMilestones = ({ lang, themeMode }) => {
   const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day;
   const stops = useMemo(() => [
     { t: 0.31, en: 'EXPERIENCE', hi: 'अनुभव', sub: '01 • ANDROID & 3D', accent: '#06b6d4' },
-    { t: 0.44, en: 'PROJECTS', hi: 'प्रोजेक्ट्स', sub: '02 • 30+ BUILDS', accent: '#ec4899' },
+    { t: 0.44, en: 'PROJECTS', hi: 'प्रोजेक्ट्स', sub: '02 • 31+ BUILDS', accent: '#ec4899' },
     { t: 0.56, en: 'IN THE LAB', hi: 'प्रयोगशाला', sub: '03 • ACTIVE REPOS', accent: '#f59e0b' },
     { t: 0.67, en: 'CERTIFICATIONS', hi: 'प्रमाणपत्र', sub: '04 • NASA & ISRO', accent: '#8b5cf6' },
   ].map((s) => {
@@ -1564,31 +1835,255 @@ const RoadsideMilestones = ({ lang, themeMode }) => {
     <group>
       {stops.map(({ en, point, yaw, tex, accent }) => (
         <group key={en} position={[point.x, DECK_Y, point.z]} rotation={[0, yaw, 0]}>
-          <mesh position={[-4.55, 3.1, 0]}>
+          <mesh position={[-4.55, 3.1, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.14, 0.18, 6.2, 8]} />
-            <meshStandardMaterial color="#334155" metalness={0.75} roughness={0.28} />
+            <meshStandardMaterial color="#334155" metalness={0.78} roughness={0.26} />
           </mesh>
-          <mesh position={[4.55, 3.1, 0]}>
+          <mesh position={[4.55, 3.1, 0]} castShadow receiveShadow>
             <cylinderGeometry args={[0.14, 0.18, 6.2, 8]} />
-            <meshStandardMaterial color="#334155" metalness={0.75} roughness={0.28} />
+            <meshStandardMaterial color="#334155" metalness={0.78} roughness={0.26} />
           </mesh>
-          <mesh position={[0, 6.1, 0]}>
+          <mesh position={[0, 6.1, 0]} castShadow receiveShadow>
             <boxGeometry args={[9.4, 0.24, 0.28]} />
-            <meshStandardMaterial color="#1e293b" metalness={0.7} roughness={0.3} />
+            <meshStandardMaterial color="#1e293b" metalness={0.75} roughness={0.28} />
           </mesh>
-          <mesh position={[0, 5.45, 0.16]}>
+          <mesh position={[0, 5.45, 0.16]} castShadow>
             <planeGeometry args={[5.4, 1.65]} />
-            <meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={themeMode === 'night' ? 0.95 : themeMode === 'sunset' ? 0.5 : 0.2} roughness={0.35} />
+            <meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={themeMode === 'night' ? 1.05 : themeMode === 'sunset' ? 0.55 : 0.22} roughness={0.32} />
           </mesh>
           <mesh position={[0, 5.45, -0.16]} rotation={[0, Math.PI, 0]}>
             <planeGeometry args={[5.4, 1.65]} />
-            <meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={themeMode === 'night' ? 0.7 : 0.15} roughness={0.35} />
+            <meshStandardMaterial map={tex} emissive="#ffffff" emissiveMap={tex} emissiveIntensity={themeMode === 'night' ? 0.75 : 0.16} roughness={0.32} />
           </mesh>
           <mesh position={[0, 6.26, 0]}>
             <boxGeometry args={[5.6, 0.08, 0.34]} />
             <meshStandardMaterial color={accent} emissive={accent} emissiveIntensity={theme.lampGlow} toneMapped={false} />
           </mesh>
         </group>
+      ))}
+    </group>
+  );
+};
+
+const OptionalStreetLamps = ({ url, isMobile, themeMode }) => {
+  const { scene } = useGLTF(url, true, true, extendGLTFLoader);
+  const coneRef = useRef(null);
+  const meshRefs = useRef([]);
+  const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day;
+
+  const data = useMemo(() => {
+    const normalized = normalizeGLB(scene, 5.6);
+    normalized.updateWorldMatrix(true, true);
+
+    const placements = [];
+    const cones = [];
+    const lampStops = isMobile ? 16 : 26;
+    const q = new THREE.Quaternion();
+    const one = new THREE.Vector3(1, 1, 1);
+
+    for (let i = 1; i < lampStops; i++) {
+      const { point, tangent, right } = getTrackFrame(i / lampStops);
+      const baseYaw = Math.atan2(tangent.x, tangent.z);
+      for (const side of [-1, 1]) {
+        const bx = point.x + right.x * side * (ROAD_HALF + 0.72);
+        const bz = point.z + right.z * side * (ROAD_HALF + 0.72);
+        if (minTrackDistXZ(bx, bz) < ROAD_HALF + 0.45) continue;
+        q.setFromAxisAngle(WORLD_UP, baseYaw + (side > 0 ? -Math.PI / 2 : Math.PI / 2));
+        placements.push(new THREE.Matrix4().compose(new THREE.Vector3(bx, DECK_Y + 0.16, bz), q, one));
+        cones.push(new THREE.Matrix4().compose(new THREE.Vector3(bx, DECK_Y + 2.65, bz), q, one));
+      }
+    }
+
+    const parts = [];
+    const glowMats = [];
+    const instM = new THREE.Matrix4();
+
+    normalized.traverse((o) => {
+      if (!o.isMesh || !o.geometry) return;
+      const srcMat = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!srcMat) return;
+      const matName = (srcMat.name || '').toLowerCase();
+      const objName = (o.name || '').toLowerCase();
+      const isGlow =
+        /glass|bulb|lamp|light|emissive/i.test(matName) ||
+        /glass|bulb/i.test(objName) ||
+        (srcMat.emissiveIntensity && srcMat.emissiveIntensity > 1);
+
+      const mat = srcMat.clone();
+      if (isGlow) {
+        mat.toneMapped = false;
+        if (!mat.emissive || mat.emissive.equals(new THREE.Color(0x000000))) {
+          mat.emissive = new THREE.Color('#fef08a');
+        }
+        glowMats.push(mat);
+      }
+
+      const matrices = [];
+      if (o.isInstancedMesh && o.count > 0) {
+        for (let p = 0; p < placements.length; p++) {
+          const base = placements[p].clone().multiply(o.matrixWorld);
+          for (let k = 0; k < o.count; k++) {
+            o.getMatrixAt(k, instM);
+            matrices.push(base.clone().multiply(instM));
+          }
+        }
+      } else {
+        for (let p = 0; p < placements.length; p++) {
+          matrices.push(placements[p].clone().multiply(o.matrixWorld));
+        }
+      }
+
+      parts.push({ geometry: o.geometry, material: mat, matrices, isGlow });
+    });
+
+    return { parts, glowMats, cones };
+  }, [scene, isMobile]);
+
+  useEffect(() => {
+    const intensity = themeMode === 'night' ? 8.5 : themeMode === 'sunset' ? 4.4 : 1.3;
+    data.glowMats.forEach((m) => {
+      m.emissiveIntensity = intensity;
+      m.needsUpdate = true;
+    });
+  }, [themeMode, data]);
+
+  useEffect(() => {
+    data.parts.forEach((part, idx) => {
+      const ref = meshRefs.current[idx];
+      if (!ref) return;
+      part.matrices.forEach((m, i) => ref.setMatrixAt(i, m));
+      ref.instanceMatrix.needsUpdate = true;
+    });
+    if (coneRef.current) {
+      data.cones.forEach((m, i) => coneRef.current.setMatrixAt(i, m));
+      coneRef.current.instanceMatrix.needsUpdate = true;
+    }
+  }, [data, theme.lampConeOpacity]);
+
+  useEffect(() => () => {
+    data.parts.forEach((p) => p.material?.dispose());
+  }, [data]);
+
+  if (!data.parts.length) return null;
+
+  return (
+    <group>
+      {data.parts.map((part, idx) => (
+        <instancedMesh
+          key={idx}
+          ref={(el) => { meshRefs.current[idx] = el; }}
+          args={[part.geometry, part.material, part.matrices.length]}
+          frustumCulled={false}
+          castShadow={!part.isGlow}
+          receiveShadow={!part.isGlow}
+        />
+      ))}
+      {theme.lampConeOpacity > 0 && data.cones.length > 0 && (
+        <instancedMesh ref={coneRef} args={[null, null, data.cones.length]} frustumCulled={false}>
+          <coneGeometry args={[2.3, 5.1, 12, 1, true]} />
+          <meshBasicMaterial color="#fef08a" transparent opacity={theme.lampConeOpacity} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+        </instancedMesh>
+      )}
+    </group>
+  );
+};
+
+const OptionalRoadsideBillboards = ({ url, lang, themeMode }) => {
+  const { scene } = useGLTF(url, true, true, extendGLTFLoader);
+
+  const boards = useMemo(() => {
+    const base = normalizeGLB(scene, 7.6);
+    const defs = [
+      {
+        t: 0.28, side: 1, accent: '#06b6d4',
+        eyebrowEn: 'ANDROID • 3D WEBGL • AI', eyebrowHi: 'एंड्रॉइड • 3D WEBGL • AI',
+        titleEn: 'ISHAN MALL', titleHi: 'ईशान मल्ल',
+        subEn: '31+ LIVE APPS, GAMES & SIMULATORS', subHi: '31+ लाइव ऐप्स, गेम्स व सिमुलेटर',
+      },
+      {
+        t: 0.40, side: -1, accent: '#ec4899',
+        eyebrowEn: 'GOOGLE PLAY STORE', eyebrowHi: 'गूगल प्ले स्टोर',
+        titleEn: 'GALLERYBOX', titleHi: 'गैलरीबॉक्स',
+        subEn: 'KOTLIN • JETPACK COMPOSE • HILT', subHi: 'KOTLIN • JETPACK COMPOSE • HILT',
+      },
+      {
+        t: 0.52, side: 1, accent: '#6366f1',
+        eyebrowEn: '3D ASTROPHYSICS & HYDRODYNAMICS', eyebrowHi: '3D एस्ट्रोफिजिक्स व सिमुलेशन',
+        titleEn: 'COSMIC CODEX', titleHi: 'कॉस्मिक कोडेक्स',
+        subEn: 'CUSTOM GLSL SHADERS • THREE.JS', subHi: 'कस्टम GLSL शेडर्स • THREE.JS',
+      },
+      {
+        t: 0.64, side: -1, accent: '#f59e0b',
+        eyebrowEn: 'SPACE & REMOTE SENSING', eyebrowHi: 'अंतरिक्ष व रिमोट सेंसिंग',
+        titleEn: 'NASA & ISRO', titleHi: 'नासा व इसरो',
+        subEn: '20+ CERTIFIED TECHNICAL COURSES', subHi: '20+ प्रमाणित तकनीकी पाठ्यक्रम',
+      },
+    ];
+
+    const items = [];
+    const customMats = [];
+    const customTexs = [];
+
+    defs.forEach((d) => {
+      const { point, tangent, right } = getTrackFrame(d.t);
+      const lat = SIDEWALK_OUTER + 1.15;
+      const x = point.x + right.x * d.side * lat;
+      const z = point.z + right.z * d.side * lat;
+      if (minTrackDistXZ(x, z) < SIDEWALK_OUTER + 0.5) return;
+
+      const obj = cloneObjectSafe(base);
+      let panelMat = null;
+      let panelTex = null;
+
+      obj.traverse((c) => {
+        if (!c.isMesh) return;
+        c.castShadow = true;
+        c.receiveShadow = true;
+        const n = (c.name || '').toLowerCase();
+        if (n.includes('billboard_panel') || n === 'sm_billboard_panel_4') {
+          const origFlipY = c.material?.map ? c.material.map.flipY : false;
+          panelTex = makeBillboardTex(
+            lang === 'hi' ? d.eyebrowHi : d.eyebrowEn,
+            lang === 'hi' ? d.titleHi : d.titleEn,
+            lang === 'hi' ? d.subHi : d.subEn,
+            d.accent,
+            origFlipY
+          );
+          panelMat = new THREE.MeshStandardMaterial({
+            map: panelTex,
+            emissive: new THREE.Color('#ffffff'),
+            emissiveMap: panelTex,
+            emissiveIntensity: 0.25,
+            roughness: 0.35,
+            metalness: 0.08,
+          });
+          c.material = panelMat;
+          customMats.push(panelMat);
+          customTexs.push(panelTex);
+        }
+      });
+
+      const yaw = Math.atan2(-tangent.x, -tangent.z) + (d.side > 0 ? -0.34 : 0.34);
+      items.push({ obj, pos: [x, GROUND_Y + 0.05, z], yaw, panelMat });
+    });
+
+    return { items, customMats, customTexs };
+  }, [scene, lang]);
+
+  useEffect(() => {
+    const glow = themeMode === 'night' ? 1.15 : themeMode === 'sunset' ? 0.6 : 0.22;
+    boards.customMats.forEach((m) => { m.emissiveIntensity = glow; });
+  }, [themeMode, boards]);
+
+  useEffect(() => () => {
+    boards.customMats.forEach((m) => m.dispose());
+    boards.customTexs.forEach((t) => t.dispose());
+  }, [boards]);
+
+  return (
+    <group>
+      {boards.items.map((b, i) => (
+        <primitive key={i} object={b.obj} position={b.pos} rotation={[0, b.yaw, 0]} />
       ))}
     </group>
   );
@@ -1699,46 +2194,40 @@ const OptionalBusStops = ({ url }) => {
   return <group>{stops.map((s, i) => <primitive key={i} object={s.obj} position={s.pos} rotation={[0, s.rot, 0]} />)}</group>;
 };
 
-const OptionalGLBProps = ({ scrollYProgress, isMobile, reducedMotion }) => {
-  const [avail, setAvail] = useState({});
-  useEffect(() => {
-    let active = true;
-    Promise.all(
-      Object.entries(OPTIONAL_MODELS).map(async ([k, url]) => {
-        try {
-          const res = await fetch(url, { method: 'HEAD' });
-          const ct = res.headers.get('content-type') || '';
-          return [k, res.ok && !ct.includes('text/html')];
-        } catch {
-          return [k, false];
-        }
-      })
-    ).then((entries) => { if (active) setAvail(Object.fromEntries(entries)); });
-    return () => { active = false; };
-  }, []);
+const OptionalGLBProps = ({ avail, scrollYProgress, isMobile, reducedMotion, lang, themeMode }) => (
+  <group>
+    {avail.lamp && (
+      <SceneErrorBoundary>
+        <Suspense fallback={null}>
+          <OptionalStreetLamps url={OPTIONAL_MODELS.lamp} isMobile={isMobile} themeMode={themeMode} />
+        </Suspense>
+      </SceneErrorBoundary>
+    )}
+    {avail.billboard && (
+      <SceneErrorBoundary>
+        <Suspense fallback={null}>
+          <OptionalRoadsideBillboards url={OPTIONAL_MODELS.billboard} lang={lang} themeMode={themeMode} />
+        </Suspense>
+      </SceneErrorBoundary>
+    )}
+    {avail.drone && (
+      <SceneErrorBoundary><Suspense fallback={null}><OptionalHoverDrone url={OPTIONAL_MODELS.drone} scrollYProgress={scrollYProgress} reducedMotion={reducedMotion} /></Suspense></SceneErrorBoundary>
+    )}
+    {avail.airship && (
+      <SceneErrorBoundary><Suspense fallback={null}><OptionalSkyAirship url={OPTIONAL_MODELS.airship} scrollYProgress={scrollYProgress} reducedMotion={reducedMotion} /></Suspense></SceneErrorBoundary>
+    )}
+    {avail.cone && (
+      <SceneErrorBoundary><Suspense fallback={null}><OptionalRoadsideCones url={OPTIONAL_MODELS.cone} /></Suspense></SceneErrorBoundary>
+    )}
+    {avail.bench && (
+      <SceneErrorBoundary><Suspense fallback={null}><OptionalSidewalkBenches url={OPTIONAL_MODELS.bench} isMobile={isMobile} /></Suspense></SceneErrorBoundary>
+    )}
+    {avail.busStop && (
+      <SceneErrorBoundary><Suspense fallback={null}><OptionalBusStops url={OPTIONAL_MODELS.busStop} /></Suspense></SceneErrorBoundary>
+    )}
+  </group>
+);
 
-  return (
-    <group>
-      {avail.drone && (
-        <SceneErrorBoundary><Suspense fallback={null}><OptionalHoverDrone url={OPTIONAL_MODELS.drone} scrollYProgress={scrollYProgress} reducedMotion={reducedMotion} /></Suspense></SceneErrorBoundary>
-      )}
-      {avail.airship && (
-        <SceneErrorBoundary><Suspense fallback={null}><OptionalSkyAirship url={OPTIONAL_MODELS.airship} scrollYProgress={scrollYProgress} reducedMotion={reducedMotion} /></Suspense></SceneErrorBoundary>
-      )}
-      {avail.cone && (
-        <SceneErrorBoundary><Suspense fallback={null}><OptionalRoadsideCones url={OPTIONAL_MODELS.cone} /></Suspense></SceneErrorBoundary>
-      )}
-      {avail.bench && (
-        <SceneErrorBoundary><Suspense fallback={null}><OptionalSidewalkBenches url={OPTIONAL_MODELS.bench} isMobile={isMobile} /></Suspense></SceneErrorBoundary>
-      )}
-      {avail.busStop && (
-        <SceneErrorBoundary><Suspense fallback={null}><OptionalBusStops url={OPTIONAL_MODELS.busStop} /></Suspense></SceneErrorBoundary>
-      )}
-    </group>
-  );
-};
-
-// CameraRig: Smooth scroll-following + Hood/Orbit modes + live telemetry HUD
 const CameraRig = ({ scrollYProgress, isMobile, reducedMotion, cameraMode, telemetryRef }) => {
   const { camera } = useThree();
   const orbitRef = useRef(null);
@@ -1824,7 +2313,6 @@ const CameraRig = ({ scrollYProgress, isMobile, reducedMotion, cameraMode, telem
   return null;
 };
 
-// Sleek fallback roadster shown immediately while GLB downloads
 const CarSoftShadow = () => {
   const tex = useMemo(() => {
     const c = document.createElement('canvas');
@@ -1833,10 +2321,10 @@ const CarSoftShadow = () => {
     ctx.clearRect(0, 0, 256, 512);
     ctx.save(); ctx.translate(128, 256); ctx.scale(1, 2);
     const g = ctx.createRadialGradient(0, 0, 12, 0, 0, 118);
-    g.addColorStop(0, 'rgba(10,15,28,0.72)');
-    g.addColorStop(0.55, 'rgba(10,15,28,0.42)');
-    g.addColorStop(0.82, 'rgba(10,15,28,0.12)');
-    g.addColorStop(1, 'rgba(10,15,28,0)');
+    g.addColorStop(0, 'rgba(6,10,20,0.78)');
+    g.addColorStop(0.55, 'rgba(6,10,20,0.44)');
+    g.addColorStop(0.82, 'rgba(6,10,20,0.12)');
+    g.addColorStop(1, 'rgba(6,10,20,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 118, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     const t = new THREE.CanvasTexture(c);
@@ -1845,11 +2333,52 @@ const CarSoftShadow = () => {
   }, []);
   useEffect(() => () => tex.dispose(), [tex]);
   return (
-    <mesh position={[0, DECK_Y + 0.035, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+    <mesh position={[0, DECK_Y + 0.032, 0]} rotation={[-Math.PI / 2, 0, 0]}>
       <planeGeometry args={[2.75, 5.4]} />
       <meshBasicMaterial map={tex} transparent depthWrite={false} />
     </mesh>
   );
+};
+
+const VolumetricBeamMaterial = ({ opacity }) => {
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    uniforms: {
+      uOpacity: { value: opacity },
+      uColor: { value: new THREE.Color('#fff9db') },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        vUv = uv;
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalize(normalMatrix * normal);
+        vViewDir = normalize(-mvPos.xyz);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      uniform float uOpacity;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vViewDir;
+      void main() {
+        float axial = pow(clamp(vUv.y, 0.0, 1.0), 1.7);
+        float edge = pow(abs(dot(normalize(vNormal), normalize(vViewDir))), 1.35);
+        gl_FragColor = vec4(uColor, axial * edge * uOpacity);
+      }
+    `,
+  }), []);
+
+  useEffect(() => { mat.uniforms.uOpacity.value = opacity; }, [opacity, mat]);
+  useEffect(() => () => mat.dispose(), [mat]);
+  return <primitive object={mat} attach="material" />;
 };
 
 const FallbackRoadster = ({ scrollYProgress, reducedMotion, carPaint, roofOpen }) => {
@@ -1880,18 +2409,18 @@ const FallbackRoadster = ({ scrollYProgress, reducedMotion, carPaint, roofOpen }
 
   return (
     <group ref={ref} position={[START_POINT.x, START_POINT.y, START_POINT.z]}>
-      <mesh position={[0, 0.48, 0]}>
+      <mesh position={[0, 0.48, 0]} castShadow receiveShadow>
         <boxGeometry args={[2.0, 0.5, 4.5]} />
-        <meshStandardMaterial color={paint.hex} metalness={paint.metalness} roughness={paint.roughness} />
+        <meshPhysicalMaterial color={paint.hex} metalness={paint.metalness} roughness={paint.roughness} clearcoat={paint.clearcoat} clearcoatRoughness={0.08} />
       </mesh>
       {!roofOpen && (
-        <mesh position={[0, 0.85, 0.15]}>
+        <mesh position={[0, 0.85, 0.15]} castShadow>
           <boxGeometry args={[1.45, 0.34, 1.9]} />
-          <meshStandardMaterial color="#0f172a" metalness={0.8} roughness={0.15} />
+          <meshPhysicalMaterial color="#0f172a" metalness={0.85} roughness={0.12} clearcoat={1} />
         </mesh>
       )}
       {[[-0.95, 0.34, -1.35], [0.95, 0.34, -1.35], [-0.95, 0.34, 1.35], [0.95, 0.34, 1.35]].map((pos, i) => (
-        <mesh key={i} position={pos} rotation={[0, 0, Math.PI / 2]}>
+        <mesh key={i} position={pos} rotation={[0, 0, Math.PI / 2]} castShadow>
           <cylinderGeometry args={[0.34, 0.34, 0.28, 16]} />
           <meshStandardMaterial color="#1e293b" roughness={0.7} />
         </mesh>
@@ -1901,7 +2430,6 @@ const FallbackRoadster = ({ scrollYProgress, reducedMotion, carPaint, roofOpen }
   );
 };
 
-// Full Lamborghini Aventador Roadster controller (StrictMode safe, active wing + roof + steering)
 const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint, roofOpen, wingMode, themeMode }) => {
   const carGroup = useRef(null);
   const targetPos = useRef(new THREE.Vector3());
@@ -1911,6 +2439,13 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
   const phys = useRef({ last: 0, speed: 0, dir: 0, reversing: false, yaw: 0, brakeGlow: 3.5, steerAngle: 0, roofAnim: 0, wingAnim: 0 });
   const { scene: rawScene } = useGLTF(url, true, true, extendGLTFLoader);
   const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day;
+
+  const glowPools = useMemo(() => ({
+    head: makeGlowPoolTex('rgba(255,250,220,0.42)', 'rgba(255,244,195,0.14)'),
+    tail: makeGlowPoolTex('rgba(255,36,36,0.38)', 'rgba(255,20,20,0.12)'),
+  }), []);
+
+  useEffect(() => () => { glowPools.head.dispose(); glowPools.tail.dispose(); }, [glowPools]);
 
   const { carScene, rig, transform } = useMemo(() => {
     const cloned = cloneObjectSafe(rawScene);
@@ -1986,6 +2521,9 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
       const matName = (mat.name || '').toLowerCase();
       const parentName = (c.parent?.parent?.name || c.parent?.name || '').toLowerCase();
 
+      c.castShadow = !mat.transparent;
+      c.receiveShadow = true;
+
       mBox.setFromObject(c);
       mBox.getCenter(mCenter);
       mBox.getSize(mSize);
@@ -2013,7 +2551,8 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
         if (!cm) {
           cm = mat.clone();
           cm.map = null;
-          if ('clearcoat' in cm) { cm.clearcoat = 1.0; cm.clearcoatRoughness = 0.06; }
+          cm.envMapIntensity = 1.65;
+          if ('clearcoat' in cm) { cm.clearcoat = 1.0; cm.clearcoatRoughness = 0.05; }
           bodyMap.set(mat, cm);
           bodies.push(cm);
         }
@@ -2042,8 +2581,15 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
         c.material = cm;
       } else if (parentName.includes('disc') || parentName.includes('wheel') || parentName.includes('rim')) {
         const cm = mat.clone();
-        cm.metalness = Math.max(cm.metalness ?? 0, 0.78);
-        cm.roughness = Math.min(cm.roughness ?? 1, 0.25);
+        cm.metalness = Math.max(cm.metalness ?? 0, 0.84);
+        cm.roughness = Math.min(cm.roughness ?? 1, 0.22);
+        cm.envMapIntensity = 1.5;
+        extraMats.push(cm);
+        c.material = cm;
+      } else if (mat.transparent || /glass|window|windshield/i.test(matName)) {
+        const cm = mat.clone();
+        cm.envMapIntensity = 1.8;
+        if ('roughness' in cm) cm.roughness = Math.min(cm.roughness ?? 0.2, 0.08);
         extraMats.push(cm);
         c.material = cm;
       }
@@ -2174,11 +2720,19 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
       {theme.beamOpacity > 0 && (
         <group position={[0, beamY, beamZ]}>
           {[-0.68, 0.68].map((x) => (
-            <mesh key={x} position={[x, -0.16, -3.1]} rotation={[-Math.PI / 2 + 0.06, 0, 0]}>
-              <coneGeometry args={[1.15, 6.4, 16, 1, true]} />
-              <meshBasicMaterial color="#fff9db" transparent opacity={theme.beamOpacity} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} />
+            <mesh key={x} position={[x, -0.16, -3.4]} rotation={[-Math.PI / 2 + 0.06, 0, 0]}>
+              <coneGeometry args={[1.35, 7.2, 20, 1, true]} />
+              <VolumetricBeamMaterial opacity={theme.beamOpacity} />
             </mesh>
           ))}
+          <mesh position={[0, -beamY + 0.04, -4.4]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[5.4, 8.6]} />
+            <meshBasicMaterial map={glowPools.head} transparent opacity={themeMode === 'night' ? 0.95 : 0.48} depthWrite={false} blending={THREE.AdditiveBlending} />
+          </mesh>
+          <mesh position={[0, -beamY + 0.04, Math.abs(beamZ) * 2.1 + 1.2]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[3.4, 3.6]} />
+            <meshBasicMaterial map={glowPools.tail} transparent opacity={themeMode === 'night' ? 0.85 : 0.4} depthWrite={false} blending={THREE.AdditiveBlending} />
+          </mesh>
         </group>
       )}
       <CarSoftShadow />
@@ -2186,7 +2740,6 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
   );
 };
 
-// Auto-resolves /aventador.glb, /car.glb, or /lamborghini_aventador_roadster__www.vecarz.com.glb
 const SmartRacingCar = (props) => {
   const [carUrl, setCarUrl] = useState(null);
 
@@ -2236,6 +2789,23 @@ const LoaderOverlay = () => {
 
 const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, carPaint, roofOpen, wingMode, cameraMode, telemetryRef, lang }) => {
   const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day;
+  const [avail, setAvail] = useState({});
+
+  useEffect(() => {
+    let active = true;
+    Promise.all(
+      Object.entries(OPTIONAL_MODELS).map(async ([k, url]) => {
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          const ct = res.headers.get('content-type') || '';
+          return [k, res.ok && !ct.includes('text/html')];
+        } catch {
+          return [k, false];
+        }
+      })
+    ).then((entries) => { if (active) setAvail(Object.fromEntries(entries)); });
+    return () => { active = false; };
+  }, []);
 
   return (
     <div
@@ -2244,15 +2814,27 @@ const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, ca
       style={{ backgroundColor: theme.fog }}
     >
       <Canvas
-        dpr={isMobile ? 1 : [1, 1.25]}
+        shadows="soft"
+        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
         camera={{
           position: [START_POINT.x - 2.6, START_POINT.y + 2.5, START_POINT.z + 8.4],
           fov: isMobile ? 56 : 48,
           near: 0.3,
-          far: 145,
+          far: 150,
         }}
-        gl={{ alpha: false, antialias: !isMobile, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
-        onCreated={({ gl }) => gl.setClearColor(theme.fog)}
+        gl={{
+          alpha: false,
+          antialias: true,
+          powerPreference: 'high-performance',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: theme.exposure,
+          outputColorSpace: THREE.SRGBColorSpace,
+        }}
+        onCreated={({ gl }) => {
+          gl.shadowMap.enabled = true;
+          gl.shadowMap.type = THREE.PCFSoftShadowMap;
+          gl.setClearColor(theme.fog);
+        }}
       >
         <CameraRig
           scrollYProgress={scrollYProgress}
@@ -2261,24 +2843,25 @@ const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, ca
           cameraMode={cameraMode}
           telemetryRef={telemetryRef}
         />
-        <SkyDome themeMode={themeMode} />
+        <SkyDome themeMode={themeMode} reducedMotion={reducedMotion} />
 
         <SceneErrorBoundary>
-          <Environment resolution={isMobile ? 32 : 64} frames={1}>
-            <Lightformer form="rect" intensity={theme.envInt} color={theme.envTop} position={[0, 12, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[24, 24, 1]} />
-            <Lightformer form="ring" intensity={theme.envInt * 0.9} color={theme.envSide} position={[12, 4, 8]} rotation={[0, -Math.PI / 2, 0]} scale={[12, 12, 1]} />
-            <Lightformer form="rect" intensity={theme.envInt * 0.7} color={theme.horizon} position={[-12, 3, -8]} rotation={[0, Math.PI / 2, 0]} scale={[18, 6, 1]} />
+          <Environment key={themeMode} resolution={isMobile ? 64 : 128} frames={1}>
+            <Lightformer form="rect" intensity={theme.envInt * 1.15} color={theme.envTop} position={[0, 14, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[28, 28, 1]} />
+            <Lightformer form="ring" intensity={theme.envInt * 1.1} color={theme.envSide} position={[14, 5, 8]} rotation={[0, -Math.PI / 2, 0]} scale={[14, 14, 1]} />
+            <Lightformer form="rect" intensity={theme.envInt * 0.9} color={theme.horizon} position={[-14, 4, -8]} rotation={[0, Math.PI / 2, 0]} scale={[20, 7, 1]} />
+            <Lightformer form="circle" intensity={theme.envInt * 1.6} color={theme.sunGlowColor} position={theme.sunPos} scale={8} />
           </Environment>
         </SceneErrorBoundary>
 
         <hemisphereLight args={[theme.hemiSky, theme.hemiGround, theme.hemiInt]} />
-        <directionalLight position={theme.sunPos} intensity={theme.sunInt} color={theme.sunColor} />
+        <DynamicSunLight scrollYProgress={scrollYProgress} themeMode={themeMode} isMobile={isMobile} />
         <directionalLight position={[-20, 18, -24]} intensity={theme.fillInt} color={theme.fillColor} />
-        <fog attach="fog" args={[theme.fog, 34, isMobile ? 88 : 114]} />
+        <fog attach="fog" args={[theme.fog, 36, isMobile ? 92 : 122]} />
 
-        <SceneErrorBoundary fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} />}>
-          <Suspense fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} />}>
-            <TexturedCityRoad isMobile={isMobile} themeMode={themeMode} />
+        <SceneErrorBoundary fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} />}>
+          <Suspense fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} />}>
+            <TexturedCityRoad isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} />
           </Suspense>
         </SceneErrorBoundary>
 
@@ -2304,13 +2887,26 @@ const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, ca
           themeMode={themeMode}
         />
 
-        <OptionalGLBProps scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} />
+        <SpeedParticles
+          scrollYProgress={scrollYProgress}
+          telemetryRef={telemetryRef}
+          reducedMotion={reducedMotion}
+          themeMode={themeMode}
+        />
+
+        <OptionalGLBProps
+          avail={avail}
+          scrollYProgress={scrollYProgress}
+          isMobile={isMobile}
+          reducedMotion={reducedMotion}
+          lang={lang}
+          themeMode={themeMode}
+        />
       </Canvas>
     </div>
   );
 };
 
-// Bottom-right stacked 3D Garage + Telemetry Speedometer (keeps left headings unobstructed)
 const CarControlsAndHUD = ({ carPaint, setCarPaint, roofOpen, setRoofOpen, wingMode, setWingMode, cameraMode, setCameraMode, telemetryRef }) => {
   const { t, lang } = useContext(TranslationContext);
   const [expanded, setExpanded] = useState(false);
@@ -2319,10 +2915,9 @@ const CarControlsAndHUD = ({ carPaint, setCarPaint, roofOpen, setRoofOpen, wingM
   useEffect(() => {
     let raf = 0;
     const checkpoints = [
-      [0.12, 'Hero', 'होम'],
-      [0.24, 'Experience', 'अनुभव'],
-      [0.36, 'Skills', 'कौशल'],
-      [0.58, 'Projects', 'प्रोजेक्ट्स'],
+      [0.14, 'Hero', 'होम'],
+      [0.28, 'Experience', 'अनुभव'],
+      [0.56, 'Projects', 'प्रोजेक्ट्स'],
       [0.72, 'Lab', 'प्रयोगशाला'],
       [0.88, 'Certifications', 'प्रमाणपत्र'],
       [1.01, 'Contact', 'संपर्क'],
@@ -2497,7 +3092,7 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleThe
   const { t } = useContext(TranslationContext);
   const [isOpen, setIsOpen] = useState(false);
   const links = [
-    ['Experience', 'अनुभव', '#experience'], ['Skills', 'कौशल', '#skills'], ['Projects', 'प्रोजेक्ट्स', '#projects'],
+    ['Experience', 'अनुभव', '#experience'], ['Projects', 'प्रोजेक्ट्स', '#projects'],
     ['Lab', 'प्रयोगशाला', '#lab'], ['Certifications', 'प्रमाणपत्र', '#training'], ['Contact', 'संपर्क', '#contact'],
   ];
   const toggleVoice = () => { playUISound(); setVoiceEnabled(!voiceEnabled); window.speechSynthesis?.cancel(); };
@@ -2615,37 +3210,6 @@ const ProfileAndExperience = () => {
   );
 };
 
-const SkillsMatrixSection = () => {
-  const { t } = useContext(TranslationContext);
-  return (
-    <section id="skills" aria-labelledby="heading-skills" className="py-10 md:py-14 relative z-10 pointer-events-none">
-      <div className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto">
-        <div className="mb-6 inline-block bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md">
-          <Text3D as="h2" id="heading-skills" depth={3} className="tts-card text-2xl md:text-3xl font-black tracking-tight cursor-pointer">{t('Technical Skills', 'तकनीकी कौशल')}</Text3D>
-          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Production tools across mobile, 3D WebGL, cloud infrastructure, and satellite remote sensing.', 'मोबाइल, 3D WebGL, क्लाउड और उपग्रह रिमोट सेंसिंग तकनीकें।')}</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {SKILLS_MATRIX.map(({ titleEn, titleHi, icon: Icon, color, bg, skills }) => (
-            <div key={titleEn} onClick={playUISound} className="tts-card p-5 rounded-2xl border bg-white/95 backdrop-blur-md border-slate-200/80 shadow-md flex flex-col gap-3 cursor-pointer">
-              <div className="flex items-center gap-2.5">
-                <div className={`p-2 rounded-xl border ${bg}`}><Icon size={18} className={color} /></div>
-                <h3 className="text-sm font-black text-slate-900 leading-tight">{t(titleEn, titleHi)}</h3>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {skills.map((skill) => (
-                  <span key={skill} className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200/70">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const ProjectsSection = () => {
   const { t } = useContext(TranslationContext);
   const [search, setSearch] = useState('');
@@ -2666,49 +3230,7 @@ const ProjectsSection = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-10 pointer-events-auto">
         <div className="mb-6 inline-block bg-white/95 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-slate-200/80 shadow-md">
           <Text3D as="h2" id="heading-projects" depth={3} className="tts-card text-3xl md:text-4xl font-black tracking-tight cursor-pointer">{t('Projects', 'प्रोजेक्ट्स')}</Text3D>
-          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('Flagship engineering builds plus 30+ live Android apps, 3D web games, and extensions.', 'प्रमुख प्रोजेक्ट्स और 30+ लाइव एंड्रॉइड ऐप्स, 3D गेम्स व एक्सटेंशन।')}</p>
-        </div>
-
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-black mb-3 shadow-sm">
-            <Star size={13} className="fill-amber-500 text-amber-500" />
-            {t('Flagship Builds', 'प्रमुख प्रोजेक्ट्स')}
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {FLAGSHIP_PROJECTS.map((cs) => {
-              const Icon = cs.icon;
-              return (
-                <a
-                  key={cs.title}
-                  href={cs.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={playUISound}
-                  className="tts-card p-5 rounded-3xl border border-slate-200/90 bg-white/95 hover:bg-white shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between gap-3 group"
-                >
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className={`p-2.5 rounded-2xl text-white bg-gradient-to-br ${cs.accent} shadow-md`}><Icon size={20} /></div>
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-slate-100 text-slate-700 border border-slate-200">{t(cs.badgeEn, cs.badgeHi)}</span>
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-black text-slate-900 flex items-center gap-1.5">
-                        {cs.title}
-                        <ArrowUpRight size={17} className="text-slate-400 group-hover:text-pink-500 transition-colors" />
-                      </h3>
-                      <p className="text-[11px] font-bold text-cyan-700 mt-0.5">{t(cs.metricsEn, cs.metricsHi)}</p>
-                    </div>
-                    <p className="text-xs font-medium text-slate-600 leading-relaxed">{t(cs.descEn, cs.descHi)}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
-                    {cs.stack.map((tech) => (
-                      <span key={tech} className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-50 text-slate-700 border border-slate-200/80">{tech}</span>
-                    ))}
-                  </div>
-                </a>
-              );
-            })}
-          </div>
+          <p className="tts-card mt-1 text-xs md:text-sm font-bold text-slate-600">{t('31+ live Android apps, 3D web simulators, games, and browser extensions.', '31+ लाइव एंड्रॉइड ऐप्स, 3D सिमुलेटर, गेम्स और ब्राउज़र एक्सटेंशन।')}</p>
         </div>
 
         <div className="relative max-w-2xl mb-4 group">
@@ -3138,7 +3660,6 @@ export default function App() {
           <div className={cameraMode === 'orbit' ? 'opacity-15 pointer-events-none transition-opacity duration-300' : 'opacity-100 transition-opacity duration-300'}>
             <Hero rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} themeMode={themeMode} />
             <ProfileAndExperience />
-            <SkillsMatrixSection />
             <ProjectsSection />
             <UnderConstructionSection />
             <TrainingCertificationsSection />
