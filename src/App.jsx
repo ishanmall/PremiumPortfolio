@@ -189,61 +189,94 @@ const HELV_W = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
 const HELV_B = [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
 
 const generatePortfolioPDF = () => {
-  const PAGE_W = 595.28, PAGE_H = 841.89, M = 36, RIGHT_X = PAGE_W - M;
-  const BLUE = [0.067, 0.333, 0.8], DARK = [0.2, 0.2, 0.2], BLACK = [0, 0, 0], cmds = [], annots = [];
+  const PAGE_W = 595.28, PAGE_H = 841.89, M = 38, RIGHT_X = PAGE_W - M;
+  const NAVY = [0.06, 0.10, 0.19], INDIGO = [0.15, 0.24, 0.56], CYAN = [0.02, 0.62, 0.78], PINK = [0.88, 0.22, 0.54];
+  const BLUE = [0.05, 0.35, 0.78], DARK = [0.22, 0.26, 0.34], BLACK = [0.08, 0.10, 0.14], WHITE = [1, 1, 1], SKY = [0.78, 0.91, 0.99], LINK_LT = [0.42, 0.90, 0.99];
+  const cmds = [], annots = [];
+
   const measureText = (str, size, bold = false) => {
     const tbl = bold ? HELV_B : HELV_W; let u = 0;
     for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); u += c === 0x2022 ? 350 : c === 0x2013 ? 556 : c === 0x2014 ? 1000 : c >= 32 && c <= 126 ? tbl[c - 32] : 500; }
     return (u / 1000) * size;
   };
-  const enc = (str) => [...str].map((ch) => { const c = ch.charCodeAt(0); return ch === '\\' ? '\\\\' : ch === '(' ? '\\(' : ch === ')' ? '\\)' : c === 0x2022 ? '\\225' : c === 0x2013 ? '\\226' : c === 0x2014 ? '\\227' : c === 0x2018 || c === 0x2019 ? "'" : c === 0x201c || c === 0x201d ? '"' : c >= 32 && c <= 126 ? ch : ' '; }).join('');
+  const enc = (str) => [...str].map((ch) => { const c = ch.charCodeAt(0); return ch === '\\' ? '\\\\' : ch === '(' ? '\\(' : ch === ')' ? '\\)' : c === 0x2022 ? '\\225' : c === 0x2013 ? '-' : c === 0x2014 ? '-' : c === 0x2018 || c === 0x2019 ? "'" : c === 0x201c || c === 0x201d ? '"' : c >= 32 && c <= 126 ? ch : ' '; }).join('');
+  const fillRect = (x, yy, w, h, rgb) => cmds.push(`${rgb.join(' ')} rg ${x.toFixed(2)} ${yy.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+  const strokeRect = (x, yy, w, h, rgb, lw = 1) => cmds.push(`${rgb.join(' ')} RG ${lw} w ${x.toFixed(2)} ${yy.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re S`);
+  const drawLine = (x1, y1, x2, y2, rgb, lw = 0.8) => cmds.push(`${rgb.join(' ')} RG ${lw} w ${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
+  const drawPoly = (pts, rgb, lw = 0.8, fill = false) => {
+    const p = pts.map(([x, y], i) => `${x.toFixed(2)} ${y.toFixed(2)} ${i === 0 ? 'm' : 'l'}`).join(' ');
+    cmds.push(fill ? `${rgb.join(' ')} rg ${p} h f` : `${rgb.join(' ')} RG ${lw} w ${p} h S`);
+  };
+  const drawEllipse = (cx, cy, rx, ry, rotDeg, rgb, lw = 0.7, fill = false, segs = 36) => {
+    const rad = (rotDeg * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad), pts = [];
+    for (let i = 0; i < segs; i++) {
+      const a = (i / segs) * Math.PI * 2, lx = Math.cos(a) * rx, ly = Math.sin(a) * ry;
+      pts.push([cx + lx * cos - ly * sin, cy + lx * sin + ly * cos]);
+    }
+    drawPoly(pts, rgb, lw, fill);
+  };
+  const drawStar = (cx, cy, r, rgb) => {
+    const pts = [];
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4, d = i % 2 === 0 ? r : r * 0.28;
+      pts.push([cx + Math.cos(a) * d, cy + Math.sin(a) * d]);
+    }
+    drawPoly(pts, rgb, 0.5, true);
+  };
   const drawText = (txt, x, yy, s = 9.5, b = false, rgb = BLACK) => cmds.push(`BT /${b ? 'F2' : 'F1'} ${s.toFixed(2)} Tf ${rgb.join(' ')} rg 1 0 0 1 ${x.toFixed(2)} ${yy.toFixed(2)} Tm (${enc(txt)}) Tj ET`);
-  const drawLink = (lbl, uri, x, yy, s = 9.5, b = false) => {
+  const drawLink = (lbl, uri, x, yy, s = 9.5, b = false, rgb = BLUE) => {
     const cl = String(lbl).trim(), w = measureText(cl, s, b);
-    drawText(cl, x, yy, s, b, BLUE);
-    cmds.push(`${BLUE.join(' ')} RG 0.55 w ${x.toFixed(2)} ${(yy - 1.3).toFixed(2)} m ${(x + w).toFixed(2)} ${(yy - 1.3).toFixed(2)} l S 0 0 0 RG`);
+    drawText(cl, x, yy, s, b, rgb);
+    cmds.push(`${rgb.join(' ')} RG 0.55 w ${x.toFixed(2)} ${(yy - 1.5).toFixed(2)} m ${(x + w).toFixed(2)} ${(yy - 1.5).toFixed(2)} l S`);
     annots.push({ rect: [x, yy - 2, x + w, yy + s * 0.92], uri }); return w;
   };
-  let y = PAGE_H - M - 16;
-  const drawSection = (title) => {
-    y -= 10; drawText(title.toUpperCase(), M, y, 11, true, BLACK);
-    const ly = y - 3; cmds.push(`0.15 0.15 0.15 RG 1.0 w ${M} ${ly.toFixed(2)} m ${RIGHT_X.toFixed(2)} ${ly.toFixed(2)} l S 0 0 0 RG`);
-    y = ly - 13.5;
-  };
-  const drawPara = (txt, x, s = 9.5, b = false, rgb = BLACK) => {
-    const lh = s * 1.16, maxW = RIGHT_X - x; let line = '';
-    for (const w of String(txt).trim().split(/\s+/)) {
-      const test = line ? `${line} ${w}` : w;
-      if (measureText(test, s, b) > maxW && line) { drawText(line, x, y, s, b, rgb); y -= lh; line = w; } else line = test;
-    }
-    if (line) { drawText(line, x, y, s, b, rgb); y -= lh; }
-  };
-  const drawBullet = ({ prefix = '', text = '', linkLabel = '', linkUri = '', size = 9.2, indent = 0 }) => {
-    const lh = size * 1.15, bx = M + indent + 2, tx = bx + 9.5, sw = measureText(' ', size, false);
-    drawText('•', bx, y, size, false, BLACK);
-    const toks = [
-      ...(prefix ? prefix.trim().split(/\s+/).map((txt) => ({ txt, bold: true })) : []),
-      ...(text ? text.trim().split(/\s+/).map((txt) => ({ txt, bold: false })) : []),
-      ...(linkLabel && linkUri ? [{ txt: '–', bold: false }, { txt: linkLabel.trim(), bold: true, uri: linkUri }] : []),
-    ];
-    let cx = tx, first = true;
-    for (const tok of toks) {
-      const w = measureText(tok.txt, size, tok.bold);
-      if (!first && cx + sw + w > RIGHT_X) { y -= lh; cx = tx; first = true; }
-      if (!first) cx += sw;
-      tok.uri ? drawLink(tok.txt, tok.uri, cx, y, size, true) : drawText(tok.txt, cx, y, size, tok.bold, BLACK);
-      cx += w; first = false;
-    }
-    y -= lh + 1.8;
-  };
-  const drawProj = (title, stack, lbl, uri) => {
-    let x = M; drawText(title, x, y, 9.7, true, BLACK); x += measureText(title, 9.7, true);
-    const sep = `  |  ${stack}  –  `; drawText(sep, x, y, 9.1, false, DARK); x += measureText(sep, 9.1, false);
-    drawLink(lbl, uri, x, y, 9.1, true); y -= 9.7 * 1.22;
-  };
 
-  drawText('ISHAN MALL', M, y, 20, true, BLACK); y -= 15;
-  drawText('Android Developer & Software Engineer  |  Gorakhpur, Uttar Pradesh, India', M, y, 10.5, false, DARK); y -= 14;
+  // 1. Page background & outer border frame
+  fillRect(0, 0, PAGE_W, PAGE_H, [0.985, 0.99, 0.998]);
+  fillRect(18, 18, PAGE_W - 36, PAGE_H - 36, WHITE);
+  strokeRect(18, 18, PAGE_W - 36, PAGE_H - 36, [0.80, 0.86, 0.94], 1.2);
+
+  // 2. Faint Geometric Mandala Watermark (centered behind content)
+  const wmX = PAGE_W / 2, wmY = 360, wmCol = [0.955, 0.968, 0.988];
+  for (let a = 0; a < 180; a += 15) drawEllipse(wmX, wmY, 128, 36, a, wmCol, 0.8, false, 32);
+  drawEllipse(wmX, wmY, 134, 134, 0, wmCol, 0.9, false, 48);
+  drawEllipse(wmX, wmY, 72, 72, 0, wmCol, 0.7, false, 40);
+
+  // 3. Ornamental Corner Flourishes
+  const drawCorner = (x, yy, dx, dy, col) => {
+    drawLine(x, yy, x + dx * 22, yy, col, 1.6);
+    drawLine(x, yy, x, yy + dy * 22, col, 1.6);
+    drawLine(x + dx * 4, yy + dy * 4, x + dx * 14, yy + dy * 4, col, 0.7);
+    drawLine(x + dx * 4, yy + dy * 4, x + dx * 4, yy + dy * 14, col, 0.7);
+    drawStar(x + dx * 8, yy + dy * 8, 2.4, col);
+  };
+  drawCorner(18, 18, 1, 1, CYAN);
+  drawCorner(PAGE_W - 18, 18, -1, 1, PINK);
+
+  // 4. Header Banner + Cosmic Orbital Art (top-right)
+  const BANNER_H = 92, BANNER_Y = PAGE_H - 18 - BANNER_H;
+  fillRect(18, BANNER_Y, PAGE_W - 36, BANNER_H, NAVY);
+  fillRect(18, BANNER_Y, (PAGE_W - 36) * 0.55, 3.5, CYAN);
+  fillRect(18 + (PAGE_W - 36) * 0.55, BANNER_Y, (PAGE_W - 36) * 0.45, 3.5, PINK);
+  drawCorner(18, PAGE_H - 18, 1, -1, CYAN);
+  drawCorner(PAGE_W - 18, PAGE_H - 18, -1, -1, PINK);
+
+  // Cosmic wireframe planet, orbital rings & stars
+  const orbX = RIGHT_X - 42, orbY = BANNER_Y + 48;
+  drawEllipse(orbX, orbY, 34, 11, 22, [0.16, 0.52, 0.68], 0.85);
+  drawEllipse(orbX, orbY, 30, 10, -28, [0.72, 0.24, 0.48], 0.85);
+  drawEllipse(orbX, orbY, 16, 16, 0, [0.10, 0.20, 0.36], 0.6, true);
+  drawEllipse(orbX, orbY, 16, 16, 0, [0.35, 0.82, 0.96], 0.9);
+  drawEllipse(orbX, orbY, 7, 16, 0, [0.22, 0.60, 0.78], 0.55);
+  drawEllipse(orbX, orbY, 16, 6, 0, [0.22, 0.60, 0.78], 0.55);
+  drawStar(orbX - 34, orbY + 20, 3.2, LINK_LT);
+  drawStar(orbX + 30, orbY + 24, 2.4, PINK);
+  drawStar(orbX + 34, orbY - 18, 2.8, LINK_LT);
+  drawStar(orbX - 24, orbY - 22, 2.0, WHITE);
+
+  drawText('ISHAN MALL', M, BANNER_Y + 60, 22, true, WHITE);
+  drawText('Android Developer & Software Engineer  |  Gorakhpur, Uttar Pradesh, India', M, BANNER_Y + 41, 10.2, false, SKY);
+
   const contacts = [
     ...(RESUME_CONFIG.phone.trim() ? [{ text: RESUME_CONFIG.phone.trim() }] : []),
     { label: 'ishanmall789@gmail.com', uri: 'mailto:ishanmall789@gmail.com' },
@@ -253,51 +286,132 @@ const generatePortfolioPDF = () => {
     { label: 'Play Store', uri: 'https://play.google.com/store/apps/dev?id=4926136840256493221' },
     { label: 'Credly', uri: 'https://www.credly.com/users/ishan-mall/' },
   ];
-  let cx = M, pw = measureText('  |  ', 9.4, false);
+  let cx = M, pw = measureText('  |  ', 9.2, false);
   contacts.forEach((c, i) => {
-    cx += c.uri ? drawLink(c.label, c.uri, cx, y, 9.4) : (drawText(c.text, cx, y, 9.4, false, DARK), measureText(c.text, 9.4));
-    if (i < contacts.length - 1) { drawText('  |  ', cx, y, 9.4, false, DARK); cx += pw; }
+    cx += c.uri ? drawLink(c.label, c.uri, cx, BANNER_Y + 19, 9.2, false, LINK_LT) : (drawText(c.text, cx, BANNER_Y + 19, 9.2, false, SKY), measureText(c.text, 9.2));
+    if (i < contacts.length - 1) { drawText('  |  ', cx, BANNER_Y + 19, 9.2, false, [0.45, 0.55, 0.70]); cx += pw; }
   });
-  y -= 9;
 
-  drawSection('Professional Summary');
+  // 5. 4 Dynamic Quick-Stat Cards
+  const STAT_H = 34, STAT_Y = BANNER_Y - 12 - STAT_H, gap = 8, cardW = (RIGHT_X - M - gap * 3) / 4;
+  const stats = [
+    { val: `${PROJECTS.length}+`, lbl: 'Live Releases', col: CYAN },
+    { val: `${PROJECTS.filter((p) => p[1] === 'Android').length}`, lbl: 'Play Store Apps', col: PINK },
+    { val: `${PROJECTS.filter((p) => p[1] === '3D Simulators').length}`, lbl: '3D Simulators', col: INDIGO },
+    { val: `${TRAINING.reduce((a, g) => a + g.courses.length, 0)}+`, lbl: 'Certifications', col: CYAN },
+  ];
+  stats.forEach((st, i) => {
+    const sx = M + i * (cardW + gap);
+    fillRect(sx, STAT_Y, cardW, STAT_H, [0.96, 0.975, 0.996]);
+    strokeRect(sx, STAT_Y, cardW, STAT_H, [0.85, 0.90, 0.96], 0.7);
+    fillRect(sx, STAT_Y + STAT_H - 2.5, cardW, 2.5, st.col);
+    const vw = measureText(st.val, 13.5, true), lw = measureText(st.lbl, 8.2, false);
+    drawText(st.val, sx + (cardW - vw) / 2, STAT_Y + 15.5, 13.5, true, INDIGO);
+    drawText(st.lbl, sx + (cardW - lw) / 2, STAT_Y + 5, 8.2, false, DARK);
+  });
+
+  let y = STAT_Y - 4;
+
+  // 6. Section Headers with Mini Vector Icons
+  const drawSectionIcon = (type, ix, iy, col) => {
+    if (type === 'summary') {
+      drawStar(ix + 4.5, iy + 4.5, 4.5, col);
+    } else if (type === 'edu') {
+      drawPoly([[ix, iy + 5], [ix + 5, iy + 8], [ix + 10, iy + 5], [ix + 5, iy + 2]], col, 0.6, true);
+      drawLine(ix + 2, iy + 3.5, ix + 2, iy + 1, col, 0.9);
+      drawLine(ix + 8, iy + 3.5, ix + 8, iy + 1, col, 0.9);
+      drawLine(ix + 2, iy + 1, ix + 8, iy + 1, col, 0.9);
+    } else if (type === 'skills') {
+      drawLine(ix + 3.5, iy + 8, ix + 0.5, iy + 4.5, col, 1.1);
+      drawLine(ix + 0.5, iy + 4.5, ix + 3.5, iy + 1, col, 1.1);
+      drawLine(ix + 6.5, iy + 8, ix + 9.5, iy + 4.5, col, 1.1);
+      drawLine(ix + 9.5, iy + 4.5, ix + 6.5, iy + 1, col, 1.1);
+    } else if (type === 'projects') {
+      drawPoly([[ix + 5, iy + 9], [ix + 9.5, iy + 6.5], [ix + 5, iy + 4], [ix + 0.5, iy + 6.5]], col, 0.8);
+      drawLine(ix + 0.5, iy + 4.5, ix + 5, iy + 2, col, 0.9);
+      drawLine(ix + 9.5, iy + 4.5, ix + 5, iy + 2, col, 0.9);
+      drawLine(ix + 0.5, iy + 2.5, ix + 5, iy, col, 0.9);
+      drawLine(ix + 9.5, iy + 2.5, ix + 5, iy, col, 0.9);
+    } else if (type === 'certs') {
+      drawEllipse(ix + 5, iy + 6.2, 3.2, 3.2, 0, col, 1.0);
+      drawLine(ix + 3.2, iy + 3.2, ix + 2.2, iy, col, 1.0);
+      drawLine(ix + 6.8, iy + 3.2, ix + 7.8, iy, col, 1.0);
+    }
+  };
+
+  const drawSection = (title, accent = CYAN, iconType = 'summary', first = false) => {
+    y -= first ? 14 : 18;
+    fillRect(M, y - 4, RIGHT_X - M, 18, [0.94, 0.965, 0.995]);
+    fillRect(M, y - 4, 3.8, 18, accent);
+    drawSectionIcon(iconType, M + 9, y + 0.2, accent);
+    drawText(title.toUpperCase(), M + 24, y + 1, 10.6, true, INDIGO);
+    drawLine(M, y - 4, RIGHT_X, y - 4, [0.82, 0.87, 0.94], 0.7);
+    y -= 18;
+  };
+
+  const drawPara = (txt, x, s = 9.4, b = false, rgb = DARK) => {
+    const lh = s * 1.3, maxW = RIGHT_X - x; let line = '';
+    for (const w of String(txt).trim().split(/\s+/)) {
+      const test = line ? `${line} ${w}` : w;
+      if (measureText(test, s, b) > maxW && line) { drawText(line, x, y, s, b, rgb); y -= lh; line = w; } else line = test;
+    }
+    if (line) { drawText(line, x, y, s, b, rgb); y -= lh; }
+  };
+
+  const drawBullet = ({ prefix = '', text = '', size = 9.2, dotColor = CYAN }) => {
+    const lh = size * 1.26, bx = M + 4, tx = bx + 11, sw = measureText(' ', size, false);
+    fillRect(bx, y + 2.2, 3.5, 3.5, dotColor);
+    const toks = [
+      ...(prefix ? prefix.trim().split(/\s+/).map((txt) => ({ txt, bold: true, rgb: BLACK })) : []),
+      ...(text ? text.trim().split(/\s+/).map((txt) => ({ txt, bold: false, rgb: DARK })) : []),
+    ];
+    let x = tx, first = true;
+    for (const tok of toks) {
+      const w = measureText(tok.txt, size, tok.bold);
+      if (!first && x + sw + w > RIGHT_X) { y -= lh; x = tx; first = true; }
+      if (!first) x += sw;
+      drawText(tok.txt, x, y, size, tok.bold, tok.rgb);
+      x += w; first = false;
+    }
+    y -= lh + 3;
+  };
+
+  drawSection('Professional Summary', CYAN, 'summary', true);
   drawPara('Software engineer specializing in Android development (Kotlin, Jetpack Compose), modern web technologies (React, TypeScript, Three.js), and interactive 3D experiences. Experienced in scientific visualization, astrophysics simulations, multimedia systems, AI/ML, computer vision, and building scalable, high-performance applications.', M);
-  y += 1.5;
 
-  drawSection('Education');
-  drawText('B.Tech in Computer Science & Engineering', M, y, 9.6, true);
-  drawText('2024 – 2027', RIGHT_X - measureText('2024 – 2027', 9.4, true), y, 9.4, true); y -= 11.8;
-  drawText(`Institute of Technology & Management, GIDA, Gorakhpur (AKTU)${RESUME_CONFIG.cgpa.trim() ? `  |  CGPA: ${RESUME_CONFIG.cgpa.trim()}` : ''}`, M, y, 9.3, false, DARK); y -= 11.8;
-  drawText(`Class XII (Science)${RESUME_CONFIG.schoolXII.trim() ? ` – ${RESUME_CONFIG.schoolXII.trim()}` : ''} (2022)  |  Class X${RESUME_CONFIG.schoolX.trim() ? ` – ${RESUME_CONFIG.schoolX.trim()}` : ''} (2020)`, M, y, 9.2, false, DARK); y -= 9;
+  drawSection('Education', PINK, 'edu');
+  drawText('B.Tech in Computer Science & Engineering', M, y, 9.7, true, BLACK);
+  drawText('2024 - 2027', RIGHT_X - measureText('2024 - 2027', 9.4, true), y, 9.4, true, INDIGO); y -= 13.5;
+  drawText(`Institute of Technology & Management, GIDA, Gorakhpur (AKTU)${RESUME_CONFIG.cgpa.trim() ? `  |  CGPA: ${RESUME_CONFIG.cgpa.trim()}` : ''}`, M, y, 9.2, false, DARK); y -= 13;
+  drawText(`Class XII (Science)${RESUME_CONFIG.schoolXII.trim() ? ` - ${RESUME_CONFIG.schoolXII.trim()}` : ''} (2022)   |   Class X${RESUME_CONFIG.schoolX.trim() ? ` - ${RESUME_CONFIG.schoolX.trim()}` : ''} (2020)`, M, y, 9.1, false, DARK); y -= 4;
 
-  drawSection('Technical Skills');
+  drawSection('Technical Skills', INDIGO, 'skills');
   [
     ['Android Development:', 'Kotlin, Jetpack Compose, Hilt (DI), Room DB, Paging 3, Coil, Apache POI, Coroutines & Flow, Gradle KTS, Google Play Console'],
     ['3D & Web Engineering:', 'React, TypeScript, Three.js, React Three Fiber (R3F), WebGL / GLSL Shaders, Tailwind CSS, Framer Motion, Lenis, Vite'],
     ['Cloud, Tools & Extensions:', 'Firebase (Hosting, Firestore), Git & GitHub, Chrome Extensions (MV3), glTF-Transform / Draco, Node.js, REST APIs'],
     ['AI/ML, Space & GIS:', 'Python, AI/ML for Geodata, Computer Vision, NASA Remote Sensing, ISRO / IIRS GIS & GNSS, Hyperspectral & Microwave RS'],
-  ].forEach(([prefix, text]) => drawBullet({ prefix, text }));
-  y += 1.5;
+  ].forEach(([prefix, text]) => drawBullet({ prefix, text, dotColor: CYAN }));
 
-  drawSection('Projects');
+  drawSection('Projects', PINK, 'projects');
   const drawProjectLinks = (num, label, cat, size = 9.2) => {
     const list = PROJECTS.filter((p) => p[1] === cat);
     if (!list.length) return;
-    const lh = size * 1.18, bx = M + 2, tx = bx + 13, spW = measureText(' ', size, false), sepW = measureText(', ', size, false);
-    drawText(`${num}.`, bx, y, size, true, BLACK);
-    let cx = tx;
+    const lh = size * 1.28, bx = M + 2, tx = bx + 15, spW = measureText(' ', size, false), sepW = measureText(', ', size, false);
+    drawText(`${num}.`, bx, y, size, true, PINK);
+    let x = tx;
     const pref = `${label}:`;
-    drawText(pref, cx, y, size, true, BLACK);
-    cx += measureText(pref, size, true) + spW;
+    drawText(pref, x, y, size, true, BLACK);
+    x += measureText(pref, size, true) + spW;
     list.forEach(([name, , , , uri], idx) => {
       const w = measureText(name, size, false);
       const isLast = idx === list.length - 1;
-      if (cx + w + (isLast ? 0 : sepW) > RIGHT_X && cx > tx) { y -= lh; cx = tx; }
-      drawLink(name, uri, cx, y, size, false);
-      cx += w;
-      if (!isLast) { drawText(', ', cx, y, size, false, BLACK); cx += sepW; }
+      if (x + w + (isLast ? 0 : sepW) > RIGHT_X && x > tx) { y -= lh; x = tx; }
+      drawLink(name, uri, x, y, size, false, BLUE);
+      x += w;
+      if (!isLast) { drawText(', ', x, y, size, false, DARK); x += sepW; }
     });
-    y -= lh + 2.2;
+    y -= lh + 3.5;
   };
 
   [
@@ -307,15 +421,18 @@ const generatePortfolioPDF = () => {
     ['Website Games', 'Website Games'],
     ['Extensions', 'Extensions'],
   ].forEach(([label, cat], i) => drawProjectLinks(i + 1, label, cat));
-  y += 2;
 
-  drawSection('Certifications & Training');
+  drawSection('Certifications & Training', CYAN, 'certs');
   [
     ['NASA (ARSET & Open Science):', 'Completed 7 certifications in Fundamentals of Remote Sensing, Air Quality Applications, Hyperspectral Data for Land & Coastal Systems, Sustainable Earth Science, and NASA Open Science 101.'],
     ['ISRO / IIRS (13 Specialized Courses):', 'Certified in AI/ML for Geodata Analysis & Hydroinformatics, GIS & GNSS, Microwave & Hyperspectral Remote Sensing, NISAR Applications, Tropical Cyclone Forecasting, and Planetary Raman Spectroscopy.'],
     ['Android & Artificial Intelligence:', 'Certified in Android App Development with AI, YUVA AI for All, and Operating Systems Basics.'],
     ['Achievements:', "Participant, TATA Crucible Campus Quiz 2025 and Puzzler's Pursuit."],
-  ].forEach(([prefix, text]) => drawBullet({ prefix, text, size: 9.0 }));
+  ].forEach(([prefix, text]) => drawBullet({ prefix, text, size: 9.0, dotColor: PINK }));
+
+  // Subtle bottom accent bar
+  fillRect(18, 18, (PAGE_W - 36) * 0.55, 3, CYAN);
+  fillRect(18 + (PAGE_W - 36) * 0.55, 18, (PAGE_W - 36) * 0.45, 3, PINK);
 
   const objects = [];
   const addObj = (body) => (objects.push(body), objects.length);
