@@ -6,7 +6,7 @@ import {
   ArrowUpRight, Code2, Play, Briefcase, Camera, Tv, Award, GraduationCap, BookOpen, Menu, X, Smartphone, Layers,
   CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2,
   VolumeX, Languages, SmilePlus, Puzzle, Gamepad2, Sun, Sunset, Moon, Download, Palette, Video, Gauge, ExternalLink,
-  Info, Car, Waves,
+  Info, Car, Waves, Flame, Trees,
 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -18,7 +18,7 @@ const RESUME_CONFIG = { phone: '', cgpa: '', schoolXII: '', schoolX: '' };
 const CAR_CANDIDATES = ['/aventador.glb', '/car.glb', '/lamborghini_aventador_roadster__www.vecarz.com.glb'];
 const MODELS = { tree: '/tree.glb', buildings: '/buildings.glb', road: '/road.glb' };
 const OPTIONAL_MODELS = { cone: '/cone.glb', bench: '/bench.glb', busStop: '/bus_stop.glb', billboard: '/billboard.glb', lamp: '/lamp.glb', drone: '/drone.glb', airship: '/airship.glb' };
-const ICONS = { Camera, Globe, Layers, BookOpen, Smartphone, Orbit, MonitorSmartphone, SmilePlus, Gamepad2, Puzzle, Waves, Car };
+const ICONS = { Camera, Globe, Layers, BookOpen, Smartphone, Orbit, MonitorSmartphone, SmilePlus, Gamepad2, Puzzle, Waves, Car, Flame, Trees };
 const SHLOKA_AUDIO = '/shloka.mpeg';
 
 const PROJECTS = [
@@ -28,6 +28,9 @@ const PROJECTS = [
   ['Ananta Gita', 'Android', 'BookOpen', 'text-orange-500', 'https://play.google.com/store/apps/details?id=com.anantagita', 'Bilingual Bhagavad Gita reader with structured chapters, Sanskrit shlokas, and clear translations.', 'संस्कृत श्लोकों और स्पष्ट अनुवाद के साथ द्विभाषी भगवद् गीता ऐप।', ['Kotlin', 'Compose', 'TTS']],
   ['Water Ejector', 'Android', 'Smartphone', 'text-cyan-500', 'https://play.google.com/store/apps/details?id=com.waterejector', 'Acoustic frequency generator designed to expel moisture and dust from smartphone speakers.', 'स्मार्टफोन स्पीकर से पानी और धूल निकालने के लिए ध्वनि आवृत्ति जनरेटर।', ['Kotlin', 'AudioTrack', 'DSP']],
   ['Water Simulator', '3D Simulators', 'Waves', 'text-sky-500', 'https://realistic-water.web.app/', 'Real-time 3D WebGL ocean water simulator featuring custom GLSL wave shaders, caustics, and interactive hydrodynamics.', 'कस्टम GLSL वेव शेडर्स, कॉस्टिक्स और इंटरैक्टिव हाइड्रोडायनामिक्स वाला रीयल-टाइम 3D WebGL वॉटर सिमुलेटर।', ['Three.js', 'GLSL', 'WebGL']],
+  ['Realistic Volcano Simulator', '3D Simulators', 'Flame', 'text-orange-600', 'https://realistic-volcano.web.app/', 'Real-time 3D WebGL volcano simulator featuring procedural terrain, glowing lava flow shaders, and eruption particle physics.', 'प्रोसीजरल टेरेन, चमकते लावा शेडर्स और इरप्शन पार्टिकल फिजिक्स वाला रीयल-टाइम 3D WebGL ज्वालामुखी सिमुलेटर।', ['Three.js', 'GLSL', 'WebGL']],
+  ['Realistic Jungle Simulator', '3D Simulators', 'Trees', 'text-emerald-600', 'https://realistic-jungle.web.app/', 'Interactive 3D WebGL jungle environment with procedural dense foliage, dynamic lighting, and real-time atmospheric rendering.', 'प्रोसीजरल घने जंगल, डायनामिक लाइटिंग और रीयल-टाइम एटमॉस्फेरिक रेंडरिंग वाला इंटरैक्टिव 3D WebGL जंगल सिमुलेटर।', ['Three.js', 'WebGL', 'Procedural 3D']],
+  ['Realistic Solar System Simulator', '3D Simulators', 'Orbit', 'text-amber-500', 'https://realistic-solar-system.web.app/', 'Interactive 3D WebGL solar system simulation with orbital mechanics, textured planets, and real-time space exploration.', 'ऑर्बिटल मैकेनिक्स, टेक्सचर्ड ग्रहों और रीयल-टाइम अंतरिक्ष एक्सप्लोरेशन वाला इंटरैक्टिव 3D WebGL सौरमंडल सिमुलेटर।', ['Three.js', 'WebGL', 'Astronomy']],
   ['Ananta View', '3D Simulators', 'Globe', 'text-violet-500', 'https://ananta-view.web.app/', 'Interactive 3D simulator providing an immersive visual exploration experience with real-time 3D rendering and interactive navigation.', 'रीयल-टाइम 3D रेंडरिंग और इंटरैक्टिव नेविगेशन के साथ इमर्सिव विज़ुअल एक्सप्लोरेशन सिमुलेटर।', ['Three.js', 'WebGL', '3D Simulation']],
   ['Realistic Sand Simulator', '3D Simulators', 'Waves', 'text-amber-500', 'https://realistic-sand.web.app/', 'Interactive realistic sand simulation featuring granular physics, dynamic particle movement, and real-time material interactions.', 'ग्रेन्युलर फिजिक्स, डायनामिक पार्टिकल मूवमेंट और रीयल-टाइम मटेरियल इंटरैक्शन वाला इंटरैक्टिव सैंड सिमुलेटर।', ['JavaScript', 'WebGL', 'Particle Physics']],
   ['Cosmic Codex', '3D Simulators', 'Orbit', 'text-indigo-500', 'https://cosmic-codex-14559.web.app/', 'Real-time 3D astrophysics web suite simulating Kerr black holes, white dwarfs, and neutron stars.', 'केर ब्लैक होल, व्हाइट ड्वार्फ और न्यूट्रॉन स्टार्स का रीयल-टाइम 3D एस्ट्रोफिजिक्स सिमुलेटर।', ['React', 'Three.js', 'GLSL']],
@@ -294,7 +297,7 @@ const generatePortfolioPDF = () => {
 
   drawText(`Additional Published Apps, Web Platforms & Extensions (${PROJECTS.length} Live Releases)`, M, y, 9.4, true); y -= 11.4;
   drawBullet({ prefix: 'Android Apps:', text: 'Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector, Ananta Sanatan (In Development)', linkLabel: 'Play Store', linkUri: 'https://play.google.com/store/apps/dev?id=4926136840256493221', size: 9.0 });
-  drawBullet({ prefix: '3D Simulators & Web:', text: 'Ananta View, Realistic Sand Simulator, Premium Portfolio 3D, Gaystiny, Mandir Dharshan, Who Is God?', linkLabel: 'Portfolio 3D', linkUri: SITE_URL, size: 9.0 });
+  drawBullet({ prefix: '3D Simulators & Web:', text: 'Realistic Volcano, Jungle & Solar System Simulators, Ananta View, Realistic Sand Simulator, Premium Portfolio 3D, Gaystiny, Mandir Dharshan, Who Is God?', linkLabel: 'Portfolio 3D', linkUri: SITE_URL, size: 9.0 });
   drawBullet({ prefix: 'Browser Extensions (MV3):', text: 'InstaSwift, FacebookSwift, WhatsAppSwift', linkLabel: 'GitHub', linkUri: 'https://github.com/ishanmall', size: 9.0 });
   drawBullet({ prefix: '17 Interactive 3D Web Games:', text: "Built browser-based 3D games in Three.js / WebGL including 3D World Car Game, 3D Chess, 3D Indian Chess, Carrom, Ludo, Rubik's Cube Solver, Sudoku, Air Hockey, Checkers, and 2048", linkLabel: 'Play All', linkUri: `${SITE_URL}/#projects`, size: 9.0 });
   y += 1.5;
