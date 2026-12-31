@@ -280,27 +280,34 @@ const generatePortfolioPDF = () => {
   y += 1.5;
 
   drawSection('Projects');
-  drawProj('GalleryBox', 'Kotlin, Jetpack Compose, Hilt, Room, Coil', 'Play Store', 'https://play.google.com/store/apps/details?id=com.gallerybox');
-  drawBullet({ text: 'Built and published a high-speed Android multimedia manager featuring photo/video gallery organization, trash lifecycle recovery, duo audio playback, radio streaming, and video utilities.', size: 9.1 });
-  drawBullet({ text: 'Engineered smooth scrolling and low-memory media rendering for large local libraries using Jetpack Compose, Coil, Paging 3, and Kotlin Coroutines / Flow.', size: 9.1 });
-  y -= 3.5;
+  const drawProjectLinks = (num, label, cat, size = 9.2) => {
+    const list = PROJECTS.filter((p) => p[1] === cat);
+    if (!list.length) return;
+    const lh = size * 1.18, bx = M + 2, tx = bx + 13, spW = measureText(' ', size, false), sepW = measureText(', ', size, false);
+    drawText(`${num}.`, bx, y, size, true, BLACK);
+    let cx = tx;
+    const pref = `${label}:`;
+    drawText(pref, cx, y, size, true, BLACK);
+    cx += measureText(pref, size, true) + spW;
+    list.forEach(([name, , , , uri], idx) => {
+      const w = measureText(name, size, false);
+      const isLast = idx === list.length - 1;
+      if (cx + w + (isLast ? 0 : sepW) > RIGHT_X && cx > tx) { y -= lh; cx = tx; }
+      drawLink(name, uri, cx, y, size, false);
+      cx += w;
+      if (!isLast) { drawText(', ', cx, y, size, false, BLACK); cx += sepW; }
+    });
+    y -= lh + 2.2;
+  };
 
-  drawProj('Water Simulator', 'Three.js, GLSL Shaders, WebGL, Firebase', 'Live Demo', 'https://realistic-water.web.app/');
-  drawBullet({ text: 'Built a real-time 3D WebGL ocean water simulator featuring custom GLSL wave shaders, caustics, and interactive hydrodynamic controls.', size: 9.1 });
-  drawBullet({ text: 'Engineered responsive lighting, reflections, and smooth frame pacing for real-time simulation across desktop and mobile browsers.', size: 9.1 });
-  y -= 3.5;
-
-  drawProj('Cosmic Codex', 'React, TypeScript, Three.js, React Three Fiber, GLSL Shaders, Firebase', 'Live Demo', 'https://cosmic-codex-14559.web.app/');
-  drawBullet({ text: 'Created an interactive 3D WebGL astrophysics simulation modeling Kerr black holes, accretion disks, white dwarfs, and neutron stars.', size: 9.1 });
-  drawBullet({ text: 'Implemented custom GLSL shaders and smooth orbital controls delivering responsive 60 FPS performance across desktop and mobile browsers.', size: 9.1 });
-  y -= 3.5;
-
-  drawText(`Additional Published Apps, Web Platforms & Extensions (${PROJECTS.length} Live Releases)`, M, y, 9.4, true); y -= 11.4;
-  drawBullet({ prefix: 'Android Apps:', text: 'Ananta Brahmanda, ResumeMakers, Ananta Gita, Water Ejector, Ananta Sanatan (In Development)', linkLabel: 'Play Store', linkUri: 'https://play.google.com/store/apps/dev?id=4926136840256493221', size: 9.0 });
-  drawBullet({ prefix: '3D Simulators & Web:', text: 'Realistic Volcano, Jungle & Solar System Simulators, Ananta View, Realistic Sand Simulator, Premium Portfolio 3D, Gaystiny, Mandir Dharshan, Who Is God?', linkLabel: 'Portfolio 3D', linkUri: SITE_URL, size: 9.0 });
-  drawBullet({ prefix: 'Browser Extensions (MV3):', text: 'InstaSwift, FacebookSwift, WhatsAppSwift', linkLabel: 'GitHub', linkUri: 'https://github.com/ishanmall', size: 9.0 });
-  drawBullet({ prefix: '17 Interactive 3D Web Games:', text: "Built browser-based 3D games in Three.js / WebGL including 3D World Car Game, 3D Chess, 3D Indian Chess, Carrom, Ludo, Rubik's Cube Solver, Sudoku, Air Hockey, Checkers, and 2048", linkLabel: 'Play All', linkUri: `${SITE_URL}/#projects`, size: 9.0 });
-  y += 1.5;
+  [
+    ['Android', 'Android'],
+    ['3D Simulators', '3D Simulators'],
+    ['Websites', 'Websites'],
+    ['Website Games', 'Website Games'],
+    ['Extensions', 'Extensions'],
+  ].forEach(([label, cat], i) => drawProjectLinks(i + 1, label, cat));
+  y += 2;
 
   drawSection('Certifications & Training');
   [
