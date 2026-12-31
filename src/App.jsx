@@ -292,25 +292,7 @@ const generatePortfolioPDF = () => {
     if (i < contacts.length - 1) { drawText('  |  ', cx, BANNER_Y + 19, 9.2, false, [0.45, 0.55, 0.70]); cx += pw; }
   });
 
-  // 5. 4 Dynamic Quick-Stat Cards
-  const STAT_H = 34, STAT_Y = BANNER_Y - 12 - STAT_H, gap = 8, cardW = (RIGHT_X - M - gap * 3) / 4;
-  const stats = [
-    { val: `${PROJECTS.length}+`, lbl: 'Live Releases', col: CYAN },
-    { val: `${PROJECTS.filter((p) => p[1] === 'Android').length}`, lbl: 'Play Store Apps', col: PINK },
-    { val: `${PROJECTS.filter((p) => p[1] === '3D Simulators').length}`, lbl: '3D Simulators', col: INDIGO },
-    { val: `${TRAINING.reduce((a, g) => a + g.courses.length, 0)}+`, lbl: 'Certifications', col: CYAN },
-  ];
-  stats.forEach((st, i) => {
-    const sx = M + i * (cardW + gap);
-    fillRect(sx, STAT_Y, cardW, STAT_H, [0.96, 0.975, 0.996]);
-    strokeRect(sx, STAT_Y, cardW, STAT_H, [0.85, 0.90, 0.96], 0.7);
-    fillRect(sx, STAT_Y + STAT_H - 2.5, cardW, 2.5, st.col);
-    const vw = measureText(st.val, 13.5, true), lw = measureText(st.lbl, 8.2, false);
-    drawText(st.val, sx + (cardW - vw) / 2, STAT_Y + 15.5, 13.5, true, INDIGO);
-    drawText(st.lbl, sx + (cardW - lw) / 2, STAT_Y + 5, 8.2, false, DARK);
-  });
-
-  let y = STAT_Y - 4;
+  let y = BANNER_Y - 10;
 
   // 6. Section Headers with Mini Vector Icons
   const drawSectionIcon = (type, ix, iy, col) => {
