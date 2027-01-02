@@ -17,7 +17,7 @@ const PROFILE_IMG = '/isha.ndisha_1785611777_3954320607764516452_77465641188.web
 const RESUME_CONFIG = { phone: '', cgpa: '', schoolXII: '', schoolX: '' };
 const CAR_CANDIDATES = ['/aventador.glb', '/car.glb', '/lamborghini_aventador_roadster__www.vecarz.com.glb'];
 const MODELS = { tree: '/tree.glb', buildings: '/buildings.glb', road: '/road.glb' };
-const OPTIONAL_MODELS = { cone: '/cone.glb', bench: '/bench.glb', busStop: '/bus_stop.glb', billboard: '/billboard.glb', lamp: '/lamp.glb', drone: '/drone.glb', airship: '/airship.glb' };
+const OPTIONAL_MODELS = { cone: '/cone.glb', lamp: '/lamp.glb' };
 const ICONS = { Camera, Globe, Layers, BookOpen, Smartphone, Orbit, MonitorSmartphone, SmilePlus, Gamepad2, Puzzle, Waves, Car, Flame, Trees };
 const SHLOKA_AUDIO = '/shloka.mpeg';
 
@@ -965,95 +965,19 @@ const OptionalStreetLamps = ({ url, isMobile, themeMode }) => {
   );
 };
 
-const OptionalRoadsideBillboards = ({ url, lang, themeMode }) => {
-  const { scene } = useGLTF(url, true, true, extendGLTFLoader);
-  const boards = useMemo(() => {
-    const base = normalizeGLB(scene, 7.6), items = [], mats = [], texs = [];
-    [
-      { t: 0.28, side: 1, accent: '#06b6d4', eEn: 'ANDROID • 3D WEBGL • AI', eHi: 'एंड्रॉइड • 3D WEBGL • AI', tEn: 'ISHAN MALL', tHi: 'ईशान मल्ल', sEn: `${PROJECTS.length} LIVE APPS, GAMES & SIMULATORS`, sHi: `${PROJECTS.length} लाइव ऐप्स, गेम्स व सिमुलेटर` },
-      { t: 0.40, side: -1, accent: '#ec4899', eEn: 'GOOGLE PLAY STORE', eHi: 'गूगल प्ले स्टोर', tEn: 'GALLERYBOX', tHi: 'गैलरीबॉक्स', sEn: 'KOTLIN • JETPACK COMPOSE • HILT', sHi: 'KOTLIN • JETPACK COMPOSE • HILT' },
-      { t: 0.52, side: 1, accent: '#6366f1', eEn: '3D ASTROPHYSICS & HYDRODYNAMICS', eHi: '3D एस्ट्रोफिजिक्स व सिमुलेशन', tEn: 'COSMIC CODEX', tHi: 'कॉस्मिक कोडेक्स', sEn: 'CUSTOM GLSL SHADERS • THREE.JS', sHi: 'कस्टम GLSL शेडर्स • THREE.JS' },
-      { t: 0.64, side: -1, accent: '#f59e0b', eEn: 'SPACE & REMOTE SENSING', eHi: 'अंतरिक्ष व रिमोट सेंसिंग', tEn: 'NASA & ISRO', tHi: 'नासा व इसरो', sEn: '20+ CERTIFIED TECHNICAL COURSES', sHi: '20+ प्रमाणित तकनीकी पाठ्यक्रम' },
-    ].forEach((d) => {
-      const { point, tangent, right } = getTrackFrame(d.t), x = point.x + right.x * d.side * (SIDEWALK_OUTER + 1.15), z = point.z + right.z * d.side * (SIDEWALK_OUTER + 1.15);
-      if (minTrackDistXZ(x, z) < SIDEWALK_OUTER + 0.5) return;
-      const obj = cloneObjectSafe(base);
-      obj.traverse((c) => {
-        if (!c.isMesh) return;
-        c.castShadow = c.receiveShadow = true;
-        if (/billboard_panel|sm_billboard_panel_4/i.test(c.name || '')) {
-          const tx = makeBillboardTex(lang === 'hi' ? d.eHi : d.eEn, lang === 'hi' ? d.tHi : d.tEn, lang === 'hi' ? d.sHi : d.sEn, d.accent, c.material?.map ? c.material.map.flipY : false);
-          const pm = new THREE.MeshStandardMaterial({ map: tx, emissive: '#ffffff', emissiveMap: tx, emissiveIntensity: 0.25, roughness: 0.35, metalness: 0.08 });
-          c.material = pm; mats.push(pm); texs.push(tx);
-        }
-      });
-      items.push({ obj, pos: [x, GROUND_Y + 0.05, z], yaw: Math.atan2(-tangent.x, -tangent.z) + (d.side > 0 ? -0.34 : 0.34) });
-    });
-    return { items, mats, texs };
-  }, [scene, lang]);
-  useEffect(() => { const g = themeMode === 'night' ? 1.15 : themeMode === 'sunset' ? 0.6 : 0.22; boards.mats.forEach((m) => { m.emissiveIntensity = g; }); }, [themeMode, boards]);
-  useEffect(() => () => { boards.mats.forEach((m) => m.dispose()); boards.texs.forEach((t) => t.dispose()); }, [boards]);
-  return <group>{boards.items.map((b, i) => <primitive key={i} object={b.obj} position={b.pos} rotation={[0, b.yaw, 0]} />)}</group>;
-};
-
-const OptionalHoverDrone = ({ url, scrollYProgress, reducedMotion }) => {
-  const { scene } = useGLTF(url, true, true, extendGLTFLoader), model = useMemo(() => normalizeGLB(scene, 0.55), [scene]);
-  const ref = useRef(null), target = useRef(new THREE.Vector3());
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const t = scrollToT(THREE.MathUtils.clamp(scrollYProgress.get(), 0, 1)), { point, right } = getTrackFrame(Math.min(1, t + 0.03)), cf = getTrackFrame(t), tm = clock.elapsedTime;
-    const lat = 3.2 + Math.sin(tm * 0.9) * 0.9;
-    ref.current.position.set(point.x + right.x * lat, 4.4 + Math.sin(tm * 2.1) * 0.35, point.z + right.z * lat);
-    if (!reducedMotion) { target.current.set(cf.point.x, cf.point.y + 0.9, cf.point.z); ref.current.lookAt(target.current); }
-  });
-  return <primitive ref={ref} object={model} />;
-};
-
-const OptionalSkyAirship = ({ url, scrollYProgress, reducedMotion }) => {
-  const { scene } = useGLTF(url, true, true, extendGLTFLoader), ref = useRef(null);
-  const clone = useMemo(() => {
-    const c = cloneObjectSafe(scene);
-    c.traverse((o) => {
-      if (!o.isMesh || !o.material) return;
-      o.material = Array.isArray(o.material) ? o.material.map((m) => Object.assign(m.clone(), { fog: false })) : Object.assign(o.material.clone(), { fog: false });
-    });
-    return c;
-  }, [scene]);
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const { point } = getTrackFrame(Math.min(1, scrollToT(THREE.MathUtils.clamp(scrollYProgress.get(), 0, 1)) + 0.14)), tm = reducedMotion ? 0 : clock.elapsedTime * 0.15;
-    ref.current.position.set(point.x + Math.sin(tm) * 14 - 8, 19 + Math.sin(tm * 2.2) * 0.9, point.z - 18);
-    ref.current.rotation.y = Math.cos(tm) * 0.35 + Math.PI * 0.5;
-  });
-  return <primitive ref={ref} object={clone} scale={1.8} />;
-};
-
 const OptionalStaticProp = ({ url, height, placements }) => {
   const { scene } = useGLTF(url, true, true, extendGLTFLoader);
   const items = useMemo(() => { const base = normalizeGLB(scene, height); return placements.map((p) => ({ ...p, obj: cloneObjectSafe(base) })); }, [scene, height, placements]);
   return <group>{items.map((p, i) => <primitive key={i} object={p.obj} position={p.pos} rotation={[0, p.rot || 0, 0]} />)}</group>;
 };
 
-const OptionalGLBProps = ({ avail, scrollYProgress, isMobile, reducedMotion, lang, themeMode }) => {
+const OptionalGLBProps = ({ avail, isMobile, themeMode }) => {
   const coneP = useMemo(() => [-1, 1].flatMap((s) => [0, 1, 2].map((k) => { const { point, right } = getTrackFrame(0.555 + k * 0.008); return { pos: [point.x + right.x * s * (ROAD_HALF - 0.35), DECK_Y + 0.015, point.z + right.z * s * (ROAD_HALF - 0.35)] }; })), []);
-  const benchP = useMemo(() => Array.from({ length: isMobile ? 6 : 12 }, (_, i) => {
-    const s = i % 2 === 0 ? -1 : 1, { point, tangent, right } = getTrackFrame(0.22 + (i / (isMobile ? 6 : 12)) * 0.58);
-    return { pos: [point.x + right.x * s * (ROAD_HALF + 1.85), DECK_Y + 0.16, point.z + right.z * s * (ROAD_HALF + 1.85)], rot: Math.atan2(tangent.x, tangent.z) + (s > 0 ? -Math.PI / 2 : Math.PI / 2) };
-  }), [isMobile]);
-  const busP = useMemo(() => [[0.36, 1], [0.61, -1]].map(([t, s]) => {
-    const { point, tangent, right } = getTrackFrame(t);
-    return { pos: [point.x + right.x * s * (ROAD_HALF + 2.05), DECK_Y + 0.16, point.z + right.z * s * (ROAD_HALF + 2.05)], rot: Math.atan2(tangent.x, tangent.z) + (s > 0 ? -Math.PI / 2 : Math.PI / 2) };
-  }), []);
   const wrap = (ok, el) => ok ? <SceneErrorBoundary><Suspense fallback={null}>{el}</Suspense></SceneErrorBoundary> : null;
   return (
     <group>
       {wrap(avail.lamp, <OptionalStreetLamps url={OPTIONAL_MODELS.lamp} isMobile={isMobile} themeMode={themeMode} />)}
-      {wrap(avail.billboard, <OptionalRoadsideBillboards url={OPTIONAL_MODELS.billboard} lang={lang} themeMode={themeMode} />)}
-      {wrap(avail.drone, <OptionalHoverDrone url={OPTIONAL_MODELS.drone} scrollYProgress={scrollYProgress} reducedMotion={reducedMotion} />)}
-      {wrap(avail.airship, <OptionalSkyAirship url={OPTIONAL_MODELS.airship} scrollYProgress={scrollYProgress} reducedMotion={reducedMotion} />)}
       {wrap(avail.cone, <OptionalStaticProp url={OPTIONAL_MODELS.cone} height={0.72} placements={coneP} />)}
-      {wrap(avail.bench, <OptionalStaticProp url={OPTIONAL_MODELS.bench} height={0.95} placements={benchP} />)}
-      {wrap(avail.busStop, <OptionalStaticProp url={OPTIONAL_MODELS.busStop} height={2.75} placements={busP} />)}
     </group>
   );
 };
