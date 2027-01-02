@@ -359,7 +359,7 @@ const generatePortfolioPDF = () => {
   };
 
   drawSection('Professional Summary', CYAN, 'summary', true);
-  drawPara('Software engineer specializing in Android development (Kotlin, Jetpack Compose), modern web technologies (React, TypeScript, Three.js), and interactive 3D experiences. Experienced in scientific visualization, astrophysics simulations, multimedia systems, AI/ML, computer vision, and building scalable, high-performance applications.', M);
+  drawPara('Android and 3D Web Software Engineer specializing in Kotlin, Jetpack Compose, React, Three.js, and custom WebGL/GLSL shaders. Experienced in building and shipping production mobile applications, real-time interactive 3D simulations, browser-based games, and Chrome extensions, with specialized training from NASA and ISRO/IIRS in Remote Sensing and Geospatial AI/ML.', M);
 
   drawSection('Education', PINK, 'edu');
   drawText('B.Tech in Computer Science & Engineering', M, y, 9.7, true, BLACK);
