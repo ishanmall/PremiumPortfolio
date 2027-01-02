@@ -1303,7 +1303,7 @@ const LoaderOverlay = () => {
   );
 };
 
-const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, carPaint, roofOpen, wingMode, cameraMode, telemetryRef, lang }) => {
+const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, carPaint, roofOpen, wingMode, cameraMode, telemetryRef, lang , uiHidden = false }) => {
   const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day, [avail, setAvail] = useState({});
   useEffect(() => {
     let ok = true;
@@ -1330,7 +1330,7 @@ const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, ca
         <SceneErrorBoundary fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} />}><Suspense fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} />}><TexturedCityRoad isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} /></Suspense></SceneErrorBoundary>
         <SceneErrorBoundary fallback={<CityBuildingsMesh facadeMaps={null} isMobile={isMobile} themeMode={themeMode} />}><Suspense fallback={<CityBuildingsMesh facadeMaps={null} isMobile={isMobile} themeMode={themeMode} />}><TexturedCityBuildings isMobile={isMobile} themeMode={themeMode} /></Suspense></SceneErrorBoundary>
         <SceneErrorBoundary><Suspense fallback={null}><RoadsideTrees isMobile={isMobile} reducedMotion={reducedMotion} /></Suspense></SceneErrorBoundary>
-        <RoadsideMilestones lang={lang} themeMode={themeMode} />
+        {!uiHidden && <RoadsideMilestones lang={lang} themeMode={themeMode} />}
         <SmartRacingCar scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} themeMode={themeMode} />
         <SpeedParticles scrollYProgress={scrollYProgress} telemetryRef={telemetryRef} reducedMotion={reducedMotion} themeMode={themeMode} />
         <OptionalGLBProps avail={avail} scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} lang={lang} themeMode={themeMode} />
@@ -1965,7 +1965,7 @@ export default function App() {
     <TranslationContext.Provider value={{ lang, t }}>
       <SEOHead lang={lang} />
       <ReactLenis root options={{ lerp: isMobile ? 0.1 : 0.07, smoothWheel: cameraMode !== 'orbit' }}>
-        <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} themeMode={themeMode} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} cameraMode={cameraMode} telemetryRef={telemetryRef} lang={lang} />
+        <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} themeMode={themeMode} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} cameraMode={cameraMode} telemetryRef={telemetryRef} lang={lang}  uiHidden={uiHidden} />
           <motion.main className="min-h-screen selection:bg-pink-500 selection:text-white overflow-x-clip font-sans relative" animate={{ opacity: uiHidden ? 0 : 1, y: uiHidden ? 24 : 0, scale: uiHidden ? 0.985 : 1 }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }} style={{ pointerEvents: uiHidden ? 'none' : 'auto', userSelect: uiHidden ? 'none' : 'auto' }}>
           <LoaderOverlay />
           
