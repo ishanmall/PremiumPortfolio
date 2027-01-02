@@ -8,6 +8,7 @@ import {
   VolumeX, Languages, SmilePlus, Puzzle, Gamepad2, Sun, Sunset, Moon, Download, Palette, Video, Gauge, ExternalLink,
   Info, Car, Waves, Flame, Trees,
   QrCode,
+  Eye, EyeOff,
 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -1585,7 +1586,7 @@ const DigitalResumeCard = ({ onExit }) => {
   );
 };
 
-const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleTheme, scrollYProgress , onOpenQR }) => {
+const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleTheme, scrollYProgress , onOpenQR , onHideUI }) => {
   const { t } = useContext(TranslationContext), [isOpen, setIsOpen] = useState(false);
   const links = [['Experience', 'अनुभव', '#experience'], ['Projects', 'प्रोजेक्ट्स', '#projects'], ['Lab', 'प्रयोगशाला', '#lab'], ['Certifications', 'प्रमाणपत्र', '#training'], ['Contact', 'संपर्क', '#contact']];
   const toggleVoice = () => { playUISound(); setVoiceEnabled(!voiceEnabled); window.speechSynthesis?.cancel(); };
@@ -1603,11 +1604,13 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleThe
           <button aria-label="Switch scene theme" onClick={() => { playUISound(); cycleTheme(); }} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><ThemeIcon size={14} className={themeMode === 'night' ? 'text-indigo-500' : 'text-amber-500'} />{themeLabel}</button>
           <button aria-label="Switch language" onClick={toggleLang} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><Languages size={14} className="text-blue-500" />{lang === 'en' ? 'हिंदी' : 'ENG'}</button>
           <button aria-label="Toggle voice" onClick={toggleVoice} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50">{voiceEnabled ? <Volume2 size={14} className="text-pink-500 animate-pulse" /> : <VolumeX size={14} />}{voiceEnabled ? t('Voice ON', 'आवाज़ चालू') : t('Voice OFF', 'आवाज़ बंद')}</button>
+          <button onClick={() => { playUISound(); onHideUI(); }} aria-label="Hide UI" title="Hide UI (H)" className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><EyeOff size={14} className="text-indigo-500" />{t('Hide UI', 'UI ??????')}</button>
           <button onClick={() => { playUISound(); onOpenQR(); }} aria-label="Show QR Code" className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><QrCode size={14} className="text-pink-500" />QR</button>
           <button onClick={handleResume} className="no-tts flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 shadow-sm"><Download size={13} className="text-cyan-600" />{t('Resume PDF', 'रिज़्यूमे PDF')}</button>
           <a href="https://play.google.com/store/apps/dev?id=4926136840256493221" target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow-md"><Play size={13} fill="currentColor" />{t('Play Store', 'प्ले स्टोर')}</a>
         </div>
         <div className="md:hidden flex items-center gap-1.5">
+          <button aria-label="Hide UI" onClick={() => { playUISound(); onHideUI(); }} className="no-tts p-2 bg-slate-100 rounded-full"><EyeOff size={17} className="text-indigo-500" /></button>
           <button aria-label="Show QR Code" onClick={() => { playUISound(); onOpenQR(); }} className="no-tts p-2 bg-slate-100 rounded-full"><QrCode size={17} className="text-pink-500" /></button>
           <button aria-label="Switch scene theme" onClick={() => { playUISound(); cycleTheme(); }} className="no-tts p-2 bg-slate-100 rounded-full"><ThemeIcon size={17} className={themeMode === 'night' ? 'text-indigo-500' : 'text-amber-500'} /></button>
           <button aria-label="Switch language" onClick={toggleLang} className="no-tts p-2 bg-slate-100 rounded-full"><Languages size={17} className="text-blue-500" /></button>
@@ -1901,6 +1904,7 @@ const Footer = ({ voiceEnabled }) => {
 };
 
 export default function App() {
+  const [uiHidden, setUiHidden] = useState(false);
   const [qrOpen, setQrOpen] = useState(false), [cardMode, setCardMode] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('card') === '1');
   const [isMobile, setIsMobile] = useState(false), [voiceEnabled, setVoiceEnabled] = useState(false), [lang, setLang] = useState('en');
   const [themeMode, setThemeMode] = useState('day'), [carPaint, setCarPaint] = useState('giallo'), [roofOpen, setRoofOpen] = useState(false);
@@ -1961,7 +1965,7 @@ export default function App() {
     <TranslationContext.Provider value={{ lang, t }}>
       <SEOHead lang={lang} />
       <ReactLenis root options={{ lerp: isMobile ? 0.1 : 0.07, smoothWheel: cameraMode !== 'orbit' }}>
-        <main className="min-h-screen selection:bg-pink-500 selection:text-white overflow-x-clip font-sans relative">
+        <motion.main className="min-h-screen selection:bg-pink-500 selection:text-white overflow-x-clip font-sans relative" animate={{ opacity: uiHidden ? 0 : 1, y: uiHidden ? 24 : 0, scale: uiHidden ? 0.985 : 1 }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }} style={{ pointerEvents: uiHidden ? 'none' : 'auto', userSelect: uiHidden ? 'none' : 'auto' }}>
           <LoaderOverlay />
           <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} themeMode={themeMode} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} cameraMode={cameraMode} telemetryRef={telemetryRef} lang={lang} />
           <Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} themeMode={themeMode} cycleTheme={cycleTheme} scrollYProgress={scrollYProgress} onOpenQR={() => setQrOpen(true)} />
@@ -1974,14 +1978,33 @@ export default function App() {
             <TrainingCertificationsSection />
             <Footer voiceEnabled={voiceEnabled} />
           </div>
-          <CarControlsAndHUD carPaint={carPaint} setCarPaint={setCarPaint} roofOpen={roofOpen} setRoofOpen={setRoofOpen} wingMode={wingMode} setWingMode={setWingMode} cameraMode={cameraMode} setCameraMode={setCameraMode} telemetryRef={telemetryRef} />
+          <motion.div animate={{ opacity: uiHidden ? 0 : 1, y: uiHidden ? 40 : 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className={uiHidden ? 'pointer-events-none select-none' : ''}>
+            <CarControlsAndHUD carPaint={carPaint} setCarPaint={setCarPaint} roofOpen={roofOpen} setRoofOpen={setRoofOpen} wingMode={wingMode} setWingMode={setWingMode} cameraMode={cameraMode} setCameraMode={setCameraMode} telemetryRef={telemetryRef} />
+          </motion.div>
           <AnimatePresence>{pendingLink && voiceEnabled && (
             <motion.div initial={{ opacity: 0, y: 40, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} exit={{ opacity: 0, y: 40, x: '-50%' }} className="fixed bottom-8 left-1/2 z-[100] bg-gradient-to-r from-pink-500 to-purple-600 text-white px-5 py-3 rounded-full font-bold shadow-2xl flex items-center gap-2.5 pointer-events-none">
               <Volume2 size={18} className="animate-pulse" />
               <span className="text-sm">{lang === 'hi' ? 'लिंक खोलने के लिए फिर से टैप करें' : 'Tap again to open link'}</span>
             </motion.div>
           )}</AnimatePresence>
-        </main>
+        </motion.main>
+          <AnimatePresence>
+            {uiHidden && (
+              <motion.button
+                initial={{ opacity: 0, y: -16, scale: 0.9 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -16, scale: 0.9 }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                onClick={() => { playUISound(); setUiHidden(false); }}
+                aria-label="Show UI"
+                className="no-tts fixed top-4 right-4 z-[95] flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black text-white bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md border border-white/20 shadow-2xl"
+              >
+                <Eye size={14} className="text-cyan-400" />
+                {t('Show UI', 'UI ??????')}
+              </motion.button>
+            )}
+          </AnimatePresence>
+
       </ReactLenis>
     </TranslationContext.Provider>
   );
