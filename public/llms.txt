@@ -19,12 +19,13 @@
 - **Ananta Gita**: Bilingual Bhagavad Gita reader with structured chapters, Sanskrit shlokas, and clear translations. | Stack: Kotlin, Compose, TTS | URL: https://play.google.com/store/apps/details?id=com.anantagita
 - **Water Ejector**: Acoustic frequency generator designed to expel moisture and dust from smartphone speakers. | Stack: Kotlin, AudioTrack, DSP | URL: https://play.google.com/store/apps/details?id=com.waterejector
 
-## 3D Simulators (7)
+## 3D Simulators (8)
 - **Water Simulator**: Real-time 3D WebGL ocean water simulator featuring custom GLSL wave shaders, caustics, and interactive hydrodynamics. | Stack: Three.js, GLSL, WebGL | URL: https://realistic-water.web.app/
 - **Realistic Volcano Simulator**: Real-time 3D WebGL volcano simulator featuring procedural terrain, glowing lava flow shaders, and eruption particle physics. | Stack: Three.js, GLSL, WebGL | URL: https://realistic-volcano.web.app/
 - **Realistic Jungle Simulator**: Interactive 3D WebGL jungle environment with procedural dense foliage, dynamic lighting, and real-time atmospheric rendering. | Stack: Three.js, WebGL, Procedural 3D | URL: https://realistic-jungle.web.app/
 - **Realistic Solar System Simulator**: Interactive 3D WebGL solar system simulation with orbital mechanics, textured planets, and real-time space exploration. | Stack: Three.js, WebGL, Astronomy | URL: https://realistic-solar-system.web.app/
 - **Ananta View**: Interactive 3D simulator providing an immersive visual exploration experience with real-time 3D rendering and interactive navigation. | Stack: Three.js, WebGL, 3D Simulation | URL: https://ananta-view.web.app/
+- **Realistic Car Simulator**: Interactive 3D WebGL car driving simulator featuring realistic vehicle physics, responsive steering, and real-time 3D rendering. | Stack: Three.js, WebGL, Vehicle Physics | URL: https://realisitc-car.web.app/
 - **Realistic Sand Simulator**: Interactive realistic sand simulation featuring granular physics, dynamic particle movement, and real-time material interactions. | Stack: JavaScript, WebGL, Particle Physics | URL: https://realistic-sand.web.app/
 - **Cosmic Codex**: Real-time 3D astrophysics web suite simulating Kerr black holes, white dwarfs, and neutron stars. | Stack: React, Three.js, GLSL | URL: https://cosmic-codex-14559.web.app/
 
