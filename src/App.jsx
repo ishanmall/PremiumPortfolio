@@ -361,7 +361,7 @@ const generatePortfolioPDF = () => {
   };
 
   drawSection('Professional Summary', CYAN, 'summary', true);
-  drawPara('Android and 3D Web Software Engineer specializing in Kotlin, Jetpack Compose, React, Three.js, and custom WebGL/GLSL shaders. Experienced in building and shipping production mobile applications, real-time interactive 3D simulations, browser-based games, and Chrome extensions, with specialized training from NASA and ISRO/IIRS in Remote Sensing and Geospatial AI/ML.', M);
+  drawPara('Software engineer specializing in Android development (Kotlin, Jetpack Compose), modern web technologies (React, TypeScript, Three.js), and interactive 3D experiences. Experienced in scientific visualization, astrophysics simulations, multimedia systems, AI/ML, computer vision, and building scalable, high-performance applications.', M);
 
   drawSection('Education', PINK, 'edu');
   drawText('B.Tech in Computer Science & Engineering', M, y, 9.7, true, BLACK);
@@ -1085,7 +1085,7 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
     const maxH = Math.max(size.x, size.z, 1e-3), normScale = maxH > 8 || maxH < 2 ? 4.6 / maxH : 1;
     let lfZ = null, lrZ = null;
     cloned.traverse((o) => { const n = (o.name || '').toLowerCase(); if (/^wheel_lf/.test(n)) { o.getWorldPosition(wp); lfZ = wp.z; } if (/^wheel_lr/.test(n)) { o.getWorldPosition(wp); lrZ = wp.z; } });
-    const frontIsPosZ = lfZ !== null && lrZ !== null && lfZ > lrZ, modelFlipY = frontIsPosZ ? Math.PI : 0;
+    const frontIsPosZ = lfZ !== null && lrZ !== null ? lfZ > lrZ : true, modelFlipY = frontIsPosZ ? Math.PI : 0;
     const wheels = [], frontWheels = [], frontSusps = [], brakes = [], heads = [], bodies = [], extraMats = [];
     let steerWheel = null, steerBaseRot = null, roofNode = null, roofBasePos = null, wingNode = null, wingBasePos = null, intakeL = null, intakeLBaseZ = 0, intakeR = null, intakeRBaseZ = 0, gaugeArrow = null, gaugeBaseY = 0;
 
@@ -1126,7 +1126,7 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
     return {
       carScene: cloned,
       rig: { wheels, frontWheels, frontSusps, steerWheel, steerBaseRot, roofNode, roofBasePos, wingNode, wingBasePos, intakeL, intakeLBaseZ, intakeR, intakeRBaseZ, gaugeArrow, gaugeBaseY, brakes, heads, bodies, extraMats },
-      transform: { normScale, modelFlipY, frontIsPosZ, minY: Number.isFinite(fullBox.min.y) ? fullBox.min.y : 0, centerX: Number.isFinite(center.x) ? center.x : 0, centerZ: Number.isFinite(center.z) ? center.z : 0, sizeY: size.y, sizeZ: size.z },
+      transform: { normScale, modelFlipY, frontIsPosZ, minY: Number.isFinite(fullBox.min.y) && fullBox.min.y > -0.15 ? fullBox.min.y : 0, centerX: Number.isFinite(center.x) ? center.x : 0, centerZ: Number.isFinite(center.z) ? center.z : 0, sizeY: size.y, sizeZ: size.z },
     };
   }, [rawScene]);
 
@@ -1639,7 +1639,6 @@ const DigitalResumeCard = ({ onExit }) => {
                 </button>
               </div>
             </div>
-
 
             {/* Stats Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
