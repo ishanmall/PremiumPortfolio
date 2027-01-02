@@ -1641,6 +1641,21 @@ const DigitalResumeCard = ({ onExit }) => {
             </div>
 
 
+            {/* Stats Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              {[
+                [`${PROJECTS.length}+`, 'Live Releases', 'from-cyan-400 to-blue-400'],
+                [`${totalCerts}+`, 'NASA & ISRO Certs', 'from-pink-400 to-rose-400'],
+                ['5', 'Tech Domains', 'from-amber-300 to-orange-400'],
+                ['100%', 'Auto-Synced', 'from-emerald-400 to-teal-300'],
+              ].map(([val, lbl, grad]) => (
+                <div key={lbl} className="rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-center">
+                  <div className={`text-xl sm:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r ${grad}`}>{val}</div>
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">{lbl}</div>
+                </div>
+              ))}
+            </div>
+
             {/* Social Links */}
             <div className="flex flex-wrap gap-2 pt-1">
               {socials.map(([lbl, url]) => (
