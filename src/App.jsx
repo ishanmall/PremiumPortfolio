@@ -1965,9 +1965,10 @@ export default function App() {
     <TranslationContext.Provider value={{ lang, t }}>
       <SEOHead lang={lang} />
       <ReactLenis root options={{ lerp: isMobile ? 0.1 : 0.07, smoothWheel: cameraMode !== 'orbit' }}>
-        <motion.main className="min-h-screen selection:bg-pink-500 selection:text-white overflow-x-clip font-sans relative" animate={{ opacity: uiHidden ? 0 : 1, y: uiHidden ? 24 : 0, scale: uiHidden ? 0.985 : 1 }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }} style={{ pointerEvents: uiHidden ? 'none' : 'auto', userSelect: uiHidden ? 'none' : 'auto' }}>
+        <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} themeMode={themeMode} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} cameraMode={cameraMode} telemetryRef={telemetryRef} lang={lang} />
+          <motion.main className="min-h-screen selection:bg-pink-500 selection:text-white overflow-x-clip font-sans relative" animate={{ opacity: uiHidden ? 0 : 1, y: uiHidden ? 24 : 0, scale: uiHidden ? 0.985 : 1 }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }} style={{ pointerEvents: uiHidden ? 'none' : 'auto', userSelect: uiHidden ? 'none' : 'auto' }}>
           <LoaderOverlay />
-          <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} themeMode={themeMode} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} cameraMode={cameraMode} telemetryRef={telemetryRef} lang={lang} />
+          
           <div style={{ opacity: uiHidden ? 0 : 1, transform: uiHidden ? 'translateY(-72px)' : 'translateY(0)', transition: 'opacity 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1)', pointerEvents: uiHidden ? 'none' : 'auto' }}><Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} themeMode={themeMode} cycleTheme={cycleTheme} scrollYProgress={scrollYProgress} onOpenQR={() => setQrOpen(true)} onHideUI={() => setUiHidden(true)} /></div>
           <QRCodeModal open={qrOpen} onClose={() => setQrOpen(false)} onOpenCard={() => setCardMode(true)} />
           <div className={cameraMode === 'orbit' ? 'opacity-15 pointer-events-none transition-opacity duration-300' : 'opacity-100 transition-opacity duration-300'}>
