@@ -1409,7 +1409,7 @@ const CarControlsAndHUD = ({ carPaint, setCarPaint, roofOpen, setRoofOpen, wingM
 const CARD_URL = `${SITE_URL}/?card=1`;
 
 const buildQRMatrix = (str) => {
-  const N = 29, mat = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+  const N = 29, mat = Array.from({ length: N }, () => new Array(N).fill(-1));
   const set = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) mat[r][c] = v; };
   const finder = (r0, c0) => {
     for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
