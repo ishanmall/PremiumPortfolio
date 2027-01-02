@@ -7,6 +7,7 @@ import {
   CheckCircle2, Mail, Send, Globe, Rocket, BrainCircuit, MonitorSmartphone, Search, Filter, Orbit, Wrench, Volume2,
   VolumeX, Languages, SmilePlus, Puzzle, Gamepad2, Sun, Sunset, Moon, Download, Palette, Video, Gauge, ExternalLink,
   Info, Car, Waves, Flame, Trees,
+  QrCode,
 } from 'lucide-react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -1405,7 +1406,186 @@ const CarControlsAndHUD = ({ carPaint, setCarPaint, roofOpen, setRoofOpen, wingM
   );
 };
 
-const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleTheme, scrollYProgress }) => {
+const CARD_URL = `${SITE_URL}/?card=1`;
+
+const buildQRMatrix = (str) => {
+  const N = 29, mat = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+  const set = (r, c, v) => { if (r >= 0 && r < N && c >= 0 && c < N) mat[r][c] = v; };
+  const finder = (r0, c0) => {
+    for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+      const inside = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+      const on = inside && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+      set(r0 + dr, c0 + dc, on ? 1 : 0);
+    }
+  };
+  finder(0, 0); finder(0, 22); finder(22, 0);
+  for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) set(22 + dr, 22 + dc, Math.max(Math.abs(dr), Math.abs(dc)) === 1 ? 0 : 1);
+  for (let i = 8; i < 21; i++) { set(6, i, i % 2 === 0 ? 1 : 0); set(i, 6, i % 2 === 0 ? 1 : 0); }
+  set(21, 8, 1);
+  for (let i = 0; i < 9; i++) { if (mat[8][i] === -1) mat[8][i] = 2; if (mat[i][8] === -1) mat[i][8] = 2; }
+  for (let i = 21; i < 29; i++) { if (mat[8][i] === -1) mat[8][i] = 2; if (i > 21 && mat[i][8] === -1) mat[i][8] = 2; }
+
+  const bits = [];
+  const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+  pushBits(4, 4); pushBits(str.length, 8);
+  for (let i = 0; i < str.length; i++) pushBits(str.charCodeAt(i) & 0xff, 8);
+  for (let i = 0; i < 4 && bits.length < 440; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+  for (let i = 0; data.length < 55; i++) data.push(i % 2 === 0 ? 0xec : 0x11);
+
+  const gfExp = new Uint8Array(512), gfLog = new Uint8Array(256);
+  for (let i = 0, x = 1; i < 255; i++) { gfExp[i] = x; gfLog[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+  const gfMul = (a, b) => (a && b ? gfExp[gfLog[a] + gfLog[b]] : 0);
+  let gen = [1];
+  for (let i = 0; i < 15; i++) {
+    const next = new Array(gen.length + 1).fill(0);
+    for (let j = 0; j < gen.length; j++) { next[j] ^= gen[j]; next[j + 1] ^= gfMul(gen[j], gfExp[i]); }
+    gen = next;
+  }
+  const msg = [...data, ...new Array(15).fill(0)];
+  for (let i = 0; i < data.length; i++) { const f = msg[i]; if (f) for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], f); }
+  const all = [...data, ...msg.slice(data.length)];
+
+  let bi = 0;
+  for (let col = 28; col > 0; col -= 2) {
+    if (col === 6) col--;
+    const up = ((col > 6 ? 28 - col : 27 - col) >> 1) % 2 === 0;
+    for (let step = 0; step < 29; step++) {
+      const r = up ? 28 - step : step;
+      for (let dc = 0; dc < 2; dc++) {
+        const c = col - dc;
+        if (mat[r][c] !== -1) continue;
+        const b = bi < all.length * 8 ? (all[bi >> 3] >> (7 - (bi & 7))) & 1 : 0;
+        bi++;
+        mat[r][c] = b ^ ((r + c) % 2 === 0 ? 1 : 0);
+      }
+    }
+  }
+  const fmt = 0x77c4;
+  const c1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+  const c2 = [[28,8],[27,8],[26,8],[25,8],[24,8],[23,8],[22,8],[8,21],[8,22],[8,23],[8,24],[8,25],[8,26],[8,27],[8,28]];
+  for (let i = 0; i < 15; i++) { const bit = (fmt >> (14 - i)) & 1; set(c1[i][0], c1[i][1], bit); set(c2[i][0], c2[i][1], bit); }
+  return mat;
+};
+
+const QRCodeModal = ({ open, onClose, onOpenCard }) => {
+  const { t } = useContext(TranslationContext);
+  const mat = useMemo(() => buildQRMatrix(CARD_URL), []);
+  const downloadQR = () => {
+    playUISound();
+    const size = 580, pad = 40, cell = (size - pad * 2) / 29;
+    const c = Object.assign(document.createElement('canvas'), { width: size, height: size + 56 });
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#0f172a';
+    mat.forEach((row, r) => row.forEach((v, col) => { if (v === 1) ctx.fillRect(pad + col * cell, pad + r * cell, Math.ceil(cell), Math.ceil(cell)); }));
+    ctx.font = 'bold 20px system-ui,sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('ISHAN MALL ? All Projects & Resume', size / 2, size + 24);
+    const a = Object.assign(document.createElement('a'), { href: c.toDataURL('image/png'), download: 'Ishan_Mall_Portfolio_QR.png' });
+    a.click();
+  };
+  return (
+    <AnimatePresence>{open && (
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="no-tts fixed inset-0 z-[110] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <motion.div initial={{ opacity: 0, scale: 0.94, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 10 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 text-center space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2"><QrCode size={18} className="text-pink-500" /><h3 className="text-base font-black text-slate-900">{t('Scan All Projects & Resume', '??? ??????????? ? ????????? ????? ????')}</h3></div>
+            <button aria-label="Close QR" onClick={onClose} className="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700"><X size={16} /></button>
+          </div>
+          <div className="mx-auto w-56 h-56 p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-inner flex items-center justify-center">
+            <svg viewBox="0 0 29 29" className="w-full h-full" shapeRendering="crispEdges">
+              {mat.map((row, r) => row.map((v, c) => v === 1 ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#0f172a" /> : null))}
+            </svg>
+          </div>
+          <p className="text-xs font-medium text-slate-600">{t(`Opens instant mobile card with all ${PROJECTS.length} live projects, social links, certifications, and PDF resume.`, `??? ${PROJECTS.length} ???? ???????????, ???? ??????, ?????????? ?? PDF ????????? ???? ?????? ????? ????? ???`)}</p>
+          <div className="grid grid-cols-2 gap-2">
+            <button onClick={downloadQR} className="py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center gap-1.5"><Download size={13} />{t('Save QR', 'QR ??? ????')}</button>
+            <button onClick={() => { playUISound(); onClose(); onOpenCard(); }} className="py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow flex items-center justify-center gap-1.5"><ExternalLink size={13} />{t('Open Card', '????? ?????')}</button>
+          </div>
+        </motion.div>
+      </motion.div>
+    )}</AnimatePresence>
+  );
+};
+
+const DigitalResumeCard = ({ onExit }) => {
+  const cats = ['Android', '3D Simulators', 'Websites', 'Website Games', 'Extensions'];
+  const socials = [
+    ['Email', 'mailto:ishanmall789@gmail.com'],
+    ['Portfolio 3D', SITE_URL],
+    ['GitHub', 'https://github.com/ishanmall'],
+    ['LinkedIn', 'https://www.linkedin.com/in/ishan-mall-4b20ab296/'],
+    ['Play Store', 'https://play.google.com/store/apps/dev?id=4926136840256493221'],
+    ['Credly', 'https://www.credly.com/users/ishan-mall/'],
+    ['YouTube', 'https://www.youtube.com/@ishanmall9527'],
+  ];
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 py-8 px-4 sm:px-6 font-sans">
+      <div className="max-w-3xl mx-auto space-y-6">
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-white/10 p-6 shadow-2xl space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <img src={PROFILE_IMG} alt="Ishan Mall" className="h-16 w-16 rounded-2xl object-cover border-2 border-cyan-400/60" />
+              <div>
+                <h1 className="text-2xl font-black tracking-tight text-white">ISHAN MALL</h1>
+                <p className="text-xs font-bold text-cyan-300">Android Developer &amp; 3D Web Software Engineer ? Gorakhpur, India</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">B.Tech CSE (2024?2027), ITM GIDA, Gorakhpur (AKTU)</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <button onClick={() => { playUISound(); generatePortfolioPDF(); }} className="px-3.5 py-2 rounded-xl text-xs font-black bg-white text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 shadow"><Download size={13} />Resume PDF</button>
+              <button onClick={onExit} className="px-3.5 py-2 rounded-xl text-xs font-black text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow">3D Site</button>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {socials.map(([lbl, url]) => (
+              <a key={lbl} href={url} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-cyan-200 border border-white/10 flex items-center gap-1">{lbl}<ArrowUpRight size={12} /></a>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-slate-900/90 border border-white/10 p-6 space-y-4">
+          <h2 className="text-sm font-black uppercase tracking-wider text-pink-400">All Projects ({PROJECTS.length} Live Releases)</h2>
+          <div className="space-y-4">
+            {cats.map((cat, idx) => {
+              const list = PROJECTS.filter((p) => p[1] === cat);
+              if (!list.length) return null;
+              return (
+                <div key={cat} className="space-y-2">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-cyan-300">{idx + 1}. {cat}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {list.map(([name, , , , url]) => (
+                      <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-white/10 inline-flex items-center gap-1 transition-colors">
+                        {name}<ArrowUpRight size={12} className="text-pink-400" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-slate-900/90 border border-white/10 p-6 space-y-3">
+          <h2 className="text-sm font-black uppercase tracking-wider text-cyan-400">Certifications &amp; Training</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {TRAINING.map(({ org, courses }) => (
+              <div key={org[0]} className="p-3.5 rounded-2xl bg-slate-800/70 border border-white/5">
+                <h3 className="text-xs font-black text-white">{org[0]} ({courses.length})</h3>
+                <p className="text-[11px] text-slate-300 mt-1 line-clamp-3">{courses.map(([c]) => c).join(', ')}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleTheme, scrollYProgress , onOpenQR }) => {
   const { t } = useContext(TranslationContext), [isOpen, setIsOpen] = useState(false);
   const links = [['Experience', 'अनुभव', '#experience'], ['Projects', 'प्रोजेक्ट्स', '#projects'], ['Lab', 'प्रयोगशाला', '#lab'], ['Certifications', 'प्रमाणपत्र', '#training'], ['Contact', 'संपर्क', '#contact']];
   const toggleVoice = () => { playUISound(); setVoiceEnabled(!voiceEnabled); window.speechSynthesis?.cancel(); };
@@ -1423,10 +1603,12 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleThe
           <button aria-label="Switch scene theme" onClick={() => { playUISound(); cycleTheme(); }} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><ThemeIcon size={14} className={themeMode === 'night' ? 'text-indigo-500' : 'text-amber-500'} />{themeLabel}</button>
           <button aria-label="Switch language" onClick={toggleLang} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><Languages size={14} className="text-blue-500" />{lang === 'en' ? 'हिंदी' : 'ENG'}</button>
           <button aria-label="Toggle voice" onClick={toggleVoice} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50">{voiceEnabled ? <Volume2 size={14} className="text-pink-500 animate-pulse" /> : <VolumeX size={14} />}{voiceEnabled ? t('Voice ON', 'आवाज़ चालू') : t('Voice OFF', 'आवाज़ बंद')}</button>
+          <button onClick={() => { playUISound(); onOpenQR(); }} aria-label="Show QR Code" className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><QrCode size={14} className="text-pink-500" />QR</button>
           <button onClick={handleResume} className="no-tts flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 shadow-sm"><Download size={13} className="text-cyan-600" />{t('Resume PDF', 'रिज़्यूमे PDF')}</button>
           <a href="https://play.google.com/store/apps/dev?id=4926136840256493221" target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow-md"><Play size={13} fill="currentColor" />{t('Play Store', 'प्ले स्टोर')}</a>
         </div>
         <div className="md:hidden flex items-center gap-1.5">
+          <button aria-label="Show QR Code" onClick={() => { playUISound(); onOpenQR(); }} className="no-tts p-2 bg-slate-100 rounded-full"><QrCode size={17} className="text-pink-500" /></button>
           <button aria-label="Switch scene theme" onClick={() => { playUISound(); cycleTheme(); }} className="no-tts p-2 bg-slate-100 rounded-full"><ThemeIcon size={17} className={themeMode === 'night' ? 'text-indigo-500' : 'text-amber-500'} /></button>
           <button aria-label="Switch language" onClick={toggleLang} className="no-tts p-2 bg-slate-100 rounded-full"><Languages size={17} className="text-blue-500" /></button>
           <button aria-label="Toggle voice" onClick={toggleVoice} className="no-tts p-2 bg-slate-100 rounded-full">{voiceEnabled ? <Volume2 size={17} className="text-pink-500" /> : <VolumeX size={17} />}</button>
@@ -1719,6 +1901,7 @@ const Footer = ({ voiceEnabled }) => {
 };
 
 export default function App() {
+  const [qrOpen, setQrOpen] = useState(false), [cardMode, setCardMode] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('card') === '1');
   const [isMobile, setIsMobile] = useState(false), [voiceEnabled, setVoiceEnabled] = useState(false), [lang, setLang] = useState('en');
   const [themeMode, setThemeMode] = useState('day'), [carPaint, setCarPaint] = useState('giallo'), [roofOpen, setRoofOpen] = useState(false);
   const [wingMode, setWingMode] = useState('auto'), [cameraMode, setCameraMode] = useState('chase'), [pendingLink, setPendingLink] = useState(null), [voices, setVoices] = useState([]);
@@ -1765,6 +1948,15 @@ export default function App() {
     return () => { document.removeEventListener('click', onClick); clearTimeout(pendingTimer.current); };
   }, [voiceEnabled, pendingLink, lang, voices]);
 
+  if (cardMode) {
+    return (
+      <TranslationContext.Provider value={{ lang, t }}>
+        <SEOHead lang={lang} />
+        <DigitalResumeCard onExit={() => { setCardMode(false); window.history.replaceState({}, '', '/'); }} />
+      </TranslationContext.Provider>
+    );
+  }
+
   return (
     <TranslationContext.Provider value={{ lang, t }}>
       <SEOHead lang={lang} />
@@ -1772,7 +1964,8 @@ export default function App() {
         <main className="min-h-screen selection:bg-pink-500 selection:text-white overflow-x-clip font-sans relative">
           <LoaderOverlay />
           <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} themeMode={themeMode} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} cameraMode={cameraMode} telemetryRef={telemetryRef} lang={lang} />
-          <Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} themeMode={themeMode} cycleTheme={cycleTheme} scrollYProgress={scrollYProgress} />
+          <Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} themeMode={themeMode} cycleTheme={cycleTheme} scrollYProgress={scrollYProgress} onOpenQR={() => setQrOpen(true)} />
+          <QRCodeModal open={qrOpen} onClose={() => setQrOpen(false)} onOpenCard={() => setCardMode(true)} />
           <div className={cameraMode === 'orbit' ? 'opacity-15 pointer-events-none transition-opacity duration-300' : 'opacity-100 transition-opacity duration-300'}>
             <Hero rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} themeMode={themeMode} />
             <ProfileAndExperience />
