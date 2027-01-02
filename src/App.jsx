@@ -1513,7 +1513,19 @@ const QRCodeModal = ({ open, onClose, onOpenCard }) => {
 };
 
 const DigitalResumeCard = ({ onExit }) => {
-  const cats = ['Android', '3D Simulators', 'Websites', 'Website Games', 'Extensions'];
+  const [activeCat, setActiveCat] = useState('All');
+  const [query, setQuery] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const cats = ['All', 'Android', '3D Simulators', 'Websites', 'Website Games', 'Extensions'];
+  const catColors = {
+    Android: 'from-emerald-400 to-cyan-400',
+    '3D Simulators': 'from-cyan-400 to-blue-500',
+    Websites: 'from-pink-500 to-rose-400',
+    'Website Games': 'from-amber-400 to-pink-500',
+    Extensions: 'from-violet-400 to-indigo-400',
+  };
+
   const socials = [
     ['Email', 'mailto:ishanmall789@gmail.com'],
     ['Portfolio 3D', SITE_URL],
@@ -1523,64 +1535,282 @@ const DigitalResumeCard = ({ onExit }) => {
     ['Credly', 'https://www.credly.com/users/ishan-mall/'],
     ['YouTube', 'https://www.youtube.com/@ishanmall9527'],
   ];
+
+  const totalCerts = TRAINING.reduce((sum, g) => sum + (g.courses?.length || 0), 0);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return PROJECTS.filter((p) => {
+      const catOk = activeCat === 'All' || p[1] === activeCat;
+      if (!catOk) return false;
+      if (!q) return true;
+      return (
+        String(p[0]).toLowerCase().includes(q) ||
+        String(p[1]).toLowerCase().includes(q) ||
+        String(p[5] || '').toLowerCase().includes(q) ||
+        (p[7] || []).some((s) => String(s).toLowerCase().includes(q))
+      );
+    });
+  }, [activeCat, query]);
+
+  const handleShare = async () => {
+    playUISound();
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Ishan Mall - Portfolio & Resume', url: CARD_URL });
+        return;
+      }
+      await navigator.clipboard.writeText(CARD_URL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {}
+  };
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 py-8 px-4 sm:px-6 font-sans">
-      <div className="max-w-3xl mx-auto space-y-6">
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 border border-white/10 p-6 shadow-2xl space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <img src={PROFILE_IMG} alt="Ishan Mall" className="h-16 w-16 rounded-2xl object-cover border-2 border-cyan-400/60" />
-              <div>
-                <h1 className="text-2xl font-black tracking-tight text-white">ISHAN MALL</h1>
-                <p className="text-xs font-bold text-cyan-300">Android Developer &amp; 3D Web Software Engineer ? Gorakhpur, India</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">B.Tech CSE (2024?2027), ITM GIDA, Gorakhpur (AKTU)</p>
+    <div className="relative min-h-screen bg-[#050816] text-slate-100 overflow-x-hidden selection:bg-pink-500/30 selection:text-white font-sans">
+      {/* Ambient Background Glows & Subtle Grid */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="absolute -top-32 -left-24 h-96 w-96 rounded-full bg-cyan-500/15 blur-[120px]" />
+        <div className="absolute top-1/3 -right-24 h-96 w-96 rounded-full bg-pink-500/15 blur-[120px]" />
+        <div className="absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-amber-400/10 blur-[120px]" />
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #94a3b8 1px, transparent 0)', backgroundSize: '28px 28px' }}
+        />
+      </div>
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+        {/* Hero Profile Card */}
+        <motion.section
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-cyan-400/50 via-pink-500/40 to-amber-400/50 shadow-[0_20px_70px_-15px_rgba(34,211,238,0.22)]"
+        >
+          <div className="rounded-[27px] bg-slate-950/90 backdrop-blur-2xl p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex items-center gap-4 sm:gap-5">
+                <div className="relative shrink-0">
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-cyan-400 via-pink-500 to-amber-400 blur-sm opacity-75" />
+                  <img
+                    src={PROFILE_IMG}
+                    alt="Ishan Mall"
+                    className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-2xl object-cover border-2 border-slate-950"
+                  />
+                  <span className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full bg-emerald-400 ring-4 ring-slate-950" title="Available" />
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-[10px] font-black uppercase tracking-[0.2em] text-amber-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
+                    Digital Showcase Card
+                  </div>
+                  <h1 className="text-3xl sm:text-4xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-cyan-200 to-pink-200">
+                    ISHAN MALL
+                  </h1>
+                  <p className="text-xs sm:text-sm font-semibold text-cyan-300">
+                    Android Developer &amp; 3D Web Software Engineer &bull; Gorakhpur, India
+                  </p>
+                  <p className="text-xs text-slate-400">
+                    B.Tech CSE (2024&ndash;2027) &bull; ITM GIDA, Gorakhpur (AKTU)
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  onClick={handleShare}
+                  className="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/15 text-slate-200 border border-white/15 transition-all"
+                >
+                  {copied ? 'Link Copied!' : 'Share Card'}
+                </button>
+                <button
+                  onClick={() => { playUISound(); generatePortfolioPDF(); }}
+                  className="px-4 py-2.5 rounded-xl text-xs font-black bg-white text-slate-950 hover:bg-cyan-50 flex items-center gap-1.5 shadow-lg transition-transform active:scale-95"
+                >
+                  <Download size={14} />
+                  Resume PDF
+                </button>
+                <button
+                  onClick={() => { playUISound(); onExit(); }}
+                  className="px-4 py-2.5 rounded-xl text-xs font-black text-white bg-gradient-to-r from-cyan-500 via-indigo-500 to-pink-500 hover:brightness-110 shadow-[0_0_24px_rgba(236,72,153,0.4)] transition-all active:scale-95"
+                >
+                  Enter 3D Site
+                </button>
               </div>
             </div>
-            <div className="flex items-center gap-2">
-              <button onClick={() => { playUISound(); generatePortfolioPDF(); }} className="px-3.5 py-2 rounded-xl text-xs font-black bg-white text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 shadow"><Download size={13} />Resume PDF</button>
-              <button onClick={onExit} className="px-3.5 py-2 rounded-xl text-xs font-black text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow">3D Site</button>
+
+            {/* Stats Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              {[
+                [`${PROJECTS.length}+`, 'Live Releases', 'from-cyan-400 to-blue-400'],
+                [`${totalCerts}+`, 'NASA & ISRO Certs', 'from-pink-400 to-rose-400'],
+                ['5', 'Tech Domains', 'from-amber-300 to-orange-400'],
+                ['100%', 'Auto-Synced', 'from-emerald-400 to-teal-300'],
+              ].map(([val, lbl, grad]) => (
+                <div key={lbl} className="rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-center">
+                  <div className={`text-xl sm:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r ${grad}`}>{val}</div>
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">{lbl}</div>
+                </div>
+              ))}
+            </div>
+
+            {/* Social Links */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              {socials.map(([lbl, url]) => (
+                <a
+                  key={lbl}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/[0.05] hover:bg-gradient-to-r hover:from-cyan-500/20 hover:to-pink-500/20 text-slate-200 hover:text-white border border-white/10 hover:border-cyan-400/40 inline-flex items-center gap-1.5 transition-all"
+                >
+                  {lbl}
+                  <ArrowUpRight size={12} className="text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              ))}
             </div>
           </div>
-          <div className="flex flex-wrap gap-2 pt-1">
-            {socials.map(([lbl, url]) => (
-              <a key={lbl} href={url} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-cyan-200 border border-white/10 flex items-center gap-1">{lbl}<ArrowUpRight size={12} /></a>
-            ))}
-          </div>
-        </div>
+        </motion.section>
 
-        <div className="rounded-3xl bg-slate-900/90 border border-white/10 p-6 space-y-4">
-          <h2 className="text-sm font-black uppercase tracking-wider text-pink-400">All Projects ({PROJECTS.length} Live Releases)</h2>
-          <div className="space-y-4">
-            {cats.map((cat, idx) => {
-              const list = PROJECTS.filter((p) => p[1] === cat);
-              if (!list.length) return null;
+        {/* Projects Showcase with Filter Tabs & Search */}
+        <section className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg sm:text-xl font-black tracking-tight text-white flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-pink-500" />
+                All Projects
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300 border border-pink-500/30">
+                  {filtered.length} / {PROJECTS.length}
+                </span>
+              </h2>
+            </div>
+
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search projects or stack..."
+              className="w-full sm:w-64 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-white placeholder-slate-500 border border-white/10 focus:outline-none focus:border-cyan-400/60"
+            />
+          </div>
+
+          {/* Category Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {cats.map((cat) => {
+              const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p[1] === cat).length;
+              const active = activeCat === cat;
               return (
-                <div key={cat} className="space-y-2">
-                  <h3 className="text-xs font-black uppercase tracking-wider text-cyan-300">{idx + 1}. {cat}</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {list.map(([name, , , , url]) => (
-                      <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-white/10 inline-flex items-center gap-1 transition-colors">
-                        {name}<ArrowUpRight size={12} className="text-pink-400" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                <button
+                  key={cat}
+                  onClick={() => { playUISound(); setActiveCat(cat); }}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                    active
+                      ? 'bg-gradient-to-r from-cyan-500 to-pink-500 text-white border-transparent shadow-[0_0_20px_rgba(34,211,238,0.3)]'
+                      : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.09] hover:text-white'
+                  }`}
+                >
+                  {cat} <span className="opacity-70 ml-1">{count}</span>
+                </button>
               );
             })}
           </div>
-        </div>
 
-        <div className="rounded-3xl bg-slate-900/90 border border-white/10 p-6 space-y-3">
-          <h2 className="text-sm font-black uppercase tracking-wider text-cyan-400">Certifications &amp; Training</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* Glass Project Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {filtered.map(([name, cat, , , url, desc, , stack]) => (
+              <a
+                key={name}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative rounded-2xl bg-slate-900/75 hover:bg-slate-900/95 backdrop-blur-md border border-white/10 hover:border-cyan-400/45 p-4 flex flex-col justify-between gap-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_35px_-12px_rgba(34,211,238,0.28)]"
+              >
+                <div className={`absolute inset-x-4 top-0 h-[2px] rounded-full bg-gradient-to-r ${catColors[cat] || 'from-cyan-400 to-pink-500'} opacity-60 group-hover:opacity-100 transition-opacity`} />
+
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm font-black text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                      {name}
+                    </h3>
+                    <span className="p-1.5 rounded-lg bg-white/5 group-hover:bg-cyan-500/20 text-slate-400 group-hover:text-cyan-300 transition-colors shrink-0">
+                      <ArrowUpRight size={13} />
+                    </span>
+                  </div>
+                  <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-pink-400/90">
+                    {cat}
+                  </span>
+                  <p className="text-[11px] text-slate-400 leading-relaxed line-clamp-2">
+                    {desc}
+                  </p>
+                </div>
+
+                {Array.isArray(stack) && stack.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {stack.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/[0.05] text-slate-300 border border-white/10"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* In The Lab */}
+        {WIP_PROJECTS.length > 0 && (
+          <section className="rounded-3xl bg-slate-900/70 backdrop-blur-xl border border-amber-400/20 p-5 sm:p-6 space-y-3">
+            <h2 className="text-xs font-black uppercase tracking-[0.2em] text-amber-300">In The Lab</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {WIP_PROJECTS.map(([title, stack, uri]) => (
+                <a
+                  key={title}
+                  href={uri}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition-all"
+                >
+                  <div>
+                    <div className="text-sm font-black text-white group-hover:text-amber-300 transition-colors">{title}</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">{stack}</div>
+                  </div>
+                  <ArrowUpRight size={15} className="text-amber-400 shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Certifications & Training */}
+        <section className="rounded-3xl bg-slate-900/70 backdrop-blur-xl border border-white/10 p-5 sm:p-6 space-y-4">
+          <h2 className="text-xs font-black uppercase tracking-[0.2em] text-cyan-300">
+            Certifications &amp; Training ({totalCerts} Courses)
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {TRAINING.map(({ org, courses }) => (
-              <div key={org[0]} className="p-3.5 rounded-2xl bg-slate-800/70 border border-white/5">
-                <h3 className="text-xs font-black text-white">{org[0]} ({courses.length})</h3>
-                <p className="text-[11px] text-slate-300 mt-1 line-clamp-3">{courses.map(([c]) => c).join(', ')}</p>
+              <div key={org[0]} className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-black text-white">{org[0]}</h3>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                    {courses.length}
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  {courses.map(([c]) => c).join(' ? ')}
+                </p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
+
+        <footer className="text-center text-[11px] font-medium text-slate-500 pb-4">
+          &copy; {new Date().getFullYear()} Ishan Mall &bull; Auto-synced with Portfolio 3D &amp; Resume PDF
+        </footer>
       </div>
     </div>
   );
