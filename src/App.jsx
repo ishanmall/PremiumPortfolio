@@ -14,6 +14,178 @@ import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF, useProgress, Environment, Lightformer, OrbitControls } from '@react-three/drei';
 
+// === Physical Day / Sunset / Night Atmosphere (ported from sky.ts & sky.glsl) ===
+const _clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const _lerp = (a, b, t) => a + (b - a) * t;
+const _smoothstep = (e0, e1, x) => { const t = _clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const _refractDeg = (deg) => (deg < -1.8 ? 0 : 1.02 / Math.tan(((deg + 10.3 / (deg + 5.11)) * Math.PI) / 180) / 60);
+
+function _celestialDir(ha, dec, lat = (22 * Math.PI) / 180) {
+  const x = -Math.cos(dec) * Math.sin(ha);
+  const z = -(Math.cos(lat) * Math.sin(dec) - Math.sin(lat) * Math.cos(dec) * Math.cos(ha));
+  const deg = (Math.asin(_clamp(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(ha), -1, 1)) * 180) / Math.PI;
+  const alt = ((deg + _refractDeg(deg)) * Math.PI) / 180;
+  const hl = Math.hypot(x, z) || 1;
+  const ca = Math.cos(alt);
+  return [(x / hl) * ca, Math.sin(alt), (z / hl) * ca];
+}
+
+function computeSkyAtmosphere(themeMode) {
+  const isSunset = themeMode === 'sunset' || themeMode === 'dusk';
+  const isNight = themeMode === 'night' || themeMode === 'midnight' || themeMode === 'dark';
+  const hour = isNight ? 0.25 : isSunset ? 17.85 : 13.5;
+  const ha = ((hour - 12) * Math.PI) / 12;
+  const sun = _celestialDir(ha, 0.06);
+  const moon = _celestialDir(ha + Math.PI, -0.78);
+  const sy = sun[1];
+  const morn = Math.exp(-(((hour - 7.2) / 2.1) ** 2)) * _smoothstep(-0.08, 0.34, sy);
+  const eve = Math.exp(-(((hour - 17.65) / 1.55) ** 2)) * _smoothstep(-0.14, 0.32, sy);
+  const cy = _clamp(sy, 0, 1);
+  const am = 1 / (cy + 0.50572 * Math.pow((Math.asin(cy) * 180) / Math.PI + 6.07995, -1.6364));
+  const turb = 0.022;
+  const bm = turb * (1 + 0.35 * morn + 0.65 * eve);
+  const k = _smoothstep(-0.045, 0.055, sy);
+  const ext = [0.049 + bm, 0.119 + bm, 0.244 + bm];
+  const wM = [1.16, 1.02, 0.88], wE = [1.52, 1.28, 0.88];
+  const sunCol = ext.map((x, i) => Math.exp(-x * am) * _lerp(_lerp(1, wM[i], morn * 0.55), wE[i], eve * 0.82) * k);
+  const mk = 0.36 * _smoothstep(-0.04, 0.14, moon[1]) * (1 - _smoothstep(-0.12, 0.04, sy));
+  const moonCol = [0.58 * mk, 0.74 * mk, mk];
+  const dayF = _smoothstep(-0.12, 0.24, sy);
+  const eveF = eve * _smoothstep(-0.10, 0.06, sy);
+  const mornF = morn * _smoothstep(-0.08, 0.12, sy);
+  const fogRgb = [
+    _clamp(_lerp(0.014, 0.40, dayF) + eveF * 0.44 + mornF * 0.18, 0, 1),
+    _clamp(_lerp(0.028, 0.56, dayF) + eveF * 0.18 + mornF * 0.11, 0, 1),
+    _clamp(_lerp(0.062, 0.72, dayF) - eveF * 0.06, 0, 1),
+  ];
+  const exposure = _lerp(1.35, 0.92, dayF) + morn * 0.08 + eve * 0.14;
+  return { sun, moon, sunCol, moonCol, morn, eve, turb, fogRgb, exposure };
+}
+
+const SKY_DOME_VS = `
+  varying vec3 vWorldDir;
+  void main() {
+    vWorldDir = normalize(position);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const SKY_DOME_FS = `
+  precision highp float;
+  varying vec3 vWorldDir;
+  uniform vec3 uSun, uMoon, uSunCol, uMoonCol;
+  uniform float uTime, uTurb, uMorn, uEve, uExposure;
+
+  const vec3 BR = vec3(0.041, 0.097, 0.242);
+  const vec3 BO = vec3(0.008, 0.022, 0.002);
+
+  float airmass(float y) {
+    float cy = clamp(y, 0.0, 1.0);
+    return 1.0 / (cy + 0.50572 * pow(degrees(asin(cy)) + 6.07995, -1.6364));
+  }
+  float hash21(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+  }
+  vec3 h33(vec3 p) {
+    p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+    p += dot(p, p.yxz + 33.33);
+    return fract((p.xxy + p.yxx) * p.zyx);
+  }
+  float noise2(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash21(i), b = hash21(i + vec2(1.0, 0.0));
+    float c = hash21(i + vec2(0.0, 1.0)), d = hash21(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+  float fbm(vec2 p) {
+    float v = 0.0, a = 0.5;
+    mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+    for (int i = 0; i < 4; i++) { v += a * noise2(p); p = m * p; a *= 0.5; }
+    return v;
+  }
+  vec3 clearSky(vec3 d) {
+    float dy = max(d.y, 0.0);
+    float day = smoothstep(-0.14, 0.08, uSun.y);
+    float night = 1.0 - day;
+    float bm = uTurb * (1.0 + 0.75 * uMorn + 1.35 * uEve);
+    float mu = dot(d, uSun);
+    float g = mix(0.76, 0.85, clamp(uMorn + uEve, 0.0, 1.0));
+    float pr = 0.059683 * (1.0 + mu * mu);
+    float pm = (1.0 - g * g) / (12.56637 * pow(max(1.0 + g * g - 2.0 * g * mu, 0.001), 1.5));
+    vec3 c = (BR * pr + bm * pm) / (BR + bm) * (1.0 - exp(-(BR + bm + BO * 0.5) * airmass(dy))) * exp(-(BR + bm + BO) * airmass(uSun.y)) * 16.5 * day;
+    float hor = exp(-dy * mix(5.2, 3.1, uMorn + uEve));
+    float sunAz = pow(max(mu, 0.0), 2.2);
+    float band = (dy - 0.14) * 5.5;
+    c = mix(c, c * vec3(0.96, 0.99, 1.05) + vec3(0.45, 0.30, 0.22) * hor * (0.5 + 0.85 * sunAz), uMorn * 0.55)
+      + vec3(0.88, 0.44, 0.16) * hor * (0.38 + 1.25 * sunAz) * uEve * smoothstep(-0.10, 0.04, uSun.y)
+      + vec3(0.24, 0.11, 0.20) * exp(-band * band) * max(0.0, -mu) * clamp(uMorn + uEve, 0.0, 1.0) * 0.48;
+    vec3 nSky = mix(vec3(0.012, 0.032, 0.072), vec3(0.004, 0.009, 0.028), pow(dy, 0.52))
+      + vec3(0.014, 0.042, 0.048) * exp(-dy * 7.5)
+      + vec3(0.022, 0.016, 0.010) * exp(-dy * 24.0);
+    float md = max(dot(d, uMoon), 0.0);
+    return (c + nSky * night + uMoonCol * (pow(md, 12.0) * 0.20 + pow(md, 72.0) * 0.36)) * (1.0 - 0.28 * clamp(-d.y * 3.2, 0.0, 1.0));
+  }
+  vec3 sunGlow(vec3 d) {
+    float sd = max(dot(d, uSun), 0.0);
+    float low = 1.0 - smoothstep(0.0, 0.32, max(uSun.y, 0.0));
+    float haze = pow(sd, 10.0) * (0.28 + 0.95 * low) + pow(sd, 90.0) * (0.85 + 1.65 * low) + pow(sd, 950.0) * 3.4;
+    return mix(uSunCol, uSunCol * vec3(1.22, 1.08, 0.88), clamp(low * 0.75 + uEve * 0.4, 0.0, 1.0)) * haze * smoothstep(-0.055, 0.025, uSun.y);
+  }
+  vec3 starLayer(vec3 d, float sc, float rad, float thr, float bMul) {
+    vec3 p = d * sc, id = floor(p), f = fract(p) - 0.5, h = h33(id);
+    if (h.x < thr) return vec3(0.0);
+    float pt = 1.0 - smoothstep(rad * 0.15, rad, length(f - (h - 0.5) * 0.25));
+    float br = pow(fract(h.y * 19.37), 2.1);
+    float tw = 0.72 + 0.28 * sin(uTime * (2.2 + h.z * 3.0) + h.y * 63.0);
+    return mix(vec3(0.72, 0.85, 1.0), vec3(1.0, 0.92, 0.80), h.z) * pt * br * tw * bMul;
+  }
+  vec4 clouds(vec3 d) {
+    float fade = smoothstep(0.008, 0.15, d.y);
+    if (fade <= 0.001) return vec4(0.0);
+    float t = (sqrt(d.y * d.y + 0.028) - d.y) * 36.0;
+    float distFade = fade * exp(-max(t - 2.2, 0.0) * 0.18);
+    vec2 drift = vec2(uTime * 0.015, uTime * 0.008);
+    vec2 p = d.xz * t * 0.55 - drift;
+    vec2 warp = vec2(noise2(p * 0.85 + vec2(1.7, 3.1)), noise2(p * 0.85 + vec2(5.2, -2.4))) - 0.5;
+    float cum = smoothstep(0.47, 0.82, fbm(p + warp * 0.65));
+    if (cum < 0.002) return vec4(0.0);
+    vec3 L = uSun.y > -0.05 ? uSun : uMoon;
+    vec2 lDir = L.xz / max(abs(L.y) + 0.35, 0.45);
+    float sh = smoothstep(0.41, 0.82, fbm(p + lDir * 0.12 + warp * 0.4)) * 0.6 + smoothstep(0.41, 0.82, fbm(p + lDir * 0.28 + warp * 0.3)) * 0.4;
+    float mu = max(dot(d, L), 0.0);
+    float beer = exp(-1.75 * sh) * (0.52 + 0.48 * (1.0 - exp(-cum * 2.8)));
+    vec3 amb = mix(clearSky(normalize(vec3(d.x, 0.08, d.z))), clearSky(vec3(0.0, 1.0, 0.0)), 0.48) * 0.78
+      + mix(vec3(0.55, 0.36, 0.26), vec3(0.92, 0.52, 0.24), uEve) * clamp(uMorn * 0.5 + uEve, 0.0, 1.0) * smoothstep(-0.1, 0.08, uSun.y) * 0.48;
+    vec3 c = amb * mix(0.82, 1.12, smoothstep(0.2, 0.85, cum))
+      + (uSunCol * (1.28 + 0.58 * pow(mu, 5.0) + 1.85 * pow(mu, 18.0)) + uMoonCol * (0.55 + 0.85 * pow(mu, 8.0))) * beer;
+    float nightDim = 1.0 - 0.42 * (1.0 - smoothstep(-0.14, 0.02, uSun.y));
+    return vec4(mix(clearSky(d), c, clamp(distFade + 0.18, 0.0, 1.0)), clamp(cum * distFade * 0.88 * nightDim, 0.0, 1.0));
+  }
+  void main() {
+    vec3 d = normalize(vWorldDir);
+    vec3 col = clearSky(d);
+    float night = 1.0 - smoothstep(-0.14, 0.02, uSun.y);
+    if (night > 0.01 && d.y > 0.0) {
+      float vis = night * smoothstep(0.01, 0.16, d.y);
+      col += (starLayer(d, 220.0, 0.26, 0.945, 1.2) + starLayer(d, 110.0, 0.20, 0.975, 2.1)) * vis;
+      float md = dot(d, uMoon);
+      if (md > 0.992 && uMoon.y > -0.02) {
+        float mEdge = smoothstep(0.992, 0.996, md);
+        col = mix(col, vec3(0.92, 0.95, 1.0) * 1.4, mEdge * night);
+      }
+    }
+    vec4 cl = clouds(d);
+    col = mix(col, cl.rgb, cl.a) + sunGlow(d) * (1.0 - cl.a * 0.55);
+    vec3 x = col * uExposure;
+    col = clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+    gl_FragColor = vec4(pow(max(col, vec3(0.0)), vec3(1.0 / 2.2)), 1.0);
+  }
+`;
+
+
 const SITE_URL = 'https://portfolio-b1973.web.app';
 const PROFILE_IMG = '/isha.ndisha_1785611777_3954320607764516452_77465641188.webp';
 const RESUME_CONFIG = { phone: '', cgpa: '', schoolXII: '', schoolX: '' };
@@ -34,7 +206,7 @@ const PROJECTS = [
   ['Realistic Jungle Simulator', '3D Simulators', 'Trees', 'text-emerald-600', 'https://realistic-jungle.web.app/', 'Interactive 3D WebGL jungle environment with procedural dense foliage, dynamic lighting, and real-time atmospheric rendering.', 'प्रोसीजरल घने जंगल, डायनामिक लाइटिंग और रीयल-टाइम एटमॉस्फेरिक रेंडरिंग वाला इंटरैक्टिव 3D WebGL जंगल सिमुलेटर।', ['Three.js', 'WebGL', 'Procedural 3D']],
   ['Realistic Solar System Simulator', '3D Simulators', 'Orbit', 'text-amber-500', 'https://realistic-solar-system.web.app/', 'Interactive 3D WebGL solar system simulation with orbital mechanics, textured planets, and real-time space exploration.', 'ऑर्बिटल मैकेनिक्स, टेक्सचर्ड ग्रहों और रीयल-टाइम अंतरिक्ष एक्सप्लोरेशन वाला इंटरैक्टिव 3D WebGL सौरमंडल सिमुलेटर।', ['Three.js', 'WebGL', 'Astronomy']],
   ['Ananta View', '3D Simulators', 'Globe', 'text-violet-500', 'https://ananta-view.web.app/', 'Interactive 3D simulator providing an immersive visual exploration experience with real-time 3D rendering and interactive navigation.', 'रीयल-टाइम 3D रेंडरिंग और इंटरैक्टिव नेविगेशन के साथ इमर्सिव विज़ुअल एक्सप्लोरेशन सिमुलेटर।', ['Three.js', 'WebGL', '3D Simulation']],
-  ['Realistic Car Simulator', '3D Simulators', 'Car', 'text-red-500', 'https://realisitc-car.web.app/', 'Interactive 3D WebGL car driving simulator featuring realistic vehicle physics, responsive steering, and real-time 3D rendering.', '????-???? 3D ????????, ??????????? ????????? ?? ?????????? ?????? ??????? ???? ?????????? 3D WebGL ??? ?????????', ['Three.js', 'WebGL', 'Vehicle Physics']],
+  ['Realistic Car Simulator', '3D Simulators', 'Car', 'text-red-500', 'https://realisitc-car.web.app/', 'Interactive 3D WebGL car driving simulator featuring realistic vehicle physics, responsive steering, and real-time 3D rendering.', 'रीयल-टाइम 3D रेंडरिंग, रिस्पॉन्सिव स्टीयरिंग और रियलिस्टिक व्हीकल फिजिक्स वाला इंटरैक्टिव 3D WebGL कार सिमुलेटर।', ['Three.js', 'WebGL', 'Vehicle Physics']],
   ['Realistic Sand Simulator', '3D Simulators', 'Waves', 'text-amber-500', 'https://realistic-sand.web.app/', 'Interactive realistic sand simulation featuring granular physics, dynamic particle movement, and real-time material interactions.', 'ग्रेन्युलर फिजिक्स, डायनामिक पार्टिकल मूवमेंट और रीयल-टाइम मटेरियल इंटरैक्शन वाला इंटरैक्टिव सैंड सिमुलेटर।', ['JavaScript', 'WebGL', 'Particle Physics']],
   ['Cosmic Codex', '3D Simulators', 'Orbit', 'text-indigo-500', 'https://cosmic-codex-14559.web.app/', 'Real-time 3D astrophysics web suite simulating Kerr black holes, white dwarfs, and neutron stars.', 'केर ब्लैक होल, व्हाइट ड्वार्फ और न्यूट्रॉन स्टार्स का रीयल-टाइम 3D एस्ट्रोफिजिक्स सिमुलेटर।', ['React', 'Three.js', 'GLSL']],
   ['Premium Portfolio 3D', 'Websites', 'MonitorSmartphone', 'text-pink-500', 'https://portfolio-b1973.web.app/', 'Scroll-driven interactive 3D Aventador city portfolio with bilingual EN/HI UI, TTS, and 1-page PDF resume.', 'स्क्रॉल-संचालित 3D अवेंटाडोर पोर्टफोलियो, द्विभाषी UI, वॉइस असिस्ट और 1-पेज PDF रिज़्यूमे।', ['React', 'R3F', 'Firebase']],
@@ -99,18 +271,18 @@ const TRAINING = [
 ];
 
 const CAR_PAINTS = [
-  { id: 'giallo', labelEn: 'Giallo Orion', labelHi: 'जियालो ओरियन', hex: '#f5b800', roughness: 0.14, metalness: 0.35, clearcoat: 1.0 },
-  { id: 'rosso', labelEn: 'Rosso Mars', labelHi: 'रोसो मार्स', hex: '#d91e2a', roughness: 0.14, metalness: 0.38, clearcoat: 1.0 },
-  { id: 'blu', labelEn: 'Blu Cepheus', labelHi: 'ब्लू सेफियस', hex: '#0284c7', roughness: 0.14, metalness: 0.45, clearcoat: 1.0 },
-  { id: 'verde', labelEn: 'Verde Mantis', labelHi: 'वेर्दे मैंटिस', hex: '#22c55e', roughness: 0.15, metalness: 0.38, clearcoat: 1.0 },
-  { id: 'nero', labelEn: 'Nero Nemesis', labelHi: 'नीरो नेमेसिस', hex: '#1e242b', roughness: 0.50, metalness: 0.25, clearcoat: 0.18 },
-  { id: 'bianco', labelEn: 'Bianco Isis', labelHi: 'बियांको आइसिस', hex: '#ffffff', roughness: 0.24, metalness: 0.04, clearcoat: 0.55 },
+  { id: 'giallo', labelEn: 'Giallo Orion', labelHi: 'जियालो ओरियन', hex: '#f5b800', roughness: 0.09, metalness: 0.58, clearcoat: 1.0, ccRough: 0.035, env: 1.95 },
+  { id: 'rosso', labelEn: 'Rosso Mars', labelHi: 'रोसो मार्स', hex: '#cc1622', roughness: 0.09, metalness: 0.62, clearcoat: 1.0, ccRough: 0.035, env: 1.95 },
+  { id: 'blu', labelEn: 'Blu Cepheus', labelHi: 'ब्लू सेफियस', hex: '#0274b8', roughness: 0.08, metalness: 0.68, clearcoat: 1.0, ccRough: 0.03, env: 2.05 },
+  { id: 'verde', labelEn: 'Verde Mantis', labelHi: 'वेर्दे मैंटिस', hex: '#18b54f', roughness: 0.09, metalness: 0.55, clearcoat: 1.0, ccRough: 0.035, env: 1.9 },
+  { id: 'nero', labelEn: 'Nero Nemesis', labelHi: 'नीरो नेमेसिस', hex: '#14181f', roughness: 0.34, metalness: 0.42, clearcoat: 0.35, ccRough: 0.14, env: 1.45 },
+  { id: 'bianco', labelEn: 'Bianco Isis', labelHi: 'बियांको आइसिस', hex: '#f4f7fb', roughness: 0.10, metalness: 0.24, clearcoat: 1.0, ccRough: 0.03, env: 1.85 },
 ];
 
 const SCENE_THEMES = {
-  day: { top: '#38bdf8', mid: '#bae6fd', horizon: '#e6f0fa', fog: '#e6f0fa', hemiSky: '#e0f2fe', hemiGround: '#cbd5e1', hemiInt: 1.1, sunPos: [26, 40, 18], sunInt: 2.1, sunColor: '#fffdf2', sunDir: [0.46, 0.72, -0.52], sunGlowColor: '#fffbeb', cloudColor: '#ffffff', starOpacity: 0, fillInt: 0.65, fillColor: '#bae6fd', lampGlow: 1.2, lampConeOpacity: 0, windowGlow: 0, headGlow: 2.4, beamOpacity: 0, roadWetness: 0.14, exposure: 1.06, envTop: '#ffffff', envSide: '#bae6fd', envInt: 1.5 },
-  sunset: { top: '#2e1f5e', mid: '#f472b6', horizon: '#fdba74', fog: '#f5b895', hemiSky: '#fed7aa', hemiGround: '#334155', hemiInt: 0.85, sunPos: [-28, 16, -24], sunInt: 2.4, sunColor: '#ff924c', sunDir: [-0.54, 0.24, -0.8], sunGlowColor: '#ff7b3b', cloudColor: '#fed7aa', starOpacity: 0.25, fillInt: 0.55, fillColor: '#c084fc', lampGlow: 3.1, lampConeOpacity: 0.07, windowGlow: 0.85, headGlow: 5.4, beamOpacity: 0.14, roadWetness: 0.58, exposure: 1.08, envTop: '#fdba74', envSide: '#f472b6', envInt: 1.25 },
-  night: { top: '#020617', mid: '#0f172a', horizon: '#1e293b', fog: '#0f172a', hemiSky: '#38bdf8', hemiGround: '#020617', hemiInt: 0.42, sunPos: [-18, 32, 16], sunInt: 0.75, sunColor: '#93c5fd', sunDir: [-0.42, 0.65, -0.63], sunGlowColor: '#dbeafe', cloudColor: '#334155', starOpacity: 1, fillInt: 0.38, fillColor: '#38bdf8', lampGlow: 5.2, lampConeOpacity: 0.16, windowGlow: 1.65, headGlow: 8.2, beamOpacity: 0.26, roadWetness: 0.88, exposure: 1.02, envTop: '#1e293b', envSide: '#38bdf8', envInt: 0.95 },
+  day: { top: '#1d7ed6', mid: '#8fd3fe', horizon: '#e4eef8', fog: '#dce8f5', hemiSky: '#dff2ff', hemiGround: '#475569', hemiInt: 0.95, sunPos: [28, 42, 18], sunInt: 2.75, sunColor: '#fff8e8', sunDir: [0.46, 0.72, -0.52], sunGlowColor: '#fff7d6', cloudColor: '#ffffff', starOpacity: 0, fillInt: 0.55, fillColor: '#93c5fd', lampGlow: 1.1, lampConeOpacity: 0, windowGlow: 0, headGlow: 2.8, beamOpacity: 0, roadWetness: 0.22, exposure: 1.04, envTop: '#ffffff', envSide: '#bae6fd', envInt: 1.85 },
+  sunset: { top: '#1e1348', mid: '#d95b96', horizon: '#fca965', fog: '#e8a27c', hemiSky: '#fed7aa', hemiGround: '#1e293b', hemiInt: 0.75, sunPos: [-28, 14, -24], sunInt: 3.1, sunColor: '#ff8a3d', sunDir: [-0.54, 0.20, -0.8], sunGlowColor: '#ff6e2e', cloudColor: '#ffcfb3', starOpacity: 0.3, fillInt: 0.5, fillColor: '#a855f7', lampGlow: 3.4, lampConeOpacity: 0.08, windowGlow: 0.95, headGlow: 5.8, beamOpacity: 0.16, roadWetness: 0.65, exposure: 1.06, envTop: '#fdba74', envSide: '#f472b6', envInt: 1.65 },
+  night: { top: '#02040f', mid: '#091124', horizon: '#16233b', fog: '#0b1324', hemiSky: '#38bdf8', hemiGround: '#020617', hemiInt: 0.38, sunPos: [-18, 32, 16], sunInt: 0.85, sunColor: '#93c5fd', sunDir: [-0.42, 0.65, -0.63], sunGlowColor: '#dbeafe', cloudColor: '#1e293b', starOpacity: 1, fillInt: 0.42, fillColor: '#38bdf8', lampGlow: 5.8, lampConeOpacity: 0.18, windowGlow: 1.85, headGlow: 8.8, beamOpacity: 0.28, roadWetness: 0.92, exposure: 1.05, envTop: '#1e293b', envSide: '#38bdf8', envInt: 1.35 },
 };
 
 const STRUCTURED_DATA = {
@@ -588,48 +760,58 @@ const makeGlowPoolTex = (inner, mid) => makeCanvasTex(256, 256, (ctx) => {
   ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256);
 });
 
-const SkyDome = ({ themeMode, reducedMotion }) => {
-  const domeRef = useRef(null), { camera, gl, scene } = useThree();
-  const tc = useMemo(() => ({ top: new THREE.Color(), mid: new THREE.Color(), horizon: new THREE.Color(), fog: new THREE.Color(), sunGlow: new THREE.Color(), cloud: new THREE.Color(), sunDir: new THREE.Vector3() }), []);
-  const mat = useMemo(() => new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: {
-      topColor: { value: new THREE.Color(SCENE_THEMES.day.top) }, midColor: { value: new THREE.Color(SCENE_THEMES.day.mid) },
-      horizonColor: { value: new THREE.Color(SCENE_THEMES.day.horizon) }, sunGlowColor: { value: new THREE.Color(SCENE_THEMES.day.sunGlowColor) },
-      cloudColor: { value: new THREE.Color(SCENE_THEMES.day.cloudColor) }, sunDir: { value: new THREE.Vector3(...SCENE_THEMES.day.sunDir).normalize() },
-      starOpacity: { value: 0 }, uTime: { value: 0 },
-    },
-    vertexShader: `varying vec3 vPos;void main(){vPos=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-    fragmentShader: `uniform vec3 topColor,midColor,horizonColor,sunGlowColor,cloudColor,sunDir;uniform float starOpacity,uTime;varying vec3 vPos;
-      float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-      float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
-      float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n2(p);p*=2.04;a*=.5;}return v;}
-      void main(){vec3 d=normalize(vPos);float h=clamp(d.y,0.,1.);vec3 col=mix(mix(horizonColor,midColor,smoothstep(0.,.28,h)),topColor,smoothstep(.22,.86,h));
-      float sd=max(dot(d,normalize(sunDir)),0.);col+=sunGlowColor*(pow(sd,10.)*.38+pow(sd,160.)*.9+smoothstep(.9982,.9994,sd)*1.15)*smoothstep(-.04,.12,d.y);
-      if(d.y>.03){float cm=smoothstep(.48,.82,fbm(d.xz/(d.y+.22)*1.35+vec2(uTime*.012,uTime*.006)))*smoothstep(.03,.26,d.y)*(1.-starOpacity*.65);col=mix(col,mix(cloudColor*.86,sunGlowColor*1.1,pow(sd,4.)*.55),cm*.58);}
-      if(starOpacity>.01&&d.y>.06){float sh=h21(floor(d.xz/(d.y+.15)*95.));if(sh>.992)col+=vec3(.92,.96,1.)*starOpacity*(.55+.45*sin(uTime*2.6+sh*600.))*smoothstep(.06,.35,d.y);}
-      gl_FragColor=vec4(col,1.);}`,
+function SkyDome({ themeMode = 'day' }) {
+  const matRef = React.useRef(null);
+  const atmo = React.useMemo(() => computeSkyAtmosphere(themeMode), [themeMode]);
+  const uniforms = React.useMemo(() => ({
+    uSun: { value: new THREE.Vector3(...atmo.sun) },
+    uMoon: { value: new THREE.Vector3(...atmo.moon) },
+    uSunCol: { value: new THREE.Vector3(...atmo.sunCol) },
+    uMoonCol: { value: new THREE.Vector3(...atmo.moonCol) },
+    uTime: { value: 0 },
+    uTurb: { value: atmo.turb },
+    uMorn: { value: atmo.morn },
+    uEve: { value: atmo.eve },
+    uExposure: { value: atmo.exposure },
   }), []);
-  useEffect(() => () => mat.dispose(), [mat]);
-  useFrame(({ clock }, delta) => {
-    if (domeRef.current) domeRef.current.position.copy(camera.position);
-    const cfg = SCENE_THEMES[themeMode] || SCENE_THEMES.day, k = 1 - Math.exp(-Math.min(delta, 0.1) * 4);
-    tc.top.set(cfg.top); tc.mid.set(cfg.mid); tc.horizon.set(cfg.horizon); tc.fog.set(cfg.fog); tc.sunGlow.set(cfg.sunGlowColor); tc.cloud.set(cfg.cloudColor); tc.sunDir.set(...cfg.sunDir).normalize();
-    mat.uniforms.topColor.value.lerp(tc.top, k); mat.uniforms.midColor.value.lerp(tc.mid, k); mat.uniforms.horizonColor.value.lerp(tc.horizon, k);
-    mat.uniforms.sunGlowColor.value.lerp(tc.sunGlow, k); mat.uniforms.cloudColor.value.lerp(tc.cloud, k); mat.uniforms.sunDir.value.lerp(tc.sunDir, k).normalize();
-    mat.uniforms.starOpacity.value = THREE.MathUtils.lerp(mat.uniforms.starOpacity.value, cfg.starOpacity, k);
-    if (!reducedMotion) mat.uniforms.uTime.value = clock.elapsedTime;
-    if (scene.fog) scene.fog.color.lerp(tc.fog, k);
-    gl.toneMappingExposure = THREE.MathUtils.lerp(gl.toneMappingExposure, cfg.exposure, k);
-    gl.setClearColor(scene.fog ? scene.fog.color : tc.fog);
+
+  React.useEffect(() => {
+    if (!matRef.current) return;
+    const u = matRef.current.uniforms;
+    u.uSun.value.set(...atmo.sun);
+    u.uMoon.value.set(...atmo.moon);
+    u.uSunCol.value.set(...atmo.sunCol);
+    u.uMoonCol.value.set(...atmo.moonCol);
+    u.uTurb.value = atmo.turb;
+    u.uMorn.value = atmo.morn;
+    u.uEve.value = atmo.eve;
+    u.uExposure.value = atmo.exposure;
+  }, [atmo]);
+
+  useFrame((_, delta) => {
+    if (matRef.current) matRef.current.uniforms.uTime.value += Math.min(delta, 0.05);
   });
-  return <mesh ref={domeRef} renderOrder={-1} frustumCulled={false}><sphereGeometry args={[128, 32, 20]} /><primitive object={mat} attach="material" /></mesh>;
-};
+
+  return (
+    <mesh renderOrder={-1} frustumCulled={false}>
+      <sphereGeometry args={[180, 64, 32]} />
+      <shaderMaterial
+        ref={matRef}
+        vertexShader={SKY_DOME_VS}
+        fragmentShader={SKY_DOME_FS}
+        uniforms={uniforms}
+        side={THREE.BackSide}
+        depthWrite={false}
+        fog={false}
+      />
+    </mesh>
+  );
+}
 
 const DynamicSunLight = ({ scrollYProgress, themeMode, isMobile }) => {
   const lightRef = useRef(null), targetObj = useMemo(() => new THREE.Object3D(), []);
   const fRef = useRef({ point: new THREE.Vector3(), tangent: new THREE.Vector3(), right: new THREE.Vector3() });
-  const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day, sz = isMobile ? 1024 : 2048;
+  const theme = SCENE_THEMES[themeMode] || SCENE_THEMES.day, sz = isMobile ? 2048 : 4096;
   useEffect(() => { if (lightRef.current) lightRef.current.target = targetObj; }, [targetObj]);
   useFrame(() => {
     if (!lightRef.current) return;
@@ -637,7 +819,7 @@ const DynamicSunLight = ({ scrollYProgress, themeMode, isMobile }) => {
     targetObj.position.set(point.x, DECK_Y, point.z - 4); targetObj.updateMatrixWorld();
     lightRef.current.position.set(point.x + theme.sunPos[0], theme.sunPos[1], point.z - 4 + theme.sunPos[2]);
   });
-  return <><primitive object={targetObj} /><directionalLight ref={lightRef} castShadow intensity={theme.sunInt} color={theme.sunColor} shadow-mapSize-width={sz} shadow-mapSize-height={sz} shadow-bias={-0.0004} shadow-normalBias={0.035} shadow-camera-near={2} shadow-camera-far={120} shadow-camera-left={-28} shadow-camera-right={28} shadow-camera-top={28} shadow-camera-bottom={-28} /></>;
+  return <><primitive object={targetObj} /><directionalLight ref={lightRef} castShadow intensity={theme.sunInt} color={theme.sunColor} shadow-mapSize-width={sz} shadow-mapSize-height={sz} shadow-bias={-0.00025} shadow-normalBias={0.02} shadow-camera-near={2} shadow-camera-far={120} shadow-camera-left={-28} shadow-camera-right={28} shadow-camera-top={28} shadow-camera-bottom={-28} /></>;
 };
 
 const SpeedParticles = ({ scrollYProgress, telemetryRef, reducedMotion, themeMode }) => {
@@ -674,19 +856,19 @@ const CityRoadMesh = ({ maps, isMobile, themeMode, hideProceduralLamps = false }
 
   const roadMaterial = useMemo(() => {
     const m = new THREE.MeshStandardMaterial({
-      color: maps?.road?.map ? '#9aa6b8' : '#ffffff', map: maps?.road?.map || fallbackRoad, normalMap: maps?.road?.normalMap || null,
-      normalScale: new THREE.Vector2(0.75, 0.75), roughnessMap: maps?.road?.roughnessMap || null, metalnessMap: maps?.road?.metalnessMap || null,
-      aoMap: maps?.road?.aoMap || null, aoMapIntensity: maps?.road?.aoMap ? 0.9 : 0, roughness: maps?.road?.roughnessMap ? 0.72 : 0.65,
-      metalness: maps?.road?.metalnessMap ? 0.35 : 0.16, envMapIntensity: 1.45,
+      color: maps?.road?.map ? '#646e7d' : '#ffffff', map: maps?.road?.map || fallbackRoad, normalMap: maps?.road?.normalMap || null,
+      normalScale: new THREE.Vector2(1.05, 1.05), roughnessMap: maps?.road?.roughnessMap || null, metalnessMap: maps?.road?.metalnessMap || null,
+      aoMap: maps?.road?.aoMap || null, aoMapIntensity: maps?.road?.aoMap ? 1.0 : 0, roughness: maps?.road?.roughnessMap ? 0.68 : 0.62,
+      metalness: maps?.road?.metalnessMap ? 0.38 : 0.18, envMapIntensity: 1.9,
     });
-    m.customProgramCacheKey = () => 'wet-asphalt-pbr-v2';
+    m.customProgramCacheKey = () => 'wet-asphalt-pbr-v3';
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uWetness = wetU.current;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', 'varying vec3 vRoadW;\n#include <common>').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvRoadW=(modelMatrix*vec4(transformed,1.)).xyz;');
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', `uniform float uWetness;varying vec3 vRoadW;float rH(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float rN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rH(i),rH(i+vec2(1,0)),f.x),mix(rH(i+vec2(0,1)),rH(i+vec2(1,1)),f.x),f.y);}\n#include <common>`)
-        .replace('#include <color_fragment>', `#include <color_fragment>\nfloat pMask=smoothstep(.46,.74,rN(vRoadW.xz*.14)*.65+rN(vRoadW.xz*.42)*.35)*uWetness;diffuseColor.rgb*=1.-pMask*.34;`)
-        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.07,pMask);`);
+        .replace('#include <color_fragment>', `#include <color_fragment>\nfloat pMask=smoothstep(.44,.72,rN(vRoadW.xz*.13)*.62+rN(vRoadW.xz*.38)*.38)*uWetness;float grain=(rH(floor(vRoadW.xz*26.))-.5)*.045;diffuseColor.rgb=diffuseColor.rgb*(1.-pMask*.42)+grain;`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.035,pMask);`);
     };
     return m;
   }, [maps, fallbackRoad]);
@@ -695,7 +877,7 @@ const CityRoadMesh = ({ maps, isMobile, themeMode, hideProceduralLamps = false }
   useFrame((_, d) => { wetU.current.value = THREE.MathUtils.lerp(wetU.current.value, (SCENE_THEMES[themeMode] || SCENE_THEMES.day).roadWetness, 1 - Math.exp(-Math.min(d, 0.1) * 4)); });
 
   const assets = useMemo(() => {
-    const segs = isMobile ? 160 : 260, dashes = [], poles = [], arms = [], heads = [], cones = [];
+    const segs = isMobile ? 220 : 380, dashes = [], poles = [], arms = [], heads = [], cones = [];
     const basis = new THREE.Matrix4(), negT = new THREE.Vector3(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1);
     const dashN = isMobile ? 76 : 124, lampN = isMobile ? 20 : 34;
     for (let i = 0; i < dashN; i++) {
@@ -758,7 +940,7 @@ const TexturedCityRoad = ({ isMobile, themeMode, hideProceduralLamps }) => {
     if (!mat) return null;
     const prep = (tex, rx, ry, isColor = false) => {
       if (!tex) return null;
-      const t = tex.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = isMobile ? 2 : 8;
+      const t = tex.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = isMobile ? 4 : 16;
       if (isColor) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
     };
     return {
@@ -824,7 +1006,7 @@ const TexturedCityBuildings = ({ isMobile, themeMode }) => {
       if (c.material.map) { byName[n] ||= c.material.map; if (!any.includes(c.material.map)) any.push(c.material.map); }
       if (!glassRough && /Material\.002|Material\.005|Material\.010/i.test(n)) glassRough = c.material.roughnessMap || c.material.metalnessMap || null;
     });
-    const ct = (tex, rx, ry, col = true) => { if (!tex) return null; const t = tex.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); if (col) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
+    const ct = (tex, rx, ry, col = true) => { if (!tex) return null; const t = tex.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = isMobile ? 4 : 16; if (col) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
     const m1 = byName['Material.001'] || any[0] || null;
     return { a: ct(m1, 1, 2), b: ct(byName['Material.004'] || byName['Material.007'] || any[1] || m1, 1, 2), c: ct(byName['Material.009'] || byName['Material.011'] || byName['Material.002'] || byName['Material.005'] || any[2] || m1, 1, 2), roof: ct(byName['Material.003'] || null, 1, 1), glassRough: ct(glassRough, 1, 2, false) };
   }, [scene]);
@@ -862,7 +1044,7 @@ const RoadsideTrees = ({ isMobile, reducedMotion }) => {
         spots.push({ x, z, scale: 0.28 + rand() * 0.08, rot: rand() * Math.PI * 2 });
       }
     }
-    const trunkMats = [], leafMats = [], planterMats = [], lpt = isMobile ? 16 : 28;
+    const trunkMats = [], leafMats = [], planterMats = [], lpt = isMobile ? 24 : 44;
     const dummy = new THREE.Object3D(), tw = new THREE.Matrix4(), q = new THREE.Quaternion(), im = new THREE.Matrix4();
     spots.forEach(({ x, z, scale, rot }) => {
       q.setFromAxisAngle(WORLD_UP, rot);
@@ -1111,17 +1293,17 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
     cloned.traverse((c) => {
       if (!c.isMesh || !c.material) return;
       const mat = c.material, mn = (mat.name || '').toLowerCase(), pn = (c.parent?.parent?.name || c.parent?.name || '').toLowerCase();
-      c.castShadow = !mat.transparent; c.receiveShadow = true;
+      c.castShadow = !mat.transparent; c.receiveShadow = true; ["map","normalMap","roughnessMap","metalnessMap"].forEach((k) => { if (mat[k]) { mat[k].anisotropy = 16; mat[k].needsUpdate = true; } });
       mBox.setFromObject(c); mBox.getCenter(mC); mBox.getSize(mS);
       const relZ = frontIsPosZ ? (mC.z - fullBox.min.z) / carLen : (fullBox.max.z - mC.z) / carLen, relY = (mC.y - fullBox.min.y) / carH;
       const isBody = !mat.transparent && (/steer_circle_leather_(7|14|37|69|82)$|^palettematerial004$/.test(mn) || (mat.clearcoat !== undefined && mat.clearcoat > 0.5 && !mat.map));
       const isRear = !isBody && ((relZ < 0.14 && relY > 0.45 && relY < 0.74 && Math.abs(mC.x) > 0.2 * normScale && mS.z < 0.6 / normScale) || /r_turn|tail|brake/.test(pn));
       const isFront = !isBody && ((relZ > 0.84 && relY > 0.28 && relY < 0.6 && Math.abs(mC.x) > 0.45 * normScale && mS.z < 0.7 / normScale) || /headlight|high_beam/.test(pn));
-      if (isBody) c.material = cacheMat(bodyMap, bodies, mat, (cm) => { cm.map = null; cm.metalnessMap = null; cm.roughnessMap = null; cm.envMapIntensity = 0.45; if ('clearcoat' in cm) { cm.clearcoat = 0.55; cm.clearcoatRoughness = 0.14; } });
-      else if (isRear) c.material = cacheMat(brakeMap, brakes, mat, (cm) => { cm.toneMapped = false; cm.emissive = new THREE.Color('#ff1818'); cm.emissiveIntensity = 3.2; });
-      else if (isFront) c.material = cacheMat(headMap, heads, mat, (cm) => { cm.toneMapped = false; cm.emissive = new THREE.Color('#fff9db'); cm.emissiveIntensity = 2.8; });
-      else if (/disc|wheel|rim/.test(pn)) { const cm = mat.clone(); cm.metalness = Math.max(cm.metalness ?? 0, 0.84); cm.roughness = Math.min(cm.roughness ?? 1, 0.22); cm.envMapIntensity = 1.5; extraMats.push(cm); c.material = cm; }
-      else if (mat.transparent || /glass|window|windshield/i.test(mn)) { const cm = mat.clone(); cm.envMapIntensity = 1.8; if ('roughness' in cm) cm.roughness = Math.min(cm.roughness ?? 0.2, 0.08); extraMats.push(cm); c.material = cm; }
+      if (isBody) c.material = cacheMat(bodyMap, bodies, mat, (cm) => { cm.map = null; cm.metalnessMap = null; cm.roughnessMap = null; cm.envMapIntensity = 1.85; if ('clearcoat' in cm) { cm.clearcoat = 1.0; cm.clearcoatRoughness = 0.035; } if ('reflectivity' in cm) cm.reflectivity = 1.0; });
+      else if (isRear) c.material = cacheMat(brakeMap, brakes, mat, (cm) => { cm.toneMapped = false; cm.emissive = new THREE.Color('#ff1414'); cm.emissiveIntensity = 3.8; });
+      else if (isFront) c.material = cacheMat(headMap, heads, mat, (cm) => { cm.toneMapped = false; cm.emissive = new THREE.Color('#fff9db'); cm.emissiveIntensity = 3.2; });
+      else if (/disc|wheel|rim/.test(pn)) { const cm = mat.clone(); cm.metalness = Math.max(cm.metalness ?? 0, 0.92); cm.roughness = Math.min(cm.roughness ?? 1, 0.16); cm.envMapIntensity = 2.2; extraMats.push(cm); c.material = cm; }
+      else if (mat.transparent || /glass|window|windshield/i.test(mn)) { const cm = mat.clone(); cm.envMapIntensity = 2.4; if ('roughness' in cm) cm.roughness = 0.04; if ('metalness' in cm) cm.metalness = 0.18; if ('clearcoat' in cm) { cm.clearcoat = 1.0; cm.clearcoatRoughness = 0.03; } extraMats.push(cm); c.material = cm; }
     });
 
     return {
@@ -1135,7 +1317,7 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
   useEffect(() => { phys.current.last = scrollYProgress.get(); const { tangent } = getTrackFrame(scrollToT(phys.current.last)); phys.current.yaw = Math.atan2(-tangent.x, -tangent.z); }, [scrollYProgress]);
   useEffect(() => {
     const pt = CAR_PAINTS.find((p) => p.id === carPaint) || CAR_PAINTS[0];
-    rig.bodies.forEach((m) => { m.color.set(pt.hex); m.roughness = pt.roughness; m.metalness = pt.metalness; if ('clearcoat' in m) m.clearcoat = pt.clearcoat; m.needsUpdate = true; });
+    rig.bodies.forEach((m) => { m.color.set(pt.hex); m.roughness = pt.roughness; m.metalness = pt.metalness; m.envMapIntensity = pt.env ?? 1.85; if ('clearcoat' in m) { m.clearcoat = pt.clearcoat; m.clearcoatRoughness = pt.ccRough ?? 0.035; } m.needsUpdate = true; });
   }, [carPaint, rig]);
   useEffect(() => { const v = isMobile ? theme.headGlow * 0.75 : theme.headGlow; rig.heads.forEach((m) => { m.emissiveIntensity = v; }); }, [theme, isMobile, rig]);
 
@@ -1150,7 +1332,7 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
     carGroup.current.position.lerp(targetPos.current.copy(f.point), reducedMotion ? 0.4 : 0.18);
     const ty = p.reversing ? Math.atan2(f.tangent.x, f.tangent.z) : Math.atan2(-f.tangent.x, -f.tangent.z);
     p.yaw += Math.atan2(Math.sin(ty - p.yaw), Math.cos(ty - p.yaw)) * (reducedMotion ? 0.5 : 1 - Math.exp(-dt * 7));
-    carGroup.current.rotation.set(0, p.yaw, 0);
+    carGroup.current.rotation.set(0, p.yaw, -p.steerAngle * Math.min(0.14, p.speed * 10));
 
     trackCurve.getTangentAt(Math.min(1, t + 0.025), nextT.current).normalize();
     const ts = THREE.MathUtils.clamp(crossTmp.current.crossVectors(f.tangent, nextT.current).y * 4.5 * (p.reversing ? -1 : 1), -0.32, 0.32);
@@ -1281,7 +1463,7 @@ const LoaderOverlay = () => {
               ISHAN MALL
             </h2>
             <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-slate-400">
-              {t('Portfolio 3D Experience', '??????????? 3D ?????')}
+              {t('Portfolio 3D Experience', 'पोर्टफोलियो 3D अनुभव')}
             </p>
           </div>
 
@@ -1294,8 +1476,8 @@ const LoaderOverlay = () => {
             </div>
             <p className="text-center text-xs font-medium text-slate-400">
               {pct < 100
-                ? t('Loading 3D City & Aventador...', '3D ??? ?? ????????? ??? ?? ??? ??...')
-                : t('Launching Experience...', '????? ???? ?? ??? ??...')}
+                ? t('Loading 3D City & Aventador...', '3D शहर और अवेंटाडोर लोड हो रहा है...')
+                : t('Launching Experience...', 'अनुभव शुरू हो रहा है...')}
             </p>
           </div>
         </motion.div>
@@ -1313,21 +1495,36 @@ const Global3DScene = ({ scrollYProgress, isMobile, reducedMotion, themeMode, ca
   }, []);
   return (
     <div aria-hidden={cameraMode !== 'orbit'} className={`fixed inset-0 transition-opacity ${cameraMode === 'orbit' ? 'pointer-events-auto z-30 cursor-grab active:cursor-grabbing' : 'pointer-events-none z-0'}`} style={{ backgroundColor: theme.fog }}>
-      <Canvas shadows="soft" dpr={isMobile ? [1, 1.25] : [1, 1.5]} camera={{ position: [START_POINT.x - 2.6, START_POINT.y + 2.5, START_POINT.z + 8.4], fov: isMobile ? 56 : 48, near: 0.3, far: 150 }} gl={{ alpha: false, antialias: true, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: theme.exposure, outputColorSpace: THREE.SRGBColorSpace }} onCreated={({ gl }) => { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setClearColor(theme.fog); }}>
+      <Canvas
+        dpr={[1, 3]}
+        gl={{
+          antialias: true,
+          powerPreference: 'high-performance',
+          precision: 'highp',
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.08,
+          outputColorSpace: THREE.SRGBColorSpace,
+        }}
+        shadows="soft"
+        camera={{ position: [START_POINT.x - 2.6, START_POINT.y + 2.5, START_POINT.z + 8.4], fov: isMobile ? 56 : 48, near: 0.3, far: 220 }}
+        onCreated={({ gl }) => { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setClearColor(theme.fog); }}
+      >
         <CameraRig scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} cameraMode={cameraMode} telemetryRef={telemetryRef} />
-        <SkyDome themeMode={themeMode} reducedMotion={reducedMotion} />
+        <SkyDome themeMode={themeMode} />
         <SceneErrorBoundary>
-          <Environment key={themeMode} resolution={isMobile ? 64 : 128} frames={1}>
-            <Lightformer form="rect" intensity={theme.envInt * 1.15} color={theme.envTop} position={[0, 14, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[28, 28, 1]} />
-            <Lightformer form="ring" intensity={theme.envInt * 1.1} color={theme.envSide} position={[14, 5, 8]} rotation={[0, -Math.PI / 2, 0]} scale={[14, 14, 1]} />
-            <Lightformer form="rect" intensity={theme.envInt * 0.9} color={theme.horizon} position={[-14, 4, -8]} rotation={[0, Math.PI / 2, 0]} scale={[20, 7, 1]} />
-            <Lightformer form="circle" intensity={theme.envInt * 1.6} color={theme.sunGlowColor} position={theme.sunPos} scale={8} />
+          <Environment key={themeMode} resolution={isMobile ? 256 : 512} frames={1}>
+            <Lightformer form="rect" intensity={theme.envInt * 1.35} color={theme.envTop} position={[0, 14, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[34, 10, 1]} />
+            <Lightformer form="rect" intensity={theme.envInt * 0.9} color="#ffffff" position={[0, 12, -16]} rotation={[Math.PI / 2.4, 0, 0]} scale={[26, 6, 1]} />
+            <Lightformer form="ring" intensity={theme.envInt * 1.25} color={theme.envSide} position={[14, 5, 8]} rotation={[0, -Math.PI / 2, 0]} scale={[14, 14, 1]} />
+            <Lightformer form="rect" intensity={theme.envInt * 1.05} color={theme.horizon} position={[-14, 4, -8]} rotation={[0, Math.PI / 2, 0]} scale={[24, 6, 1]} />
+            <Lightformer form="circle" intensity={theme.envInt * 2.1} color={theme.sunGlowColor} position={theme.sunPos} scale={9} />
+            <Lightformer form="rect" intensity={theme.envInt * 0.35} color={theme.hemiGround} position={[0, -6, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[40, 40, 1]} />
           </Environment>
         </SceneErrorBoundary>
         <hemisphereLight args={[theme.hemiSky, theme.hemiGround, theme.hemiInt]} />
         <DynamicSunLight scrollYProgress={scrollYProgress} themeMode={themeMode} isMobile={isMobile} />
         <directionalLight position={[-20, 18, -24]} intensity={theme.fillInt} color={theme.fillColor} />
-        <fog attach="fog" args={[theme.fog, 36, isMobile ? 92 : 122]} />
+        <fog attach="fog" args={[theme.fog, 48, isMobile ? 115 : 165]} />
         <SceneErrorBoundary fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} />}><Suspense fallback={<CityRoadMesh maps={null} isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} />}><TexturedCityRoad isMobile={isMobile} themeMode={themeMode} hideProceduralLamps={Boolean(avail.lamp)} /></Suspense></SceneErrorBoundary>
         <SceneErrorBoundary fallback={<CityBuildingsMesh facadeMaps={null} isMobile={isMobile} themeMode={themeMode} />}><Suspense fallback={<CityBuildingsMesh facadeMaps={null} isMobile={isMobile} themeMode={themeMode} />}><TexturedCityBuildings isMobile={isMobile} themeMode={themeMode} /></Suspense></SceneErrorBoundary>
         <SceneErrorBoundary><Suspense fallback={null}><RoadsideTrees isMobile={isMobile} reducedMotion={reducedMotion} /></Suspense></SceneErrorBoundary>
@@ -1485,7 +1682,7 @@ const QRCodeModal = ({ open, onClose, onOpenCard }) => {
     ctx.fillStyle = '#0f172a';
     mat.forEach((row, r) => row.forEach((v, col) => { if (v === 1) ctx.fillRect(pad + col * cell, pad + r * cell, Math.ceil(cell), Math.ceil(cell)); }));
     ctx.font = 'bold 20px system-ui,sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('ISHAN MALL ? All Projects & Resume', size / 2, size + 24);
+    ctx.fillText('ISHAN MALL • All Projects & Resume', size / 2, size + 24);
     const a = Object.assign(document.createElement('a'), { href: c.toDataURL('image/png'), download: 'Ishan_Mall_Portfolio_QR.png' });
     a.click();
   };
@@ -1494,7 +1691,7 @@ const QRCodeModal = ({ open, onClose, onOpenCard }) => {
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="no-tts fixed inset-0 z-[110] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4">
         <motion.div initial={{ opacity: 0, scale: 0.94, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.94, y: 10 }} onClick={(e) => e.stopPropagation()} className="w-full max-w-sm rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 text-center space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2"><QrCode size={18} className="text-pink-500" /><h3 className="text-base font-black text-slate-900">{t('Scan All Projects & Resume', '??? ??????????? ? ????????? ????? ????')}</h3></div>
+            <div className="flex items-center gap-2"><QrCode size={18} className="text-pink-500" /><h3 className="text-base font-black text-slate-900">{t('Scan All Projects & Resume', 'सभी प्रोजेक्ट्स व रिज़्यूमे स्कैन करें')}</h3></div>
             <button aria-label="Close QR" onClick={onClose} className="p-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700"><X size={16} /></button>
           </div>
           <div className="mx-auto w-56 h-56 p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-inner flex items-center justify-center">
@@ -1502,10 +1699,10 @@ const QRCodeModal = ({ open, onClose, onOpenCard }) => {
               {mat.map((row, r) => row.map((v, c) => v === 1 ? <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#0f172a" /> : null))}
             </svg>
           </div>
-          <p className="text-xs font-medium text-slate-600">{t(`Opens instant mobile card with all ${PROJECTS.length} live projects, social links, certifications, and PDF resume.`, `??? ${PROJECTS.length} ???? ???????????, ???? ??????, ?????????? ?? PDF ????????? ???? ?????? ????? ????? ???`)}</p>
+          <p className="text-xs font-medium text-slate-600">{t(`Opens instant mobile card with all ${PROJECTS.length} live projects, social links, certifications, and PDF resume.`, `सभी ${PROJECTS.length} लाइव प्रोजेक्ट्स, सोशल लिंक्स, प्रमाणपत्र और PDF रिज़्यूमे वाला मोबाइल कार्ड खुलता है।`)}</p>
           <div className="grid grid-cols-2 gap-2">
-            <button onClick={downloadQR} className="py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center gap-1.5"><Download size={13} />{t('Save QR', 'QR ??? ????')}</button>
-            <button onClick={() => { playUISound(); onClose(); onOpenCard(); }} className="py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow flex items-center justify-center gap-1.5"><ExternalLink size={13} />{t('Open Card', '????? ?????')}</button>
+            <button onClick={downloadQR} className="py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center gap-1.5"><Download size={13} />{t('Save QR', 'QR सेव करें')}</button>
+            <button onClick={() => { playUISound(); onClose(); onOpenCard(); }} className="py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow flex items-center justify-center gap-1.5"><ExternalLink size={13} />{t('Open Card', 'कार्ड खोलें')}</button>
           </div>
         </motion.div>
       </motion.div>
@@ -1787,7 +1984,7 @@ const DigitalResumeCard = ({ onExit }) => {
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  {courses.map(([c]) => c).join(' ? ')}
+                  {courses.map(([c]) => c).join(' • ')}
                 </p>
               </div>
             ))}
@@ -1820,7 +2017,7 @@ const Nav = ({ voiceEnabled, setVoiceEnabled, lang, setLang, themeMode, cycleThe
           <button aria-label="Switch scene theme" onClick={() => { playUISound(); cycleTheme(); }} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><ThemeIcon size={14} className={themeMode === 'night' ? 'text-indigo-500' : 'text-amber-500'} />{themeLabel}</button>
           <button aria-label="Switch language" onClick={toggleLang} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><Languages size={14} className="text-blue-500" />{lang === 'en' ? 'हिंदी' : 'ENG'}</button>
           <button aria-label="Toggle voice" onClick={toggleVoice} className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50">{voiceEnabled ? <Volume2 size={14} className="text-pink-500 animate-pulse" /> : <VolumeX size={14} />}{voiceEnabled ? t('Voice ON', 'आवाज़ चालू') : t('Voice OFF', 'आवाज़ बंद')}</button>
-          <button onClick={() => { playUISound(); onHideUI(); }} aria-label="Hide UI" title="Hide UI (H)" className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><EyeOff size={14} className="text-indigo-500" />{t('Hide UI', 'UI ??????')}</button>
+          <button onClick={() => { playUISound(); onHideUI(); }} aria-label="Hide UI" title="Hide UI (H)" className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><EyeOff size={14} className="text-indigo-500" />{t('Hide UI', 'UI छिपाएं')}</button>
           <button onClick={() => { playUISound(); onOpenQR(); }} aria-label="Show QR Code" className="no-tts flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-slate-700 bg-white border border-slate-200 shadow-sm hover:bg-slate-50"><QrCode size={14} className="text-pink-500" />QR</button>
           <button onClick={handleResume} className="no-tts flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 shadow-sm"><Download size={13} className="text-cyan-600" />{t('Resume PDF', 'रिज़्यूमे PDF')}</button>
           <a href="https://play.google.com/store/apps/dev?id=4926136840256493221" target="_blank" rel="noopener noreferrer" onClick={playUISound} className="tts-card flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-cyan-500 to-pink-500 shadow-md"><Play size={13} fill="currentColor" />{t('Play Store', 'प्ले स्टोर')}</a>
@@ -2217,7 +2414,7 @@ export default function App() {
                 className="no-tts fixed top-4 right-4 z-[95] flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black text-white bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md border border-white/20 shadow-2xl"
               >
                 <Eye size={14} className="text-cyan-400" />
-                {t('Show UI', 'UI ??????')}
+                {t('Show UI', 'UI दिखाएं')}
               </motion.button>
             )}
           </AnimatePresence>
