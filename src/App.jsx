@@ -1968,7 +1968,7 @@ export default function App() {
         <motion.main className="min-h-screen selection:bg-pink-500 selection:text-white overflow-x-clip font-sans relative" animate={{ opacity: uiHidden ? 0 : 1, y: uiHidden ? 24 : 0, scale: uiHidden ? 0.985 : 1 }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }} style={{ pointerEvents: uiHidden ? 'none' : 'auto', userSelect: uiHidden ? 'none' : 'auto' }}>
           <LoaderOverlay />
           <Global3DScene scrollYProgress={scrollYProgress} isMobile={isMobile} reducedMotion={reducedMotion} themeMode={themeMode} carPaint={carPaint} roofOpen={roofOpen} wingMode={wingMode} cameraMode={cameraMode} telemetryRef={telemetryRef} lang={lang} />
-          <Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} themeMode={themeMode} cycleTheme={cycleTheme} scrollYProgress={scrollYProgress} onOpenQR={() => setQrOpen(true)} />
+          <div style={{ opacity: uiHidden ? 0 : 1, transform: uiHidden ? 'translateY(-72px)' : 'translateY(0)', transition: 'opacity 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1)', pointerEvents: uiHidden ? 'none' : 'auto' }}><Nav voiceEnabled={voiceEnabled} setVoiceEnabled={setVoiceEnabled} lang={lang} setLang={setLang} themeMode={themeMode} cycleTheme={cycleTheme} scrollYProgress={scrollYProgress} onOpenQR={() => setQrOpen(true)} onHideUI={() => setUiHidden(true)} /></div>
           <QRCodeModal open={qrOpen} onClose={() => setQrOpen(false)} onOpenCard={() => setCardMode(true)} />
           <div className={cameraMode === 'orbit' ? 'opacity-15 pointer-events-none transition-opacity duration-300' : 'opacity-100 transition-opacity duration-300'}>
             <Hero rotateX={rotateX} rotateY={rotateY} isMobile={isMobile} themeMode={themeMode} />
@@ -1979,7 +1979,7 @@ export default function App() {
             <Footer voiceEnabled={voiceEnabled} />
           </div>
           <motion.div animate={{ opacity: uiHidden ? 0 : 1, y: uiHidden ? 40 : 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className={uiHidden ? 'pointer-events-none select-none' : ''}>
-            <CarControlsAndHUD carPaint={carPaint} setCarPaint={setCarPaint} roofOpen={roofOpen} setRoofOpen={setRoofOpen} wingMode={wingMode} setWingMode={setWingMode} cameraMode={cameraMode} setCameraMode={setCameraMode} telemetryRef={telemetryRef} />
+            <div style={{ opacity: uiHidden ? 0 : 1, transform: uiHidden ? 'translateY(40px)' : 'translateY(0)', transition: 'opacity 0.4s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1)', pointerEvents: uiHidden ? 'none' : 'auto' }}><CarControlsAndHUD carPaint={carPaint} setCarPaint={setCarPaint} roofOpen={roofOpen} setRoofOpen={setRoofOpen} wingMode={wingMode} setWingMode={setWingMode} cameraMode={cameraMode} setCameraMode={setCameraMode} telemetryRef={telemetryRef} /></div>
           </motion.div>
           <AnimatePresence>{pendingLink && voiceEnabled && (
             <motion.div initial={{ opacity: 0, y: 40, x: '-50%' }} animate={{ opacity: 1, y: 0, x: '-50%' }} exit={{ opacity: 0, y: 40, x: '-50%' }} className="fixed bottom-8 left-1/2 z-[100] bg-gradient-to-r from-pink-500 to-purple-600 text-white px-5 py-3 rounded-full font-bold shadow-2xl flex items-center gap-2.5 pointer-events-none">
