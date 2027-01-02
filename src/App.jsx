@@ -1279,14 +1279,103 @@ const SmartRacingCar = (props) => {
 Object.values(MODELS).forEach((p) => useGLTF.preload(p, true, true, extendGLTFLoader));
 
 const LoaderOverlay = () => {
-  const { progress, active } = useProgress(), { t } = useContext(TranslationContext);
+  const { progress, active, total } = useProgress();
+  const { t } = useContext(TranslationContext);
+  const [show, setShow] = useState(true);
+  const [displayPct, setDisplayPct] = useState(0);
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    if (active || total > 0) startedRef.current = true;
+    const pct = Math.min(100, Math.round(progress));
+    setDisplayPct((prev) => Math.max(prev, pct));
+  }, [active, total, progress]);
+
+  useEffect(() => {
+    if (startedRef.current && !active && progress >= 100) {
+      setDisplayPct(100);
+      const id = setTimeout(() => setShow(false), 450);
+      return () => clearTimeout(id);
+    }
+    if (!startedRef.current && !active && total === 0) {
+      const id = setTimeout(() => {
+        if (!startedRef.current) {
+          setDisplayPct(100);
+          setShow(false);
+        }
+      }, 2500);
+      return () => clearTimeout(id);
+    }
+  }, [active, progress, total]);
+
+  useEffect(() => {
+    document.body.style.overflow = show ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [show]);
+
   return (
-    <AnimatePresence>{active && (
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} role="status" aria-live="polite" className="fixed right-4 top-20 z-40 pointer-events-none flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white/95 px-3.5 py-2 shadow-md">
-        <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
-        <span className="text-xs font-mono font-bold text-slate-600">{t('Loading 3D', '3D लोड हो रहा है')} {Math.round(progress)}%</span>
-      </motion.div>
-    )}</AnimatePresence>
+    <AnimatePresence>
+      {show && (
+        <motion.div
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, scale: 1.03 }}
+          transition={{ duration: 0.6, ease: 'easeInOut' }}
+          role="status"
+          aria-live="polite"
+          className="no-tts fixed inset-0 z-[120] flex flex-col items-center justify-center bg-slate-950 text-white overflow-hidden select-none px-6"
+        >
+          {/* Ambient Glows */}
+          <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-cyan-500/20 blur-3xl animate-pulse" />
+          <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-pink-500/20 blur-3xl animate-pulse" />
+
+          {/* Orbital Ring Loader */}
+          <div className="relative mb-8 flex h-28 w-28 items-center justify-center">
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 2.8, ease: 'linear' }}
+              className="absolute inset-0 rounded-full border-2 border-transparent border-t-cyan-400 border-r-pink-500"
+            />
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ repeat: Infinity, duration: 4.2, ease: 'linear' }}
+              className="absolute inset-2.5 rounded-full border-2 border-transparent border-b-indigo-400 border-l-cyan-300 opacity-80"
+            />
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-900/90 border border-white/10 shadow-inner">
+              <span className="text-lg font-black font-mono tabular-nums bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-pink-400">
+                {displayPct}%
+              </span>
+            </div>
+          </div>
+
+          {/* Brand Title */}
+          <div className="text-center space-y-1.5 mb-7">
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-pink-500 to-indigo-400">
+              ISHAN MALL
+            </h2>
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-slate-400">
+              {t('Portfolio 3D Experience', '??????????? 3D ?????')}
+            </p>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="w-full max-w-xs space-y-2.5">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800/90 border border-white/5">
+              <motion.div
+                initial={{ width: '0%' }}
+                animate={{ width: `${displayPct}%` }}
+                transition={{ duration: 0.25, ease: 'easeOut' }}
+                className="h-full rounded-full bg-gradient-to-r from-cyan-400 via-pink-500 to-indigo-500 shadow-[0_0_14px_rgba(34,211,238,0.6)]"
+              />
+            </div>
+            <p className="text-center text-xs font-medium text-slate-400">
+              {displayPct < 100
+                ? t('Loading 3D City & Aventador...', '3D ??? ?? ????????? ??? ?? ??? ??...')
+                : t('Launching Experience...', '????? ???? ?? ??? ??...')}
+            </p>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
