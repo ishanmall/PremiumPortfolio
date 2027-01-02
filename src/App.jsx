@@ -103,7 +103,7 @@ const CAR_PAINTS = [
   { id: 'blu', labelEn: 'Blu Cepheus', labelHi: 'ब्लू सेफियस', hex: '#0284c7', roughness: 0.14, metalness: 0.45, clearcoat: 1.0 },
   { id: 'verde', labelEn: 'Verde Mantis', labelHi: 'वेर्दे मैंटिस', hex: '#22c55e', roughness: 0.15, metalness: 0.38, clearcoat: 1.0 },
   { id: 'nero', labelEn: 'Nero Nemesis', labelHi: 'नीरो नेमेसिस', hex: '#1e242b', roughness: 0.50, metalness: 0.25, clearcoat: 0.18 },
-  { id: 'bianco', labelEn: 'Bianco Isis', labelHi: 'बियांको आइसिस', hex: '#f4f7fb', roughness: 0.14, metalness: 0.22, clearcoat: 1.0 },
+  { id: 'bianco', labelEn: 'Bianco Isis', labelHi: 'बियांको आइसिस', hex: '#ffffff', roughness: 0.24, metalness: 0.04, clearcoat: 0.55 },
 ];
 
 const SCENE_THEMES = {
@@ -1113,10 +1113,10 @@ const AventadorCar = ({ url, scrollYProgress, isMobile, reducedMotion, carPaint,
       c.castShadow = !mat.transparent; c.receiveShadow = true;
       mBox.setFromObject(c); mBox.getCenter(mC); mBox.getSize(mS);
       const relZ = frontIsPosZ ? (mC.z - fullBox.min.z) / carLen : (fullBox.max.z - mC.z) / carLen, relY = (mC.y - fullBox.min.y) / carH;
-      const isBody = !mat.transparent && (/steer_circle_leather_(7|14|37|69|82)$/.test(mn) || (mat.clearcoat !== undefined && mat.clearcoat > 0.5 && !mat.map));
+      const isBody = !mat.transparent && (/steer_circle_leather_(7|14|37|69|82)$|^palettematerial004$/.test(mn) || (mat.clearcoat !== undefined && mat.clearcoat > 0.5 && !mat.map));
       const isRear = !isBody && ((relZ < 0.14 && relY > 0.45 && relY < 0.74 && Math.abs(mC.x) > 0.2 * normScale && mS.z < 0.6 / normScale) || /r_turn|tail|brake/.test(pn));
       const isFront = !isBody && ((relZ > 0.84 && relY > 0.28 && relY < 0.6 && Math.abs(mC.x) > 0.45 * normScale && mS.z < 0.7 / normScale) || /headlight|high_beam/.test(pn));
-      if (isBody) c.material = cacheMat(bodyMap, bodies, mat, (cm) => { cm.map = null; cm.envMapIntensity = 1.65; if ('clearcoat' in cm) { cm.clearcoat = 1; cm.clearcoatRoughness = 0.05; } });
+      if (isBody) c.material = cacheMat(bodyMap, bodies, mat, (cm) => { cm.map = null; cm.metalnessMap = null; cm.roughnessMap = null; cm.envMapIntensity = 0.45; if ('clearcoat' in cm) { cm.clearcoat = 0.55; cm.clearcoatRoughness = 0.14; } });
       else if (isRear) c.material = cacheMat(brakeMap, brakes, mat, (cm) => { cm.toneMapped = false; cm.emissive = new THREE.Color('#ff1818'); cm.emissiveIntensity = 3.2; });
       else if (isFront) c.material = cacheMat(headMap, heads, mat, (cm) => { cm.toneMapped = false; cm.emissive = new THREE.Color('#fff9db'); cm.emissiveIntensity = 2.8; });
       else if (/disc|wheel|rim/.test(pn)) { const cm = mat.clone(); cm.metalness = Math.max(cm.metalness ?? 0, 0.84); cm.roughness = Math.min(cm.roughness ?? 1, 0.22); cm.envMapIntensity = 1.5; extraMats.push(cm); c.material = cm; }
@@ -1640,21 +1640,6 @@ const DigitalResumeCard = ({ onExit }) => {
               </div>
             </div>
 
-            {/* Stats Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-              {[
-                [`${PROJECTS.length}+`, 'Live Releases', 'from-cyan-400 to-blue-400'],
-                [`${totalCerts}+`, 'NASA & ISRO Certs', 'from-pink-400 to-rose-400'],
-                ['5', 'Tech Domains', 'from-amber-300 to-orange-400'],
-                ['100%', 'Auto-Synced', 'from-emerald-400 to-teal-300'],
-              ].map(([val, lbl, grad]) => (
-                <div key={lbl} className="rounded-2xl bg-white/[0.03] border border-white/10 px-4 py-3 text-center">
-                  <div className={`text-xl sm:text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r ${grad}`}>{val}</div>
-                  <div className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mt-0.5">{lbl}</div>
-                </div>
-              ))}
-            </div>
-
             {/* Social Links */}
             <div className="flex flex-wrap gap-2 pt-1">
               {socials.map(([lbl, url]) => (
@@ -2137,7 +2122,7 @@ export default function App() {
   const [uiHidden, setUiHidden] = useState(false);
   const [qrOpen, setQrOpen] = useState(false), [cardMode, setCardMode] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('card') === '1');
   const [isMobile, setIsMobile] = useState(false), [voiceEnabled, setVoiceEnabled] = useState(false), [lang, setLang] = useState('en');
-  const [themeMode, setThemeMode] = useState('day'), [carPaint, setCarPaint] = useState('giallo'), [roofOpen, setRoofOpen] = useState(false);
+  const [themeMode, setThemeMode] = useState('day'), [carPaint, setCarPaint] = useState('bianco'), [roofOpen, setRoofOpen] = useState(false);
   const [wingMode, setWingMode] = useState('auto'), [cameraMode, setCameraMode] = useState('chase'), [pendingLink, setPendingLink] = useState(null), [voices, setVoices] = useState([]);
   const telemetryRef = useRef({ speedKmh: 0, gear: 'P', progress: 0 }), pendingTimer = useRef(null), reducedMotion = useReducedMotion(), { scrollYProgress } = useScroll();
   const mouseX = useMotionValue(0), mouseY = useMotionValue(0);
