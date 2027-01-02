@@ -1,0 +1,68 @@
+# Ishan Mall — Android Developer & 3D Web Software Engineer
+
+> Official portfolio and project index of Ishan Mall, B.Tech Computer Science & Engineering student at Institute of Technology & Management (ITM), GIDA, Gorakhpur (AKTU, 2024–2027).
+
+- **Website**: https://portfolio-b1973.web.app/
+- **Digital Resume Card**: https://portfolio-b1973.web.app/?card=1
+- **Email**: ishanmall789@gmail.com
+- **Location**: Gorakhpur, Uttar Pradesh, India
+- **Google Play Store**: https://play.google.com/store/apps/dev?id=4926136840256493221
+- **GitHub**: https://github.com/ishanmall
+- **LinkedIn**: https://www.linkedin.com/in/ishan-mall-4b20ab296/
+- **Credly**: https://www.credly.com/users/ishan-mall/
+- **YouTube**: https://www.youtube.com/@ishanmall9527
+
+## Android (5)
+- **GalleryBox**: All-in-one Android multimedia suite with gallery, stories, trash lifecycle, duo music player, radio, and video tools. | Stack: Kotlin, Compose, Hilt, Room | URL: https://play.google.com/store/apps/details?id=com.gallerybox
+- **Ananta Brahmanda**: Interactive astronomy and cosmic exploration Android app with planetary insights and space visuals. | Stack: Kotlin, Compose, OpenGL | URL: https://play.google.com/store/apps/details?id=com.brahmanda
+- **ResumeMakers**: Offline Android resume builder with Room storage, Apache POI DOCX/Excel export, and clean ATS layouts. | Stack: Kotlin, Room, Apache POI | URL: https://play.google.com/store/apps/details?id=com.ishanmall.resumemaker
+- **Ananta Gita**: Bilingual Bhagavad Gita reader with structured chapters, Sanskrit shlokas, and clear translations. | Stack: Kotlin, Compose, TTS | URL: https://play.google.com/store/apps/details?id=com.anantagita
+- **Water Ejector**: Acoustic frequency generator designed to expel moisture and dust from smartphone speakers. | Stack: Kotlin, AudioTrack, DSP | URL: https://play.google.com/store/apps/details?id=com.waterejector
+
+## 3D Simulators (7)
+- **Water Simulator**: Real-time 3D WebGL ocean water simulator featuring custom GLSL wave shaders, caustics, and interactive hydrodynamics. | Stack: Three.js, GLSL, WebGL | URL: https://realistic-water.web.app/
+- **Realistic Volcano Simulator**: Real-time 3D WebGL volcano simulator featuring procedural terrain, glowing lava flow shaders, and eruption particle physics. | Stack: Three.js, GLSL, WebGL | URL: https://realistic-volcano.web.app/
+- **Realistic Jungle Simulator**: Interactive 3D WebGL jungle environment with procedural dense foliage, dynamic lighting, and real-time atmospheric rendering. | Stack: Three.js, WebGL, Procedural 3D | URL: https://realistic-jungle.web.app/
+- **Realistic Solar System Simulator**: Interactive 3D WebGL solar system simulation with orbital mechanics, textured planets, and real-time space exploration. | Stack: Three.js, WebGL, Astronomy | URL: https://realistic-solar-system.web.app/
+- **Ananta View**: Interactive 3D simulator providing an immersive visual exploration experience with real-time 3D rendering and interactive navigation. | Stack: Three.js, WebGL, 3D Simulation | URL: https://ananta-view.web.app/
+- **Realistic Sand Simulator**: Interactive realistic sand simulation featuring granular physics, dynamic particle movement, and real-time material interactions. | Stack: JavaScript, WebGL, Particle Physics | URL: https://realistic-sand.web.app/
+- **Cosmic Codex**: Real-time 3D astrophysics web suite simulating Kerr black holes, white dwarfs, and neutron stars. | Stack: React, Three.js, GLSL | URL: https://cosmic-codex-14559.web.app/
+
+## Websites (4)
+- **Premium Portfolio 3D**: Scroll-driven interactive 3D Aventador city portfolio with bilingual EN/HI UI, TTS, and 1-page PDF resume. | Stack: React, R3F, Firebase | URL: https://portfolio-b1973.web.app/
+- **Gaystiny**: Interactive modern web platform built for fast, responsive community engagement. | Stack: React, Tailwind, Firebase | URL: https://gaystiny-a5016.web.app/
+- **Mandir Dharshan**: Digital temple exploration portal presenting cultural heritage and sacred architecture. | Stack: React, Tailwind, Firebase | URL: https://mandir-dharshan.web.app/
+- **Who Is God?**: Philosophical interactive web experience exploring spiritual texts and perspectives. | Stack: React, Framer, Firebase | URL: https://who-is-god.web.app/
+
+## Website Games (17)
+- **3D World Car Game**: Basic beginner outline of a 3D world driving game featuring custom shaders, vehicle physics, and open terrain. | Stack: React, R3F, 3D World | URL: https://car-game-28bba.web.app/
+- **3D Dinosaur Game**: 3D WebGL reimagining of the classic desert runner with procedural obstacles and crisp controls. | Stack: Three.js, WebGL, Physics | URL: https://dinosaur-8f282.web.app/
+- **3D Ludo Game**: 3D board adaptation of classic Ludo with animated dice physics and AI opponents. | Stack: Three.js, React, Game AI | URL: https://ludo-bf2b4.web.app/
+- **3D Carrom Game**: Physics-driven 3D Carrom striker and coin collision simulation for desktop and touch. | Stack: Three.js, Rigid-Body, Touch | URL: https://carrom-9315f.web.app/
+- **3D Chess Game**: Full-rule 3D Chess featuring move highlights, castling, promotion, and AI play. | Stack: Three.js, Minimax AI, React | URL: https://chess-27194.web.app/
+- **3D Tic-Tac-Toe Game**: Bright 3D Tic-Tac-Toe with responsive camera angles and unbeatable AI mode. | Stack: Three.js, React, Firebase | URL: https://tic-tac-toe-2fa6d.web.app/
+- **3D Business Board Game**: 3D property trading tycoon board game with dice rolls, rent economics, and turn logic. | Stack: Three.js, React, State | URL: https://bussiness-tycoon-6ec83.web.app/
+- **3D Indian Chess**: Authentic 3D Chaturanga / Chaturaji ancient Indian chess ruleset and 3D pieces. | Stack: Three.js, Chaturanga, AI | URL: https://indian-chess-bc1e1.web.app/
+- **3D Pachisi**: Traditional cross-and-circle Indian board game in 3D with cowrie shell throws. | Stack: Three.js, React, Firebase | URL: https://pachisi-c241a.web.app/
+- **3D Sudoku**: Interactive 3D Sudoku board with solver validation, hints, and difficulty tiers. | Stack: Three.js, Backtracking, UI | URL: https://sudoku-ebba7.web.app/
+- **3D Snake Game**: High-contrast 3D arcade Snake with smooth grid interpolation and mobile swipe support. | Stack: Three.js, Arcade, Touch | URL: https://snake-d9f59.web.app/
+- **3D 2048 Game**: Tactile 3D sliding tile puzzle with animated merges and score persistence. | Stack: Three.js, React, Animations | URL: https://classic-2048-1fa97.web.app/
+- **3D Air Hockey Game**: Fast 2D/3D puck impulse physics Air Hockey with responsive paddle tracking and AI. | Stack: Three.js, Kinematics, AI | URL: https://air-hockey-14d65.web.app/
+- **3D Checkers Game**: 3D Draughts / Checkers with multi-jump captures, king promotions, and AI opponent. | Stack: Three.js, Board AI, React | URL: https://checkers-89ecf.web.app/
+- **3D Doodle Jump**: Vertical platformer powered by explicit parabolic gravity and spring-boost kinematics. | Stack: Three.js, Kinematics, Touch | URL: https://doodle-jump-96a59.web.app/
+- **3D Flappy Bird**: Crisp 3D side-scrolling obstacle dodger with responsive tap impulse physics. | Stack: Three.js, Physics, WebGL | URL: https://flappy-bird-10665.web.app/
+- **3D Rubik's Cube Solver**: Simulator covering 108 cube variations with scramble, hint, auto-solve, undo, and redo. | Stack: Three.js, 108 Modes, Solver | URL: https://rubiks-49a51.web.app/
+
+## Extensions (3)
+- **InstaSwift**: Chrome extension for fast media discovery and background-persistent workflow tools on Instagram. | Stack: JavaScript, Chrome MV3, DOM | URL: https://github.com/ishanmall/InstaSwift
+- **FacebookSwift**: Chrome utility extension optimizing media scanning and navigation on Facebook. | Stack: JavaScript, Chrome MV3, Workers | URL: https://github.com/ishanmall/FacebookSwift
+- **WhatsAppSwift**: Productivity browser extension streamlining WhatsApp Web utilities and quick actions. | Stack: JavaScript, Chrome MV3, Web | URL: https://github.com/ishanmall/WhatsAppSwift
+
+## In The Lab (Work in Progress)
+- **Ananta Sanatan** (Kotlin • Compose • Firestore): https://github.com/ishanmall/AnantaSanatan
+- **Portfolio Website** (React • Three.js • Firebase): https://github.com/ishanmall/Portfolio-Website
+
+## Certifications & Training
+- **NASA (ARSET & Open Science)**: 7 certifications in Remote Sensing, Air Quality Applications, Hyperspectral Data, Sustainable Earth Science, and NASA Open Science 101.
+- **ISRO / IIRS**: 13 specialized courses in AI/ML for Geodata Analysis & Hydroinformatics, GIS & GNSS, Microwave & Hyperspectral Remote Sensing, NISAR Applications, Tropical Cyclone Forecasting, and Planetary Raman Spectroscopy.
+- **Android & AI**: Android App Development with AI, YUVA AI for All, Operating Systems Basics.
